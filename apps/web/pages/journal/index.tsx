@@ -5,6 +5,7 @@ import { useQuery } from '@apollo/client';
 import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
 import withLayoutBasic from '../../libs/components/layout/LayoutBasic';
 import JournalHero from '../../libs/components/journal/JournalHero';
+import JournalTopics from '../../libs/components/journal/JournalTopics';
 import JournalHighlights from '../../libs/components/journal/JournalHighlights';
 import JournalArticles from '../../libs/components/journal/JournalArticles';
 import { GET_ARTICLES, GET_JOURNAL_STATS } from '../../apollo/user/query';
@@ -41,12 +42,16 @@ const Journal: NextPage = () => {
 	/** HANDLERS **/
 	const openList = (next: ArticleCategory | null) => {
 		setCategory(next);
-		document.getElementById('all-articles')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+		(document.getElementById('all-articles') ?? document.querySelector('.journal-highlights'))?.scrollIntoView({
+			behavior: 'smooth',
+			block: 'start',
+		});
 	};
 
 	return (
 		<Stack className={'journal-page'}>
 			<JournalHero stats={stats} onCategory={openList} />
+			<JournalTopics stats={stats} onCategory={openList} />
 			<JournalHighlights featured={featured} latest={latest} onViewAll={() => openList(null)} />
 			<JournalArticles stats={stats} category={category} onCategory={setCategory} />
 		</Stack>

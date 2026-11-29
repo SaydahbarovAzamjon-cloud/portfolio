@@ -947,19 +947,23 @@
 		"categories": {
 			"DEVELOPMENT": {
 				"name": "개발",
-				"topics": "프론트엔드, 백엔드, 아키텍처"
+				"topics": "프론트엔드, 백엔드, 아키텍처와 프로그래밍 인사이트.",
+				"short": "개발"
 			},
 			"AI_ML": {
 				"name": "AI & 머신러닝",
-				"topics": "AI, CV, LLM, 실험"
+				"topics": "AI, 컴퓨터 비전, LLM과 실전 실험.",
+				"short": "AI & ML"
 			},
 			"PERSONAL": {
 				"name": "개인 저널",
-				"topics": "회고, IT 뉴스, 일상"
+				"topics": "회고, IT 뉴스, 그리고 기술 속의 일상.",
+				"short": "개인"
 			},
 			"FREELANCE": {
 				"name": "프리랜스",
-				"topics": "프로젝트, 클라이언트, 팁"
+				"topics": "프리랜스 프로젝트, 클라이언트 작업과 실용 팁.",
+				"short": "프리랜스"
 			}
 		},
 		"featured": "추천",
@@ -979,9 +983,18 @@
 			"LATEST": "최신순",
 			"OLDEST": "오래된순",
 			"MOST_VIEWED": "조회수순",
-			"MOST_LIKED": "좋아요순"
+			"MOST_LIKED": "좋아요순",
+			"MOST_ENGAGED": "인기순"
 		},
 		"noneInCategory": "이 카테고리에는 아직 글이 없습니다.",
-		"more": "더 보기"
+		"more": "더 보기",
+		"explore": "글 둘러보기",
+		"comingSoon": "곧 공개",
+		"popular": "인기 글",
+		"topicsEyebrow": "저널 카테고리",
+		"topicsTitle1": "주제별로",
+		"topicsTitle2": "둘러보기",
+		"topicsText": "*글, 튜토리얼, 케이스 스터디*와 개인적인 회고를 _주제별로_ 찾아보세요.",
+		"articleCount_other": "{{count}}개의 글"
 	}
 }

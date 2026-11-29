@@ -11,4 +11,5 @@ export enum ArticleSort {
 	OLDEST = 'OLDEST',
 	MOST_VIEWED = 'MOST_VIEWED',
 	MOST_LIKED = 'MOST_LIKED',
+	MOST_ENGAGED = 'MOST_ENGAGED',
 }

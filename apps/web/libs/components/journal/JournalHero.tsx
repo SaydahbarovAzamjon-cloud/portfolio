@@ -1,27 +1,48 @@
-import React from 'react';
+import React, { useState } from 'react';
+import Link from 'next/link';
 import Image from 'next/image';
+import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next/pages';
 import { Stack, Box } from '@mui/material';
+import { useQuery } from '@apollo/client';
 import { motion, useReducedMotion } from 'motion/react';
-import { LuArrowUpRight, LuEye, LuFileText, LuHeart } from 'react-icons/lu';
+import {
+	LuArrowRight,
+	LuArrowUpRight,
+	LuEye,
+	LuFeather,
+	LuFileText,
+	LuFlame,
+	LuHeart,
+	LuMessageSquare,
+} from 'react-icons/lu';
+import { GET_ARTICLES } from '../../../apollo/user/query';
 import { pageCount } from '../../config';
-import { ArticleCategory } from '../../enums/article.enum';
-import { JournalStats } from '../../types/article/article';
-import { compactNumber } from '../../utils';
+import { ArticleCategory, ArticleSort } from '../../enums/article.enum';
+import { Article, Articles, JournalStats } from '../../types/article/article';
+import { compactNumber, localize } from '../../utils';
 import ScrollRevealText from '../common/ScrollRevealText';
-import { CATEGORIES } from './shared';
+import { ArticleCover, CATEGORIES } from './shared';
 import peaks from '../../../public/img/experience-hero-bg.webp';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+/** The fanned cards behind the front one: rotation, shift right and down (px). */
+const FAN = [
+	{ rotate: -8, x: 0, y: 0 },
+	{ rotate: -2, x: 150, y: 10 },
+	{ rotate: 5, x: 290, y: 40 },
+	{ rotate: 12, x: 420, y: 90 },
+];
 
 interface JournalHeroProps {
 	stats?: JournalStats;
-	/** Opens the list below on one category. */
-	onCategory: (category: ArticleCategory) => void;
+	/** Opens the list below (all articles). */
+	onCategory: (category: ArticleCategory | null) => void;
 }
 
 const JournalHero = ({ stats, onCategory }: JournalHeroProps) => {
 	const { t } = useTranslation('common');
+	const { locale } = useRouter();
 	const reduceMotion = useReducedMotion();
 	// real numbers only: the row stays hidden until something is published
 	const numbers = stats?.totalArticles
@@ -31,6 +52,19 @@ const JournalHero = ({ stats, onCategory }: JournalHeroProps) => {
 				{ key: 'likes', icon: LuHeart, value: stats.totalLikes },
 			]
 		: [];
+	// the card clicked to the front; none yet = the most popular article overall
+	const [picked, setPicked] = useState<ArticleCategory | null>(null);
+
+	/** APOLLO REQUESTS **/
+	// most likes + comments (in the picked category), sorted by the API
+	const { data } = useQuery<{ getArticles: Articles }>(GET_ARTICLES, {
+		variables: { input: { sort: ArticleSort.MOST_ENGAGED, limit: 1, ...(picked ? { category: picked } : {}) } },
+		fetchPolicy: 'cache-and-network',
+	});
+	const top = data?.getArticles.list[0];
+	const front = picked ?? top?.category ?? ArticleCategory.DEVELOPMENT;
+	const featured: Article | undefined = top?.category === front ? top : undefined;
+	const order = [front, ...CATEGORIES.map((item) => item.key).filter((key) => key !== front)];
 
 	const rise = (delay: number, y: number = 30) => ({
 		initial: { opacity: 0, y: reduceMotion ? 0 : y },
@@ -41,10 +75,11 @@ const JournalHero = ({ stats, onCategory }: JournalHeroProps) => {
 	return (
 		<Stack component={'section'} className={'journal-hero'}>
 			<Box className={'journal-hero-bg'} aria-hidden={'true'}>
-				<Image src={peaks} alt={''} fill priority sizes={'60vw'} placeholder={'blur'} />
+				<Image src={peaks} alt={''} fill priority sizes={'100vw'} placeholder={'blur'} />
 			</Box>
 
 			<Box className={'journal-hero-main'}>
+				{/* left: title, text, numbers */}
 				<Box className={'journal-hero-intro'}>
 					<motion.div className={'eyebrow'} {...rise(0.1, 16)}>
 						<span>{t('journal.eyebrow')}</span>
@@ -69,6 +104,9 @@ const JournalHero = ({ stats, onCategory }: JournalHeroProps) => {
 							</span>
 						))}
 					</motion.h1>
+					<motion.div {...rise(0.45)}>
+						<ScrollRevealText className={'text'} text={t('journal.text')} dim={0.3} />
+					</motion.div>
 					{numbers.length > 0 && (
 						<motion.div className={'journal-numbers'} {...rise(0.6, 16)}>
 							{numbers.map((item) => {
@@ -85,37 +123,100 @@ const JournalHero = ({ stats, onCategory }: JournalHeroProps) => {
 							})}
 						</motion.div>
 					)}
+					<motion.div className={'journal-buttons'} {...rise(0.75, 16)}>
+						<button type={'button'} className={'journal-explore'} onClick={() => onCategory(null)}>
+							{t('journal.explore')}
+							<LuArrowRight />
+						</button>
+					</motion.div>
 				</Box>
-				<motion.div className={'journal-hero-text'} {...rise(0.45)}>
-					<ScrollRevealText className={'text'} text={t('journal.text')} dim={0.3} />
-				</motion.div>
-			</Box>
 
-			{/* the four categories; a click opens the list below on that category */}
-			<Box className={'journal-categories'}>
-				{CATEGORIES.map((category, index) => {
-					const Icon = category.icon;
-					return (
-						<motion.button
-							key={category.key}
-							type={'button'}
-							className={'journal-category'}
-							onClick={() => onCategory(category.key)}
-							initial={{ opacity: 0, y: reduceMotion ? 0 : 40 }}
-							animate={{ opacity: 1, y: 0 }}
-							transition={{ duration: 0.8, ease: EASE, delay: 0.5 + index * 0.1 }}
-						>
-							<span className={'category-icon'}>
-								<Icon />
-							</span>
-							<span className={'category-text'}>
-								<strong>{t(`journal.categories.${category.key}.name`)}</strong>
-								<small>{t(`journal.categories.${category.key}.topics`)}</small>
-							</span>
-							<LuArrowUpRight className={'category-arrow'} />
-						</motion.button>
-					);
-				})}
+				{/* right: one card per category, fanned out; the front one is the featured article */}
+				<Box className={'journal-fan'}>
+					{order
+						.map((key, index) => ({ key, index }))
+						.reverse()
+						.map(({ key, index }) => {
+							const Icon = CATEGORIES.find((item) => item.key === key)?.icon ?? LuFeather;
+							const place = FAN[index];
+							const isFront = index === 0;
+							return (
+								<motion.div
+									key={key}
+									className={`fan-card ${isFront ? 'front' : ''}`}
+									style={{ zIndex: FAN.length - index }}
+									// a card behind is a button: it comes to the front with its category's top article
+									{...(isFront
+										? {}
+										: {
+												role: 'button',
+												tabIndex: 0,
+												'aria-label': t(`journal.categories.${key}.name`),
+												onClick: () => setPicked(key),
+												onKeyDown: (event: React.KeyboardEvent) => {
+													if (event.key === 'Enter' || event.key === ' ') setPicked(key);
+												},
+											})}
+									initial={{ opacity: 0, x: reduceMotion ? place.x : 0, y: place.y + 40, rotate: 0 }}
+									animate={{ opacity: 1, x: place.x, y: place.y, rotate: place.rotate }}
+									// first time: one after another; after a click: all together
+									transition={{ duration: picked ? 0.7 : 1.1, ease: EASE, delay: picked ? 0 : 0.3 + index * 0.12 }}
+									whileHover={reduceMotion ? undefined : { y: place.y - 14 }}
+								>
+									<span className={'fan-cover'}>
+										{isFront && featured ? (
+											<ArticleCover article={featured} sizes={'420px'} />
+										) : isFront ? (
+											<Image src={peaks} alt={''} fill sizes={'420px'} placeholder={'blur'} />
+										) : (
+											<Icon className={'fan-icon'} />
+										)}
+										<span className={'fan-badge'}>{t(`journal.categories.${key}.short`)}</span>
+										{isFront && featured && (
+											<span className={'fan-popular'}>
+												<LuFlame />
+												{t('journal.popular')}
+											</span>
+										)}
+									</span>
+									{isFront && (
+										<span className={'fan-body'}>
+											<strong>{featured ? localize(featured.title, locale) : t('journal.emptyTitle')}</strong>
+											<span className={'fan-foot'}>
+												{featured ? (
+													<span className={'fan-meta'}>
+														<span>
+															<LuEye />
+															{compactNumber(featured.viewCount)}
+														</span>
+														<span>
+															<LuHeart />
+															{compactNumber(featured.likeCount)}
+														</span>
+														<span>
+															<LuMessageSquare />
+															{compactNumber(featured.commentCount)}
+														</span>
+													</span>
+												) : (
+													<small>{t('journal.comingSoon')}</small>
+												)}
+												{featured && (
+													<Link
+														href={`/journal/${featured.slug}`}
+														className={'fan-link'}
+														aria-label={t('journal.read')}
+													>
+														<LuArrowUpRight />
+													</Link>
+												)}
+											</span>
+										</span>
+									)}
+								</motion.div>
+							);
+						})}
+				</Box>
 			</Box>
 		</Stack>
 	);

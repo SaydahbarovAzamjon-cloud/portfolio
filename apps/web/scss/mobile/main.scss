@@ -120,17 +120,19 @@
 			.journal-highlights {
 				grid-template-columns: 1fr;
 			}
-			.journal-hero-text {
-				margin-top: 0;
+			.journal-fan {
+				height: 420px;
+				max-width: 640px;
 			}
-			.journal-hero-bg {
-				width: 90%;
-				height: 60%;
-				opacity: 0.5;
-			}
-			.journal-categories,
+			.topics-grid,
 			.journal-grid {
 				grid-template-columns: repeat(2, minmax(0, 1fr));
+			}
+			.topics-head {
+				grid-template-columns: 1fr;
+			}
+			.topics-all {
+				justify-self: start;
 			}
 		}
 
@@ -448,9 +450,27 @@
 			.title .title-line {
 				white-space: normal;
 			}
-			.journal-categories,
+			.topics-grid,
 			.journal-grid {
 				grid-template-columns: 1fr;
+			}
+			.topic-card {
+				min-height: 380px;
+			}
+			// on a phone only the front card and two behind it, closer together
+			.journal-fan {
+				height: 380px;
+			}
+			.fan-card {
+				width: 250px;
+			}
+			.fan-card:nth-child(1) {
+				display: none;
+			}
+			.fan-card:not(.front) {
+				width: 200px;
+				height: 290px;
+				translate: -35% 0;
 			}
 			.journal-featured .featured-body > * {
 				max-width: none;

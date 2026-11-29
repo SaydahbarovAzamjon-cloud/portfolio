@@ -971,19 +971,23 @@
 		"categories": {
 			"DEVELOPMENT": {
 				"name": "Development",
-				"topics": "Frontend, Backend, Architecture"
+				"topics": "Frontend, Backend, Architecture and Programming Insights.",
+				"short": "Development"
 			},
 			"AI_ML": {
 				"name": "AI & Machine Learning",
-				"topics": "AI, CV, LLMs, Experiments"
+				"topics": "AI, Computer Vision, LLMs and Real-World Experiments.",
+				"short": "AI & ML"
 			},
 			"PERSONAL": {
 				"name": "Personal Journal",
-				"topics": "Reflections, IT News, Life"
+				"topics": "My Reflections, IT News and Life in Tech.",
+				"short": "Personal"
 			},
 			"FREELANCE": {
 				"name": "Freelance",
-				"topics": "Projects, Clients and Tips"
+				"topics": "Freelance Projects, Client Work and Practical Tips.",
+				"short": "Freelance"
 			}
 		},
 		"featured": "Featured",
@@ -1003,9 +1007,19 @@
 			"LATEST": "Latest first",
 			"OLDEST": "Oldest first",
 			"MOST_VIEWED": "Most viewed",
-			"MOST_LIKED": "Most liked"
+			"MOST_LIKED": "Most liked",
+			"MOST_ENGAGED": "Most popular"
 		},
 		"noneInCategory": "No articles in this category yet.",
-		"more": "Load More"
+		"more": "Load More",
+		"explore": "Explore Articles",
+		"comingSoon": "Coming soon",
+		"popular": "Most popular",
+		"topicsEyebrow": "Journal Categories",
+		"topicsTitle1": "Explore by",
+		"topicsTitle2": "Topic",
+		"topicsText": "Find *articles, tutorials, case studies* and personal reflections across the _topics I write about_.",
+		"articleCount_one": "{{count}} Article",
+		"articleCount_other": "{{count}} Articles"
 	}
 }
