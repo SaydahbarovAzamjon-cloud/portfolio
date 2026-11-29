@@ -100,9 +100,10 @@ export const FALLBACK_PROJECTS: Project[] = [
 		category: ProjectCategory.AI_ML,
 		status: ProjectStatus.IN_PROGRESS,
 		showOnHome: true,
-		links: { github: 'https://github.com/SaydahbarovAzamjon-cloud/lumora-ai' },
+		// no links yet: the repo is still empty and nothing is deployed
+		links: {},
 		theme: { accent: '#8b5cf6' },
-		skills: ['Next.js', 'FastAPI', 'OpenCV', 'PyTorch'].map(skill),
+		skills: ['FastAPI', 'PyTorch', 'OpenCV'].map(skill),
 	},
 	{
 		_id: 'foodai',
@@ -116,7 +117,7 @@ export const FALLBACK_PROJECTS: Project[] = [
 		category: ProjectCategory.AI_ML,
 		status: ProjectStatus.COMPLETED,
 		showOnHome: false,
-		links: { live: 'https://foodtype.ai', github: 'https://github.com/SaydahbarovAzamjon-cloud/food-type-ai' },
+		links: { github: 'https://github.com/SaydahbarovAzamjon-cloud/food-type-ai' },
 		skills: ['Python', 'PyTorch', 'torchvision', 'MobileNetV2', 'FastAPI'].map(skill),
 	},
 ];

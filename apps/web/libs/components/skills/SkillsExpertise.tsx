@@ -34,7 +34,7 @@ const AREAS: { key: string; image: StaticImageData; tools: Tool[] }[] = [
 		key: 'frontend',
 		image: frontendImage,
 		tools: [
-			{ name: 'Next.js', usedIn: ['Fixora', 'CarVia', 'Lumora', 'NGroup', 'ITC Global'] },
+			{ name: 'Next.js', usedIn: ['Fixora', 'CarVia', 'NGroup', 'ITC Global'] },
 			{ name: 'React', usedIn: ['GadgetStore', 'ITC Global'] },
 			{ name: 'TypeScript', usedIn: ['GadgetStore', 'NGroup', 'ITC Global'] },
 			{ name: 'Redux Toolkit', usedIn: ['GadgetStore'] },

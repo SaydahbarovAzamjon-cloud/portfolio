@@ -10,7 +10,7 @@ const LIVE_PROJECTS = [
 	{ key: 'fixora', name: 'Fixora', url: 'https://fixoranext.com' },
 	{ key: 'carvia', name: 'CarVia', url: 'https://carvia.ai' },
 	{ key: 'gadgetstore', name: 'GadgetStore', url: 'https://gadjetstore.uz' },
-	{ key: 'foodai', name: 'FoodAI', url: 'https://foodtype.ai' },
+	// FoodAI comes back here (text in live.foodai) once it is deployed
 ];
 
 /** "See It Live" button that opens a small menu of every live project. */

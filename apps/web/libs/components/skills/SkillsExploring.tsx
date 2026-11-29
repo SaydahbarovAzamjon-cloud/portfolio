@@ -15,7 +15,7 @@ import RiseCard from '../common/RiseCard';
  * Redis + BullMQ background jobs (planned in the Lumora backend, so shown as "next", never as done).
  */
 const TOPICS: { key: string; icon: IconType; status: 'building' | 'learning' | 'next'; tools: string[] }[] = [
-	{ key: 'lumora', icon: LuShirt, status: 'building', tools: ['Next.js', 'FastAPI', 'PyTorch', 'OpenCV'] },
+	{ key: 'lumora', icon: LuShirt, status: 'building', tools: ['FastAPI', 'PyTorch', 'OpenCV'] },
 	{ key: 'agents', icon: LuBot, status: 'learning', tools: ['RAG', 'Gemini API', 'Agentic workflows'] },
 	{ key: 'queues', icon: LuLayers, status: 'next', tools: ['Redis', 'BullMQ', 'NestJS'] },
 ];
