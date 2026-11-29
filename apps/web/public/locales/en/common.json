@@ -1131,5 +1131,9 @@
 			"text": "Whether it's a *project, a collaboration*, or just a conversation about tech, AI or ideas, _I'm always open to talk_.",
 			"button": "Get in Touch"
 		}
+	},
+	"cursor": {
+		"view": "View",
+		"read": "Read"
 	}
 }

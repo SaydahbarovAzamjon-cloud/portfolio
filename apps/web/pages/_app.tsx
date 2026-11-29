@@ -8,6 +8,7 @@ import { appWithTranslation } from 'next-i18next/pages';
 import { light } from '../scss/MaterialTheme';
 import { useApollo } from '../apollo/client';
 import SmoothScroll from '../libs/components/common/SmoothScroll';
+import CursorDot from '../libs/components/common/CursorDot';
 
 import '../scss/app.scss';
 import '../scss/pc/main.scss';
@@ -33,6 +34,7 @@ const MainApp = appWithTranslation(({ Component, pageProps }: AppProps) => {
 				<SmoothScroll>
 					<div className={fontVariables}>
 						<Component {...pageProps} />
+						<CursorDot />
 					</div>
 				</SmoothScroll>
 			</ThemeProvider>

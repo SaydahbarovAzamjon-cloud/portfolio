@@ -97,7 +97,12 @@ const ProjectsGrid = () => {
 								viewport={{ once: true, amount: 0.25 }}
 								transition={{ duration: 0.7, ease: EASE, delay: (index % 2) * 0.12 }}
 							>
-								<Link href={`/projects/${project.slug}`} className={'project-shot'} aria-label={project.title}>
+								<Link
+									href={`/projects/${project.slug}`}
+									className={'project-shot'}
+									aria-label={project.title}
+									data-cursor={'view'}
+								>
 									{extra?.cover ? (
 										<Image src={extra.cover} alt={''} fill sizes={'(max-width: 1024px) 90vw, 22vw'} />
 									) : (

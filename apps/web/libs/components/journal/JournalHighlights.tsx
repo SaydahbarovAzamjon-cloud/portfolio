@@ -50,7 +50,7 @@ const JournalHighlights = ({ featured, latest, onViewAll }: JournalHighlightsPro
 		<Box component={'section'} className={'journal-highlights'}>
 			{/* featured */}
 			<ScrollRise className={'journal-featured'} order={0}>
-				<Link href={`/journal/${featured.slug}`} className={'featured-link'}>
+				<Link href={`/journal/${featured.slug}`} className={'featured-link'} data-cursor={'read'}>
 					<span className={'featured-cover'}>
 						<ArticleCover article={featured} sizes={'(max-width: 1024px) 100vw, 55vw'} />
 					</span>
@@ -86,7 +86,7 @@ const JournalHighlights = ({ featured, latest, onViewAll }: JournalHighlightsPro
 				<ul>
 					{latest.map((article) => (
 						<li key={article._id}>
-							<Link href={`/journal/${article.slug}`} className={'latest-item'}>
+							<Link href={`/journal/${article.slug}`} className={'latest-item'} data-cursor={'read'}>
 								<span className={'latest-thumb'}>
 									<ArticleCover article={article} sizes={'140px'} />
 								</span>
