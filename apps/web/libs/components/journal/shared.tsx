@@ -30,7 +30,16 @@ export const CATEGORIES: { key: ArticleCategory; icon: IconType }[] = [
 ];
 
 /** Date, reading time and the counters under an article title. */
-export const ArticleMeta = ({ article, short = false }: { article: Article; short?: boolean }) => {
+export const ArticleMeta = ({
+	article,
+	short = false,
+	stacked = false,
+}: {
+	article: Article;
+	short?: boolean;
+	/** date + reading time on one line, the counters on the next */
+	stacked?: boolean;
+}) => {
 	const { t } = useTranslation('common');
 	const { locale } = useRouter();
 	const minutes = (locale === 'ko' && article.readingTime?.ko) || article.readingTime?.en || 1;
@@ -46,6 +55,7 @@ export const ArticleMeta = ({ article, short = false }: { article: Article; shor
 				<LuClock />
 				{t('journal.minRead', { count: minutes })}
 			</span>
+			{stacked && <span className={'meta-break'} />}
 			<span title={t('journal.views')}>
 				<LuEye />
 				{compactNumber(article.viewCount)}

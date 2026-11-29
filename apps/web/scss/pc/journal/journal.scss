@@ -810,83 +810,184 @@
 		}
 	}
 
-	/* 4. every article */
+	/* 4. every article: header, toolbar, bento grid */
 	.journal-all {
+		position: relative;
 		display: flex;
 		flex-direction: column;
-		gap: clamp(18px, 1.6vw, 30px);
-		padding: 0 $side clamp(80px, 7vw, 130px);
-		scroll-margin-top: calc(#{$nav-height} + 10px);
+		gap: clamp(20px, 1.8vw, 34px);
+		padding: clamp(30px, 3vw, 60px) $side clamp(80px, 7vw, 130px);
+		scroll-margin-top: calc(#{$nav-height} - 20px);
+
+		> * {
+			position: relative;
+			z-index: 1;
+		}
 	}
+	.journal-all-bg {
+		position: absolute;
+		top: 0;
+		right: 0;
+		z-index: 0;
+		width: 45%;
+		height: 320px;
+		opacity: 0.8;
+		pointer-events: none;
+		mask-image: linear-gradient(90deg, transparent 0%, #000 50%), linear-gradient(180deg, #000 30%, transparent 100%);
+		mask-composite: intersect;
+
+		img {
+			object-fit: cover;
+			object-position: 70% 30%;
+		}
+	}
+	.all-head {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: clamp(20px, 3vw, 56px);
+
+		h2 {
+			margin-top: 10px;
+			font-size: clamp(40px, 3.6vw, 72px);
+			font-weight: 800;
+			line-height: 1;
+			letter-spacing: -0.04em;
+			color: $black;
+
+			.accent {
+				background: linear-gradient(90deg, #c81e00 0%, #ff3d00 45%, #ff7a1a 100%);
+				-webkit-background-clip: text;
+				background-clip: text;
+				color: transparent;
+			}
+			.dot {
+				color: $accent;
+			}
+		}
+		.all-text {
+			max-width: 28em;
+			padding-left: clamp(18px, 2vw, 36px);
+			border-left: 2px solid $accent;
+
+			.text {
+				font-size: clamp(15px, 1.05vw, 19px);
+				line-height: 1.55;
+				color: $text;
+			}
+		}
+	}
+
 	.journal-toolbar {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 		flex-wrap: wrap;
-		gap: 12px;
-		padding: 12px;
-		border-radius: 26px;
-		background: rgba($white, 0.55);
-		border: 1px solid rgba($white, 0.9);
-		backdrop-filter: blur(12px);
+		gap: 14px;
 	}
 	.journal-tabs {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 8px;
+		gap: 10px;
 
 		button {
 			display: inline-flex;
 			align-items: center;
-			gap: 8px;
-			padding: 10px 20px;
-			border: 1px solid rgba($black, 0.06);
+			gap: 10px;
+			padding: 13px 22px;
+			border: 1px solid rgba($white, 0.9);
 			border-radius: $pill;
-			background: rgba($white, 0.8);
+			background: rgba($white, 0.7);
+			box-shadow: 0 8px 20px rgba(#b54a12, 0.08);
 			font: inherit;
-			font-size: 14px;
-			font-weight: 600;
+			font-size: 15px;
+			font-weight: 700;
 			color: $black;
 			cursor: pointer;
 			transition:
 				background 0.3s ease,
-				color 0.3s ease;
+				color 0.3s ease,
+				translate 0.3s ease;
 
-			small {
-				font-size: 12px;
-				color: $muted;
+			svg {
+				font-size: 19px;
+				color: $accent;
+				transition: color 0.3s ease;
+			}
+			&:hover {
+				translate: 0 -2px;
 			}
 			&.active {
-				background: $accent;
+				background: linear-gradient(180deg, #ff7a2a 0%, $accent 100%);
+				box-shadow: 0 12px 26px rgba($accent, 0.3);
 				color: $white;
 
-				small {
-					color: rgba($white, 0.8);
+				svg {
+					color: $white;
 				}
 			}
 		}
 	}
+	.journal-tools {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+	}
+	.journal-search,
 	.journal-sort {
-		padding: 10px 16px;
-		border: 1px solid rgba($black, 0.08);
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		padding: 13px 20px;
+		border: 1px solid rgba($white, 0.9);
 		border-radius: $pill;
-		background: $white;
-		font: inherit;
-		font-size: 14px;
-		font-weight: 600;
+		background: rgba($white, 0.7);
+		box-shadow: 0 8px 20px rgba(#b54a12, 0.08);
+		font-size: 15px;
 		color: $black;
+
+		svg {
+			flex: none;
+			font-size: 18px;
+		}
+		input,
+		select {
+			border: 0;
+			outline: 0;
+			background: none;
+			font: inherit;
+			font-weight: 600;
+			color: inherit;
+		}
+		&:focus-within {
+			box-shadow: 0 0 0 2px rgba($accent, 0.35);
+		}
+	}
+	.journal-search input {
+		width: clamp(160px, 14vw, 260px);
+		font-weight: 500;
+	}
+	.journal-sort select {
 		cursor: pointer;
 	}
-	.journal-grid {
+
+	// bento grid: three columns, cards of three shapes
+	.journal-bento {
 		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: clamp(16px, 1.5vw, 28px);
+		grid-template-columns: 1.15fr 1fr 1fr;
+		gap: clamp(14px, 1.3vw, 24px);
+		align-items: start;
+	}
+	.bento-column {
+		display: flex;
+		flex-direction: column;
+		gap: clamp(14px, 1.3vw, 24px);
 	}
 	.journal-card {
 		overflow: hidden;
-		border-radius: 26px;
+		border-radius: 24px;
 		border: 1px solid rgba($white, 0.9);
-		background: rgba($white, 0.65);
+		background: rgba(#fff6ef, 0.85);
 		box-shadow: 0 18px 44px rgba(#b54a12, 0.1);
 		transition:
 			translate 0.35s ease,
@@ -900,46 +1001,95 @@
 		}
 		.card-cover {
 			position: relative;
-			aspect-ratio: 16 / 9;
+			flex: none;
+			aspect-ratio: 16 / 8;
 			overflow: hidden;
 
 			img {
 				object-fit: cover;
 				transition: scale 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 			}
-			.article-category {
-				position: absolute;
-				top: 14px;
-				left: 14px;
-				padding: 6px 12px;
-				border-radius: $pill;
-				background: rgba($white, 0.9);
-				font-size: 12px;
-			}
+		}
+		.card-badge {
+			position: absolute;
+			top: 14px;
+			left: 14px;
+			padding: 6px 14px;
+			border-radius: $pill;
+			background: #ffe1c7;
+			box-shadow: 0 6px 14px rgba(#7a2a08, 0.18);
+			font-size: 13px;
+			font-weight: 800;
+			color: $accent;
 		}
 		.card-body {
 			display: flex;
 			flex: 1;
 			flex-direction: column;
-			gap: 10px;
+			gap: 12px;
 			padding: clamp(16px, 1.3vw, 24px);
 
 			strong {
-				font-size: clamp(17px, 1.2vw, 22px);
+				font-size: clamp(17px, 1.25vw, 23px);
 				font-weight: 800;
-				line-height: 1.25;
+				line-height: 1.2;
+				letter-spacing: -0.01em;
 			}
-			.card-excerpt {
-				display: -webkit-box;
-				-webkit-line-clamp: 3;
-				-webkit-box-orient: vertical;
-				overflow: hidden;
-				font-size: 15px;
-				line-height: 1.55;
-				color: $text;
+		}
+		.card-excerpt {
+			max-width: 32em;
+			font-size: clamp(14px, 1vw, 17px);
+			line-height: 1.55;
+			color: $text;
+		}
+		.card-foot {
+			display: flex;
+			align-items: flex-end;
+			justify-content: space-between;
+			gap: 12px;
+			margin-top: auto;
+		}
+		.article-meta .meta-break {
+			flex-basis: 100%;
+			height: 0;
+		}
+		.card-arrow {
+			flex: none;
+			display: grid;
+			place-items: center;
+			width: 36px;
+			height: 36px;
+			border: 1.5px solid $accent;
+			border-radius: 50%;
+			color: $accent;
+			transition:
+				background 0.3s ease,
+				color 0.3s ease,
+				rotate 0.3s ease;
+		}
+
+		// the first card: tall cover, big title and the excerpt
+		&.big {
+			.card-cover {
+				aspect-ratio: 16 / 9.5;
 			}
-			.article-meta {
-				margin-top: auto;
+			.card-body strong {
+				max-width: 15em;
+				font-size: clamp(24px, 2vw, 38px);
+				letter-spacing: -0.02em;
+			}
+		}
+		// image on the left, text on the right
+		&.wide {
+			a {
+				flex-direction: row;
+			}
+			.card-cover {
+				width: 42%;
+				aspect-ratio: auto;
+				min-height: 150px;
+				margin: 8px 0 8px 8px;
+				border-radius: 18px;
 			}
 		}
 		&:hover {
@@ -948,6 +1098,11 @@
 
 			.card-cover img {
 				scale: 1.06;
+			}
+			.card-arrow {
+				background: $accent;
+				color: $white;
+				rotate: 45deg;
 			}
 		}
 	}
@@ -959,17 +1114,24 @@
 		align-self: center;
 		display: inline-flex;
 		align-items: center;
-		gap: 8px;
-		padding: 13px 26px;
-		border: 0;
+		gap: 10px;
+		padding: 15px 34px;
+		border: 1px solid rgba($white, 0.9);
 		border-radius: $pill;
-		background: linear-gradient(180deg, #ff7a2a 0%, $accent 100%);
-		box-shadow: 0 10px 22px rgba($accent, 0.3);
+		background: rgba($white, 0.75);
+		box-shadow: 0 12px 28px rgba(#b54a12, 0.12);
 		font: inherit;
 		font-weight: 700;
-		color: $white;
+		color: $black;
 		cursor: pointer;
+		transition: translate 0.3s ease;
 
+		svg {
+			color: $accent;
+		}
+		&:hover {
+			translate: 0 -2px;
+		}
 		.spin {
 			animation: journal-spin 1s linear infinite;
 		}

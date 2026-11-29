@@ -1004,14 +1004,14 @@
 		"all": "All",
 		"sortLabel": "Sort articles",
 		"sort": {
-			"LATEST": "Latest first",
+			"LATEST": "Latest First",
 			"OLDEST": "Oldest first",
 			"MOST_VIEWED": "Most viewed",
 			"MOST_LIKED": "Most liked",
 			"MOST_ENGAGED": "Most popular"
 		},
 		"noneInCategory": "No articles in this category yet.",
-		"more": "Load More",
+		"more": "Load More Articles",
 		"explore": "Explore Articles",
 		"comingSoon": "Coming soon",
 		"popular": "Most popular",
@@ -1020,6 +1020,11 @@
 		"topicsTitle2": "Topic",
 		"topicsText": "Find *articles, tutorials, case studies* and personal reflections across the _topics I write about_.",
 		"articleCount_one": "{{count}} Article",
-		"articleCount_other": "{{count}} Articles"
+		"articleCount_other": "{{count}} Articles",
+		"allTitle1": "All",
+		"allTitle2": "Articles",
+		"allText": "A collection of my *thoughts, tutorials, case studies* and experiences in _development, AI_ and beyond.",
+		"search": "Search articles...",
+		"noneFound": "No articles match your search."
 	}
 }

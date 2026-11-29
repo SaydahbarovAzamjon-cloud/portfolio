@@ -987,7 +987,7 @@
 			"MOST_ENGAGED": "인기순"
 		},
 		"noneInCategory": "이 카테고리에는 아직 글이 없습니다.",
-		"more": "더 보기",
+		"more": "글 더 보기",
 		"explore": "글 둘러보기",
 		"comingSoon": "곧 공개",
 		"popular": "인기 글",
@@ -995,6 +995,11 @@
 		"topicsTitle1": "주제별로",
 		"topicsTitle2": "둘러보기",
 		"topicsText": "*글, 튜토리얼, 케이스 스터디*와 개인적인 회고를 _주제별로_ 찾아보세요.",
-		"articleCount_other": "{{count}}개의 글"
+		"articleCount_other": "{{count}}개의 글",
+		"allTitle1": "전체",
+		"allTitle2": "글",
+		"allText": "*생각, 튜토리얼, 케이스 스터디*, 그리고 _개발과 AI_ 경험을 모아 둔 곳입니다.",
+		"search": "글 검색...",
+		"noneFound": "검색 결과가 없습니다."
 	}
 }
