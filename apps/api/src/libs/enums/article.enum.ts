@@ -21,5 +21,7 @@ export enum ArticleSort {
   OLDEST = 'OLDEST',
   MOST_VIEWED = 'MOST_VIEWED',
   MOST_LIKED = 'MOST_LIKED',
+  /** likes + comments, then views */
+  MOST_ENGAGED = 'MOST_ENGAGED',
 }
 registerEnumType(ArticleSort, { name: 'ArticleSort' });

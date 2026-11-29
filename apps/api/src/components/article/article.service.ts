@@ -44,6 +44,11 @@ const SORTS: Record<ArticleSort, Record<string, 1 | -1>> = {
   [ArticleSort.OLDEST]: { publishedAt: 1, _id: 1 },
   [ArticleSort.MOST_VIEWED]: { viewCount: -1, publishedAt: -1 },
   [ArticleSort.MOST_LIKED]: { likeCount: -1, publishedAt: -1 },
+  [ArticleSort.MOST_ENGAGED]: {
+    engagement: -1,
+    viewCount: -1,
+    publishedAt: -1,
+  },
 };
 
 @Injectable()
@@ -331,13 +336,15 @@ export class ArticleService {
 
     const pipeline: PipelineStage[] = [
       { $match: match },
+      // likes + comments, for the MOST_ENGAGED sort
+      { $addFields: { engagement: { $add: ['$likeCount', '$commentCount'] } } },
       { $sort: sort },
       {
         $facet: {
           list: [
             { $skip: (page - 1) * limit },
             { $limit: limit },
-            { $project: { content: 0 } },
+            { $project: { content: 0, engagement: 0 } },
           ],
           metaCounter: [{ $count: 'total' }],
         },
