@@ -90,6 +90,7 @@ type ArticleShareResult {
 
 enum ArticleSort {
   LATEST
+  MOST_ENGAGED
   MOST_LIKED
   MOST_VIEWED
   OLDEST
