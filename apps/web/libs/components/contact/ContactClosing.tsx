@@ -2,12 +2,30 @@ import React, { useRef } from 'react';
 import Image from 'next/image';
 import { useTranslation } from 'next-i18next/pages';
 import { Box } from '@mui/material';
-import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
 import { LuArrowUpRight, LuSend } from 'react-icons/lu';
 import ScrollRevealText from '../common/ScrollRevealText';
 import peaks from '../../../public/img/experience-hero-bg.webp';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+const SPRING = { stiffness: 80, damping: 18, mass: 0.6 };
+/** Embers rising from the peaks: left (%), size (px), duration and delay (s). Fixed, so server and browser agree. */
+const EMBERS = [
+	[6, 4, 9, 0],
+	[13, 6, 11, 3.2],
+	[21, 3, 8, 5.1],
+	[28, 5, 12, 1.4],
+	[36, 3, 9, 6.8],
+	[44, 6, 13, 2.2],
+	[51, 4, 10, 7.5],
+	[58, 3, 8, 0.8],
+	[64, 5, 11, 4.4],
+	[71, 4, 9, 2.9],
+	[78, 6, 12, 6.1],
+	[85, 3, 10, 1.1],
+	[91, 5, 11, 5.6],
+	[96, 4, 9, 3.7],
+];
 
 /** "Let's Build Something Great Together.": the last word of the site, with a way to start talking. */
 const ContactClosing = () => {
@@ -21,19 +39,74 @@ const ContactClosing = () => {
 	const sunScale = useTransform(scrollYProgress, [0, 1], reduceMotion ? [1, 1] : [0.6, 1.15]);
 	const sunOpacity = useTransform(scrollYProgress, [0.2, 1], [0.3, 1]);
 
+	// the cursor tilts the title and pulls the orbit the other way: a little depth
+	const pointerX = useMotionValue(0);
+	const pointerY = useMotionValue(0);
+	const tiltX = useSpring(useTransform(pointerY, [-0.5, 0.5], [6, -6]), SPRING);
+	const tiltY = useSpring(useTransform(pointerX, [-0.5, 0.5], [-8, 8]), SPRING);
+	const orbitX = useSpring(useTransform(pointerX, [-0.5, 0.5], [30, -30]), SPRING);
+	const orbitY = useSpring(useTransform(pointerY, [-0.5, 0.5], [18, -18]), SPRING);
+	// the button leans toward the cursor while it is over it
+	const magnetX = useSpring(0, { stiffness: 200, damping: 14 });
+	const magnetY = useSpring(0, { stiffness: 200, damping: 14 });
+
 	const lines = [t('contact.closing.title1'), t('contact.closing.title2'), t('contact.closing.title3')];
 
 	/** HANDLERS **/
+	const followPointer = (event: React.PointerEvent<HTMLElement>) => {
+		if (reduceMotion || event.pointerType !== 'mouse') return;
+		const box = event.currentTarget.getBoundingClientRect();
+		pointerX.set((event.clientX - box.left) / box.width - 0.5);
+		pointerY.set((event.clientY - box.top) / box.height - 0.5);
+	};
+	const resetPointer = () => {
+		pointerX.set(0);
+		pointerY.set(0);
+	};
+	const pullButton = (event: React.PointerEvent<HTMLButtonElement>) => {
+		if (reduceMotion || event.pointerType !== 'mouse') return;
+		const box = event.currentTarget.getBoundingClientRect();
+		magnetX.set((event.clientX - box.left - box.width / 2) * 0.25);
+		magnetY.set((event.clientY - box.top - box.height / 2) * 0.35);
+	};
+	const releaseButton = () => {
+		magnetX.set(0);
+		magnetY.set(0);
+	};
+
 	const getInTouch = () => {
 		document.getElementById('contact-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 	};
 
 	return (
-		<Box component={'section'} ref={ref} className={'contact-closing'}>
+		<Box
+			component={'section'}
+			ref={ref}
+			className={'contact-closing'}
+			onPointerMove={followPointer}
+			onPointerLeave={resetPointer}
+		>
 			<motion.span className={'closing-sun'} style={{ scale: sunScale, opacity: sunOpacity }} aria-hidden={'true'} />
 			<motion.span className={'closing-peaks'} style={{ y: peaksY }} aria-hidden={'true'}>
 				<Image src={peaks} alt={''} fill sizes={'100vw'} placeholder={'blur'} />
 			</motion.span>
+			{/* embers drifting up out of the peaks */}
+			{!reduceMotion && (
+				<span className={'closing-embers'} aria-hidden={'true'}>
+					{EMBERS.map(([left, size, duration, delay]) => (
+						<i
+							key={left}
+							style={{
+								left: `${left}%`,
+								width: size * 1.6,
+								height: size * 1.6,
+								animationDuration: `${duration}s`,
+								animationDelay: `${-delay}s`,
+							}}
+						/>
+					))}
+				</span>
+			)}
 
 			<Box className={'closing-main'}>
 				<motion.span
@@ -48,9 +121,15 @@ const ContactClosing = () => {
 					{t('contact.closing.eyebrow')}
 				</motion.span>
 
-				<Box className={'closing-title-wrap'}>
+				<motion.div className={'closing-title-wrap'} style={{ rotateX: tiltX, rotateY: tiltY }}>
 					{/* a glowing orbit around the title, two sparks running along it */}
-					<svg className={'closing-orbit'} viewBox={'0 0 1000 400'} preserveAspectRatio={'none'} aria-hidden={'true'}>
+					<motion.svg
+						className={'closing-orbit'}
+						style={{ x: orbitX, y: orbitY }}
+						viewBox={'0 0 1000 400'}
+						preserveAspectRatio={'none'}
+						aria-hidden={'true'}
+					>
 						<defs>
 							<radialGradient id={'closing-spark'}>
 								<stop offset={'0%'} stopColor={'#ffffff'} />
@@ -77,7 +156,7 @@ const ContactClosing = () => {
 									</animateMotion>
 								</circle>
 							))}
-					</svg>
+					</motion.svg>
 
 					{/* three little rays that burst out when the title arrives */}
 					<span className={'closing-burst'} aria-hidden={'true'}>
@@ -127,7 +206,7 @@ const ContactClosing = () => {
 							transition={{ duration: 1, ease: EASE, delay: 0.9 }}
 						/>
 					</svg>
-				</Box>
+				</motion.div>
 
 				<Box className={'closing-text'}>
 					<ScrollRevealText className={'text'} text={t('contact.closing.text')} dim={0.3} />
@@ -141,6 +220,9 @@ const ContactClosing = () => {
 					whileInView={{ opacity: 1, y: 0, scale: 1 }}
 					viewport={{ once: true, amount: 0.8 }}
 					transition={{ duration: 0.8, ease: EASE, delay: 0.3 }}
+					style={{ x: magnetX, y: magnetY }}
+					onPointerMove={pullButton}
+					onPointerLeave={releaseButton}
 					whileHover={reduceMotion ? undefined : { scale: 1.04 }}
 					whileTap={reduceMotion ? undefined : { scale: 0.97 }}
 				>

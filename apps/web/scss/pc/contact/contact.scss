@@ -875,9 +875,28 @@
 			object-position: 50% 78%;
 		}
 	}
+	// embers: small glowing dots that rise, sway and fade
+	.closing-embers {
+		position: absolute;
+		inset: 40% 0 0;
+		pointer-events: none;
+
+		i {
+			position: absolute;
+			bottom: 0;
+			border-radius: 50%;
+			background: radial-gradient(circle, #fff7e0 0%, #ffb45c 55%, rgba(#ff7a1a, 0) 100%);
+			box-shadow:
+				0 0 12px 3px rgba(#ffb45c, 0.85),
+				0 0 26px 6px rgba(#ff7a1a, 0.35);
+			opacity: 0;
+			animation: closing-ember linear infinite;
+		}
+	}
 	.closing-main {
 		position: relative;
 		z-index: 1;
+		perspective: 900px;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
@@ -888,6 +907,7 @@
 	}
 	.closing-title-wrap {
 		position: relative;
+		transform-style: preserve-3d;
 		width: min(100%, 1100px);
 		padding: clamp(30px, 3vw, 60px) 0 0;
 	}
@@ -1071,5 +1091,24 @@
 		box-shadow:
 			0 20px 44px rgba(#ff3d00, 0.4),
 			0 0 0 18px rgba(#ff3d00, 0);
+	}
+}
+@keyframes closing-ember {
+	0% {
+		opacity: 0;
+		transform: translate(0, 0) scale(0.6);
+	}
+	15% {
+		opacity: 1;
+	}
+	50% {
+		transform: translate(18px, -45vh) scale(1);
+	}
+	85% {
+		opacity: 0.8;
+	}
+	100% {
+		opacity: 0;
+		transform: translate(-12px, -85vh) scale(0.4);
 	}
 }
