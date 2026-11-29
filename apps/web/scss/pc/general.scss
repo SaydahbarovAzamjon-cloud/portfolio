@@ -380,6 +380,8 @@
 				.column {
 					min-width: 0;
 					padding-left: clamp(24px, 3.4vw, 72px);
+					// room before the next column's line, so the arrows don't touch it
+					padding-right: clamp(16px, 2vw, 40px);
 					border-left: 1px solid rgba($black, 0.16);
 					gap: clamp(14px, 1.15vw, 24px);
 
