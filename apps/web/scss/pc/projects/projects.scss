@@ -597,11 +597,47 @@
 			color: $white;
 			box-shadow: 0 10px 22px rgba($accent, 0.3);
 		}
-		.link-github,
-		.link-case {
+		.link-github {
 			background: rgba($white, 0.85);
 			border: 1px solid rgba($black, 0.1);
 			color: $black;
+		}
+		/* an orange light runs around the border and the arrow nudges, so the case study stands out */
+		.link-case {
+			position: relative;
+			isolation: isolate;
+			border: 2px solid transparent;
+			background:
+				linear-gradient(rgba($white, 0.95), rgba($white, 0.95)) padding-box,
+				conic-gradient(
+						from var(--case-spin),
+						rgba($accent, 0.18) 0deg,
+						rgba($accent, 0.18) 180deg,
+						#ffb27a 250deg,
+						$accent 320deg,
+						#ff7a2a 345deg,
+						rgba($accent, 0.18) 360deg
+					)
+					border-box;
+			color: $black;
+			animation: case-spin 2.6s linear infinite;
+
+			&::after {
+				content: '';
+				position: absolute;
+				inset: -2px;
+				z-index: -1;
+				border-radius: inherit;
+				box-shadow: 0 0 0 0 rgba($accent, 0.35);
+				animation: case-bubble 2.6s ease-out infinite;
+			}
+			svg {
+				animation: case-nudge 1.3s ease-in-out infinite;
+			}
+			&:hover {
+				color: $accent;
+				box-shadow: 0 10px 22px rgba($accent, 0.2);
+			}
 		}
 		&.large a {
 			padding: 13px 24px;
@@ -852,7 +888,38 @@
 		translate: 0 5px;
 	}
 }
+@property --case-spin {
+	syntax: '<angle>';
+	inherits: false;
+	initial-value: 0deg;
+}
+@keyframes case-spin {
+	to {
+		--case-spin: 360deg;
+	}
+}
+@keyframes case-bubble {
+	0% {
+		box-shadow: 0 0 0 0 rgba(#ff3d00, 0.45);
+	}
+	70%,
+	100% {
+		box-shadow: 0 0 0 10px rgba(#ff3d00, 0);
+	}
+}
+@keyframes case-nudge {
+	0%,
+	100% {
+		translate: 0 0;
+	}
+	50% {
+		translate: 4px 0;
+	}
+}
 @media (prefers-reduced-motion: reduce) {
+	.link-case,
+	.link-case::after,
+	.link-case svg,
 	.projects-hero-bg,
 	.laptop,
 	.hero-label,
