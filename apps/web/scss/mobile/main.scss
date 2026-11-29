@@ -152,7 +152,11 @@
 			.case-model,
 			.pipeline-row,
 			.gate-grid,
-			.classes-grid {
+			.classes-grid,
+			.eco-grid,
+			.orders-grid,
+			.gs-auth-grid,
+			.case-row.admin-row {
 				grid-template-columns: 1fr;
 			}
 		}
@@ -422,6 +426,12 @@
 			.feature-grid,
 			.explain-grid,
 			.result-tiles,
+			.eco-side,
+			.er-grid,
+			.stock-cards,
+			.gs-auth-list,
+			.admin-grid,
+			.flow-grid,
 			.case-tldr,
 			.decision-grid,
 			.auth-grid,

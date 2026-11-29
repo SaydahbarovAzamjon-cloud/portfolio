@@ -1,7 +1,9 @@
 import React from 'react';
+import Image, { StaticImageData } from 'next/image';
 import { useTranslation } from 'next-i18next/pages';
 import { IconType } from 'react-icons';
-import { LuArrowUpRight, LuCodeXml } from 'react-icons/lu';
+import { LuArrowUpRight, LuCodeXml, LuMaximize2, LuNetwork } from 'react-icons/lu';
+import ScrollRise from '../common/ScrollRise';
 
 /** Building blocks shared by every case study. */
 
@@ -31,4 +33,38 @@ export const useCaseList = (prefix: string) => {
 		const value = t(`${prefix}.${key}`, { returnObjects: true });
 		return Array.isArray(value) ? (value as string[]) : [];
 	};
+};
+
+/** The full entity-relationship diagram from the portfolio, with a link to open it at full size. */
+export const ErDiagram = ({ image, caption }: { image: StaticImageData; caption: string }) => {
+	const { t } = useTranslation('common');
+	return (
+		<ScrollRise className={'case-card case-er'} order={0}>
+			<span className={'er-head'}>
+				<Heading icon={LuNetwork} text={t('caseStudy.common.erTitle')} />
+				<a href={image.src} target={'_blank'} rel={'noreferrer'} className={'code-link'}>
+					<LuMaximize2 />
+					{t('caseStudy.common.erOpen')}
+				</a>
+			</span>
+			{/* shown small; on hover it zooms in around the cursor like a magnifier */}
+			<a
+				href={image.src}
+				target={'_blank'}
+				rel={'noreferrer'}
+				className={'er-frame'}
+				aria-label={t('caseStudy.common.erOpen')}
+				onMouseMove={(event) => {
+					const box = event.currentTarget.getBoundingClientRect();
+					event.currentTarget.style.setProperty('--zoom-x', `${((event.clientX - box.left) / box.width) * 100}%`);
+					event.currentTarget.style.setProperty('--zoom-y', `${((event.clientY - box.top) / box.height) * 100}%`);
+				}}
+			>
+				{/* the original file, so the zoomed view stays sharp */}
+				<Image src={image} alt={caption} unoptimized />
+			</a>
+			<small className={'er-hint'}>{t('caseStudy.common.erHint')}</small>
+			<small className={'case-caption'}>{caption}</small>
+		</ScrollRise>
+	);
 };

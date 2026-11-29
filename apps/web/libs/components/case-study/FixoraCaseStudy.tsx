@@ -44,7 +44,8 @@ import {
 } from 'react-icons/lu';
 import ScrollRise from '../common/ScrollRise';
 import RichText from '../common/RichText';
-import { CodeLink, Heading, useCaseList } from './shared';
+import { CodeLink, ErDiagram, Heading, useCaseList } from './shared';
+import erDiagram from '../../../public/img/projects/fixora/er-diagram.webp';
 import searchShot from '../../../public/img/projects/fixora/search.webp';
 import chatShot from '../../../public/img/projects/fixora/chat.webp';
 import signinShot from '../../../public/img/projects/fixora/signin.webp';
@@ -214,6 +215,8 @@ const FixoraCaseStudy = () => {
 					</ul>
 				</Box>
 			</ScrollRise>
+
+			<ErDiagram image={erDiagram} caption={t(`${K}.erCaption`)} />
 
 			{/* booking & payment lifecycle */}
 			<ScrollRise className={'case-card case-lifecycle'} order={0}>

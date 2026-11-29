@@ -539,7 +539,11 @@
 			"missing": "This project could not be found.",
 			"back": "Back to projects",
 			"next": "Next project:",
-			"soon": "A detailed case study for this project is on the way."
+			"soon": "A detailed case study for this project is on the way.",
+			"console": "Admin Console",
+			"erTitle": "Entity Relationship Diagram",
+			"erOpen": "Open full size",
+			"erHint": "Hover to zoom in · click to open full size"
 		},
 		"fixora": {
 			"badges": ["Live product", "Multi-role", "AI-assisted", "Built solo"],
@@ -665,7 +669,8 @@
 				"Live status updates|Job status and ETA *pushed live* over WebSocket to every connected device.",
 				"Reviews & ratings|Only after a *completed* booking, one review per booking, so ratings stay honest.",
 				"Articles & stories|Verified technicians publish articles and *24-hour stories* to build trust."
-			]
+			],
+			"erCaption": "The real schema: users, devices, bookings, payments, reviews, messages, notifications, articles, comments, follows, likes and views, with every enum."
 		},
 		"carvia": {
 			"badges": ["Live product", "Computer vision", "37 classes", "Built solo"],
@@ -773,6 +778,110 @@
 			"confusionTimes_one": "{{count}}×",
 			"confusionTimes_other": "{{count}}×",
 			"classesNote": "Three of the hardest classes have only *4–7 test images*, and most mistakes are *siblings of the same brand*. More data for those models is the next lever."
+		},
+		"gadget-store": {
+			"badges": ["Live product", "Storefront + SSR admin", "Built solo", "0 → production"],
+			"tldr": [
+				"What|An online gadget store with catalog, cart, checkout, orders and a *separate admin console*.",
+				"My role|Built *solo*: storefront, backend, database, admin console and deployment.",
+				"Stack|React, TypeScript, Vite, Redux Toolkit, Tailwind · Node.js, Express, MongoDB, EJS.",
+				"Key idea|*One backend, two interfaces*: a React shop for customers and a server-rendered console for admins."
+			],
+			"ecoTitle": "User Ecosystem",
+			"ecoLink": "Same Express backend · same MongoDB",
+			"memberTitle": "Member",
+			"memberUrl": "gadjetstore.uz",
+			"memberAlt": "GadgetStore storefront home page",
+			"memberPoints": [
+				"React SPA (Vite + TypeScript)",
+				"Browse products, details, cart and checkout",
+				"Profile and order history",
+				"JWT authentication"
+			],
+			"adminTitle": "Admin",
+			"adminUrl": "gadjetstore.uz/admin",
+			"adminAlt": "GadgetStore admin products table",
+			"adminPoints": [
+				"Server-rendered EJS console",
+				"Manage products, stock and members",
+				"Session authentication",
+				"ADMIN role only"
+			],
+			"modelTitle": "Data Model",
+			"modelRelations": "Member 1 → * Order · Order 1 → * OrderItem · Product 1 → * OrderItem · Member → * View",
+			"modelCaption": "Every order line keeps its own quantity and price, so old orders never change when prices do.",
+			"flowTitle": "Shopping Flow",
+			"flow": ["Add to cart", "Review items", "Enter details", "Place order"],
+			"cartAlt": "GadgetStore cart with two items and the total",
+			"flowText": "Before an order is saved the backend checks *each item, its quantity and the stock*, so the cart can’t promise what the store doesn’t have.",
+			"ordersTitle": "Order Pipeline & Inventory",
+			"status_pause": "PAUSE",
+			"status_pauseText": "New order, waiting to be processed.",
+			"status_process": "PROCESS",
+			"status_processText": "Being prepared and handled.",
+			"status_finish": "FINISH",
+			"status_finishText": "Completed and delivered.",
+			"status_delete": "DELETE",
+			"status_deleteText": "Cancelled: its items go back into stock.",
+			"reserveTitle": "Atomic stock reservation",
+			"reserveText": "Stock drops in *one conditional update* that only succeeds if enough items are left, so two buyers can’t take the last one.",
+			"rollbackTitle": "Automatic rollback",
+			"rollbackText": "If any item in the order fails, the items *already reserved are put back*, so stock never drifts.",
+			"cancelTitle": "Restock on cancel",
+			"cancelText": "Moving an order to *DELETE* returns its quantities to the products.",
+			"loyalty": "When an order moves to *PROCESS*, the member earns a *loyalty point*.",
+			"ordersAlt": "GadgetStore My Orders page with paused, processing and finished tabs",
+			"authTitle": "Auth & Security",
+			"auth": [
+				"JWT member auth|A signed token in a cookie identifies the shopper.",
+				"Session admin auth|Admin sessions are stored in MongoDB, separate from shoppers.",
+				"Protected routes|Middleware checks the member or the ADMIN role before a request reaches the logic.",
+				"Order ownership checks|A member can only see and change their own orders.",
+				"Hashed passwords|Passwords are hashed with bcrypt before they are saved."
+			],
+			"signupAlt": "GadgetStore create account form",
+			"adminTitle2": "SSR Admin Console",
+			"adminFeatures": ["Create products with up to 5 images", "Update stock and status", "Manage members"],
+			"liveTitle": "Real-Time",
+			"liveLead": "Socket.IO connection tracking",
+			"liveMeter": "Live connection count",
+			"liveText": "The server keeps a *live count* of connected shoppers through Socket.IO.",
+			"archTitle": "Architecture & DevOps",
+			"arch": [
+				"React + Vite SPA|Redux Toolkit, axios",
+				"Express + TypeScript (MVC)|router → controller → service → schema · “/” REST JSON · “/admin” EJS pages",
+				"MongoDB|Mongoose, $lookup for orders · Multer uploads"
+			],
+			"archInfra": "Linux VPS · PM2 (cluster mode) · one-command deploy script",
+			"decisionsTitle": "Engineering Decisions",
+			"decisions": [
+				"Why a separate SSR admin?|A different security boundary: admin tools *never ship* in the public bundle.",
+				"Why sessions for admins, JWT for shoppers?|Each fits its client: *server pages* for admins, a *token* for the SPA.",
+				"Why atomic stock updates?|Two buyers can’t take *the last item*: the update is conditional.",
+				"Why backend-driven status?|Storefront and admin follow *the same rules* for every transition."
+			],
+			"qualityTitle": "Quality",
+			"quality": [
+				"TypeScript on both ends",
+				"Layered MVC backend",
+				"Server-side validation before saving",
+				"One-command deploy script"
+			],
+			"challengesTitle": "Challenges",
+			"challenges": [
+				"*Inventory consistency*: order changes move real stock",
+				"*Admin / storefront separation*: React + JWT and EJS + sessions sharing one domain",
+				"*Checkout reliability*: availability, quantity and identity validated before saving",
+				"*VPS operations*: deployment, environment and process health after coding is done"
+			],
+			"futureTitle": "Future",
+			"future": [
+				"*Product analytics* from view and order data",
+				"Stronger payment processing and clearer transaction state",
+				"Faster search and catalog loading as data grows",
+				"Admin automation: reports and alerts"
+			],
+			"erCaption": "The real schema: members, products, orders, order items, views and the MongoDB-stored admin sessions, with every enum."
 		}
 	}
 }
