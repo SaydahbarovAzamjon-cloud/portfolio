@@ -5,6 +5,7 @@ import withLayoutBasic from '../../libs/components/layout/LayoutBasic';
 import ContactHero from '../../libs/components/contact/ContactHero';
 import ContactInfo from '../../libs/components/contact/ContactInfo';
 import ContactForm from '../../libs/components/contact/ContactForm';
+import ContactClosing from '../../libs/components/contact/ContactClosing';
 
 export const getStaticProps = async ({ locale }: { locale: string }) => ({
 	props: {
@@ -18,6 +19,7 @@ const Contact: NextPage = () => {
 			<ContactHero />
 			<ContactInfo />
 			<ContactForm />
+			<ContactClosing />
 		</Stack>
 	);
 };

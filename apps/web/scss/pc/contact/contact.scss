@@ -845,15 +845,231 @@
 		}
 	}
 
+	/* 4. closing */
+	.contact-closing {
+		position: relative;
+		min-height: max(760px, 100vh);
+		padding: clamp(60px, 6vw, 110px) $side clamp(240px, 22vw, 400px);
+		overflow: hidden;
+		text-align: center;
+	}
+	.closing-sun {
+		position: absolute;
+		bottom: 12%;
+		left: 50%;
+		width: clamp(260px, 30vw, 560px);
+		aspect-ratio: 1;
+		margin-left: calc(clamp(260px, 30vw, 560px) / -2);
+		border-radius: 50%;
+		background: radial-gradient(circle, rgba(#fff7d6, 0.95) 0%, rgba(#ffb45c, 0.55) 30%, rgba(#ff7a1a, 0) 70%);
+		pointer-events: none;
+	}
+	.closing-peaks {
+		position: absolute;
+		inset: 52% 0 0;
+		pointer-events: none;
+		mask-image: linear-gradient(180deg, transparent 0%, #000 40%);
+
+		img {
+			object-fit: cover;
+			object-position: 50% 78%;
+		}
+	}
+	.closing-main {
+		position: relative;
+		z-index: 1;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: clamp(18px, 1.8vw, 32px);
+	}
+	.closing-eyebrow {
+		justify-content: center;
+	}
+	.closing-title-wrap {
+		position: relative;
+		width: min(100%, 1100px);
+		padding: clamp(30px, 3vw, 60px) 0 0;
+	}
+	.closing-orbit {
+		position: absolute;
+		top: 8%;
+		left: -12%;
+		width: 124%;
+		height: 120%;
+		rotate: -10deg;
+		overflow: visible;
+		pointer-events: none;
+
+		ellipse {
+			fill: none;
+			stroke: rgba($white, 0.95);
+			stroke-width: 2;
+			vector-effect: non-scaling-stroke;
+			filter: drop-shadow(0 0 6px rgba(#ffb27a, 0.9));
+		}
+	}
+	.closing-burst {
+		position: absolute;
+		top: 2%;
+		right: 14%;
+		width: 70px;
+		height: 70px;
+
+		i {
+			position: absolute;
+			bottom: 0;
+			left: 50%;
+			width: 5px;
+			height: 34px;
+			border-radius: 3px;
+			background: $accent;
+			transform-origin: 50% 100%;
+
+			&:nth-child(1) {
+				rotate: 20deg;
+				translate: -30px -16px;
+			}
+			&:nth-child(2) {
+				rotate: 50deg;
+				translate: -6px -2px;
+			}
+			&:nth-child(3) {
+				rotate: 78deg;
+				translate: 8px 22px;
+			}
+		}
+	}
+	.closing-title {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		font-size: clamp(46px, 5.4vw, 106px);
+		font-weight: 800;
+		font-style: italic;
+		line-height: 0.92;
+		letter-spacing: -0.04em;
+		color: #2a120a;
+	}
+	.closing-line {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0 0.22em;
+
+		&.accent .closing-word {
+			background: linear-gradient(90deg, #ff6a1a 0%, #ff3d00 100%);
+			-webkit-background-clip: text;
+			background-clip: text;
+			color: transparent;
+		}
+	}
+	.closing-mask {
+		display: inline-block;
+		overflow: hidden;
+		padding: 0 0.1em 0.08em 0.04em;
+		line-height: inherit;
+	}
+	.closing-word {
+		display: inline-block;
+		line-height: inherit;
+		transform-origin: 0 100%;
+	}
+	.closing-stroke {
+		display: block;
+		width: min(60%, 420px);
+		margin-right: auto;
+		margin-left: auto;
+		height: clamp(18px, 1.8vw, 30px);
+		overflow: visible;
+
+		path {
+			fill: none;
+			stroke: $accent;
+			stroke-width: 5;
+			stroke-linecap: round;
+			vector-effect: non-scaling-stroke;
+		}
+	}
+	.closing-text {
+		max-width: 40em;
+
+		.text {
+			font-size: clamp(16px, 1.3vw, 23px);
+			line-height: 1.6;
+			color: #5c463c;
+		}
+	}
+	.closing-button {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		gap: 14px;
+		margin-top: clamp(6px, 1vw, 20px);
+		padding: clamp(18px, 1.4vw, 26px) clamp(46px, 4vw, 80px);
+		overflow: hidden;
+		border: 0;
+		border-radius: $pill;
+		background: linear-gradient(90deg, #ff7a1a 0%, #ff3d00 100%);
+		box-shadow: 0 20px 44px rgba($accent, 0.4);
+		font: inherit;
+		font-size: clamp(17px, 1.35vw, 24px);
+		font-weight: 700;
+		color: $white;
+		cursor: pointer;
+		animation: closing-pulse 2.8s ease-out infinite;
+
+		svg:first-of-type {
+			font-size: 1.25em;
+		}
+		// a light sweeping across the button every few seconds
+		.button-shine {
+			position: absolute;
+			top: 0;
+			left: -60%;
+			width: 40%;
+			height: 100%;
+			background: linear-gradient(100deg, transparent 0%, rgba($white, 0.55) 50%, transparent 100%);
+			animation: closing-shine 3.2s ease-in-out infinite;
+		}
+	}
+
 }
 
 @media (prefers-reduced-motion: reduce) {
 	.contact-page .visual-orbit circle {
 		display: none;
 	}
+	.contact-page .closing-button,
+	.contact-page .button-shine {
+		animation: none !important;
+	}
 }
 @keyframes contact-spin {
 	to {
 		rotate: 360deg;
+	}
+}
+@keyframes closing-shine {
+	0%,
+	55% {
+		left: -60%;
+	}
+	100% {
+		left: 130%;
+	}
+}
+@keyframes closing-pulse {
+	0% {
+		box-shadow:
+			0 20px 44px rgba(#ff3d00, 0.4),
+			0 0 0 0 rgba(#ff3d00, 0.35);
+	}
+	70%,
+	100% {
+		box-shadow:
+			0 20px 44px rgba(#ff3d00, 0.4),
+			0 0 0 18px rgba(#ff3d00, 0);
 	}
 }

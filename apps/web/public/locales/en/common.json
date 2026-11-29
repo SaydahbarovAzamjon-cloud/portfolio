@@ -1122,6 +1122,14 @@
 			"sent": "Thank you! Your message has been sent. I'll get back to you soon.",
 			"failed": "Something went wrong. Please try again, or email me directly.",
 			"tooShort": "Please write at least 10 characters."
+		},
+		"closing": {
+			"eyebrow": "Closing",
+			"title1": "Let's Build",
+			"title2": "Something Great",
+			"title3": "Together.",
+			"text": "Whether it's a *project, a collaboration*, or just a conversation about tech, AI or ideas, _I'm always open to talk_.",
+			"button": "Get in Touch"
 		}
 	}
 }
