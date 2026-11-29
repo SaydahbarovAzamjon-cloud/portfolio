@@ -959,5 +959,53 @@
 				"*Calibrated confidence*, like in CarVia"
 			]
 		}
+	},
+	"journal": {
+		"eyebrow": "Journal",
+		"title1": "Thoughts, Ideas &",
+		"title2": "Discoveries.",
+		"text": "A space where I write about what I *learn and build*: _full-stack development_, AI and computer vision, and life as an engineer in Korea.",
+		"stat_articles": "Articles",
+		"stat_views": "Total Views",
+		"stat_likes": "Total Likes",
+		"categories": {
+			"DEVELOPMENT": {
+				"name": "Development",
+				"topics": "Frontend, Backend, Architecture"
+			},
+			"AI_ML": {
+				"name": "AI & Machine Learning",
+				"topics": "AI, CV, LLMs, Experiments"
+			},
+			"PERSONAL": {
+				"name": "Personal Journal",
+				"topics": "Reflections, IT News, Life"
+			},
+			"FREELANCE": {
+				"name": "Freelance",
+				"topics": "Projects, Clients and Tips"
+			}
+		},
+		"featured": "Featured",
+		"read": "Read Article",
+		"latest": "Latest Articles",
+		"viewAll": "View All Articles",
+		"latestEmpty": "More articles are *on the way*.",
+		"minRead": "{{count}} min read",
+		"views": "Views",
+		"likes": "Likes",
+		"comments": "Comments",
+		"emptyTitle": "The first articles are being written",
+		"emptyText": "Notes on *building real products*, training models and _life in Korea_ will appear here as soon as they are published.",
+		"all": "All",
+		"sortLabel": "Sort articles",
+		"sort": {
+			"LATEST": "Latest first",
+			"OLDEST": "Oldest first",
+			"MOST_VIEWED": "Most viewed",
+			"MOST_LIKED": "Most liked"
+		},
+		"noneInCategory": "No articles in this category yet.",
+		"more": "Load More"
 	}
 }

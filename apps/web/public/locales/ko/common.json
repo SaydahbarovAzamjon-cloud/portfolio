@@ -935,5 +935,53 @@
 			"nextTitle": "다음 단계",
 			"next": ["별도 테스트 세트가 있는 *더 큰 데이터셋*", "더 많은 음식 카테고리", "CarVia처럼 *보정된 신뢰도*"]
 		}
+	},
+	"journal": {
+		"eyebrow": "저널",
+		"title1": "생각, 아이디어 &",
+		"title2": "발견.",
+		"text": "*배우고 만든 것*을 기록하는 공간입니다. _풀스택 개발_, AI와 컴퓨터 비전, 그리고 한국에서 엔지니어로 살아가는 이야기를 씁니다.",
+		"stat_articles": "글",
+		"stat_views": "총 조회수",
+		"stat_likes": "총 좋아요",
+		"categories": {
+			"DEVELOPMENT": {
+				"name": "개발",
+				"topics": "프론트엔드, 백엔드, 아키텍처"
+			},
+			"AI_ML": {
+				"name": "AI & 머신러닝",
+				"topics": "AI, CV, LLM, 실험"
+			},
+			"PERSONAL": {
+				"name": "개인 저널",
+				"topics": "회고, IT 뉴스, 일상"
+			},
+			"FREELANCE": {
+				"name": "프리랜스",
+				"topics": "프로젝트, 클라이언트, 팁"
+			}
+		},
+		"featured": "추천",
+		"read": "글 읽기",
+		"latest": "최신 글",
+		"viewAll": "전체 글 보기",
+		"latestEmpty": "더 많은 글이 *준비 중*입니다.",
+		"minRead": "{{count}}분 읽기",
+		"views": "조회수",
+		"likes": "좋아요",
+		"comments": "댓글",
+		"emptyTitle": "첫 글을 쓰고 있습니다",
+		"emptyText": "*실제 서비스를 만든 과정*, 모델 학습, 그리고 _한국 생활_에 대한 글이 발행되는 대로 이곳에 올라옵니다.",
+		"all": "전체",
+		"sortLabel": "글 정렬",
+		"sort": {
+			"LATEST": "최신순",
+			"OLDEST": "오래된순",
+			"MOST_VIEWED": "조회수순",
+			"MOST_LIKED": "좋아요순"
+		},
+		"noneInCategory": "이 카테고리에는 아직 글이 없습니다.",
+		"more": "더 보기"
 	}
 }

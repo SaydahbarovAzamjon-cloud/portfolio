@@ -114,6 +114,26 @@
 
 @media (max-width: $tablet) {
 	#pc-wrap {
+		// journal (tablet): stacked hero, two category columns, one highlights column
+		.journal-page {
+			.journal-hero-main,
+			.journal-highlights {
+				grid-template-columns: 1fr;
+			}
+			.journal-hero-text {
+				margin-top: 0;
+			}
+			.journal-hero-bg {
+				width: 90%;
+				height: 60%;
+				opacity: 0.5;
+			}
+			.journal-categories,
+			.journal-grid {
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+			}
+		}
+
 		.philosophy .philosophy-head {
 			grid-template-columns: 1fr;
 		}
@@ -424,6 +444,31 @@
 
 @media (max-width: $mobile) {
 	#pc-wrap {
+		.journal-page {
+			.title .title-line {
+				white-space: normal;
+			}
+			.journal-categories,
+			.journal-grid {
+				grid-template-columns: 1fr;
+			}
+			.journal-featured .featured-body > * {
+				max-width: none;
+			}
+			.journal-featured .featured-cover::after {
+				background: linear-gradient(180deg, rgba(#fff1e6, 0.95) 0%, rgba(#fff1e6, 0.85) 70%, rgba(#fff1e6, 0.6) 100%);
+			}
+			.journal-latest .latest-item {
+				align-items: flex-start;
+			}
+			.journal-toolbar {
+				border-radius: 20px;
+			}
+			.journal-sort {
+				width: 100%;
+			}
+		}
+
 		.case-page {
 			.feature-grid,
 			.explain-grid,

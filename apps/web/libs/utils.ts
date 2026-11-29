@@ -1,4 +1,5 @@
 import { LocalizedText } from './types/common';
+import { REACT_APP_API_URL } from './config';
 
 /** Picks the text for the current language; Korean falls back to English. */
 export const localize = (text: LocalizedText | null | undefined, locale: string | undefined): string => {
@@ -44,3 +45,20 @@ export const formatMonth = (date: string, locale: string | undefined): string =>
 	if (locale === 'ko') return `${value.getUTCFullYear()}.${String(value.getUTCMonth() + 1).padStart(2, '0')}`;
 	return new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(value);
 };
+
+/** "Oct 28, 2026" / "2026.10.28" (UTC, so the server and the browser print the same). */
+export const formatDay = (date: string, locale: string | undefined): string => {
+	const value = new Date(date);
+	if (locale === 'ko') {
+		const pad = (n: number) => String(n).padStart(2, '0');
+		return `${value.getUTCFullYear()}.${pad(value.getUTCMonth() + 1)}.${pad(value.getUTCDate())}`;
+	}
+	return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(value);
+};
+
+/** 12600 → "12.6K". */
+export const compactNumber = (value: number): string =>
+	new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 }).format(value);
+
+/** Uploaded files come back as "/uploads/..." from the API; full URLs are kept as they are. */
+export const mediaSrc = (url: string): string => (/^https?:\/\//.test(url) ? url : `${REACT_APP_API_URL}${url}`);

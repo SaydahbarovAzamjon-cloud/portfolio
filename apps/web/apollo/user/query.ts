@@ -279,3 +279,61 @@ export const GET_EXPERIENCES = gql`
 		}
 	}
 `;
+
+/**************************
+ *         JOURNAL        *
+ *************************/
+
+export const GET_ARTICLES = gql`
+	query GetArticles($input: ArticlesInquiry) {
+		getArticles(input: $input) {
+			list {
+				_id
+				slug
+				title {
+					en
+					ko
+				}
+				excerpt {
+					en
+					ko
+				}
+				category
+				tags
+				cover {
+					url
+					alt {
+						en
+						ko
+					}
+				}
+				publishedAt
+				featured
+				readingTime {
+					en
+					ko
+				}
+				viewCount
+				likeCount
+				commentCount
+			}
+			metaCounter {
+				total
+			}
+		}
+	}
+`;
+
+export const GET_JOURNAL_STATS = gql`
+	query GetJournalStats {
+		getJournalStats {
+			totalArticles
+			totalViews
+			totalLikes
+			categories {
+				category
+				count
+			}
+		}
+	}
+`;
