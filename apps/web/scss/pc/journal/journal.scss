@@ -515,6 +515,29 @@
 		font-weight: 700;
 		color: $accent;
 	}
+	// heart and comment counters on the cards are buttons
+	.meta-action {
+		margin: -4px -6px;
+		padding: 4px 6px;
+		border-radius: $pill;
+		cursor: pointer;
+		transition:
+			background 0.25s ease,
+			color 0.25s ease;
+
+		&:hover {
+			background: rgba($accent, 0.1);
+			color: $accent;
+		}
+		&.like.on {
+			color: $accent;
+
+			svg {
+				fill: $accent;
+				animation: journal-pop 0.45s ease;
+			}
+		}
+	}
 	.article-meta {
 		display: flex;
 		flex-wrap: wrap;
@@ -1153,6 +1176,11 @@
 	}
 	50% {
 		translate: 0 -6px;
+	}
+}
+@keyframes journal-pop {
+	50% {
+		scale: 1.4;
 	}
 }
 @keyframes journal-spin {

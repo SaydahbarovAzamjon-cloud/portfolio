@@ -216,6 +216,16 @@ const ArticleView = ({ slug }: { slug: string }) => {
 		return () => observer.disconnect();
 	}, [headings]);
 
+	useEffect(() => {
+		// "/journal/slug#comments": the comments render after the article loads, so scroll once it is there
+		if (!article || window.location.hash !== '#comments') return;
+		const timer = setTimeout(
+			() => document.getElementById('comments')?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
+			300,
+		);
+		return () => clearTimeout(timer);
+	}, [article]);
+
 	if (loading && !article) return <Stack className={'article-page loading'} />;
 	if (error || !article) {
 		return (

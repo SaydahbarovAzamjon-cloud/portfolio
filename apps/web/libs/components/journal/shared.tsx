@@ -1,4 +1,5 @@
 import React from 'react';
+import { makeVar, useMutation, useReactiveVar } from '@apollo/client';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next/pages';
@@ -15,6 +16,7 @@ import {
 	LuSparkles,
 } from 'react-icons/lu';
 import { ArticleCategory } from '../../enums/article.enum';
+import { LIKE_ARTICLE } from '../../../apollo/user/mutation';
 import { Article } from '../../types/article/article';
 import { compactNumber, formatDay, localize, mediaSrc } from '../../utils';
 import peaks from '../../../public/img/experience-hero-bg.webp';
@@ -28,6 +30,82 @@ export const CATEGORIES: { key: ArticleCategory; icon: IconType }[] = [
 	{ key: ArticleCategory.PERSONAL, icon: LuBookOpen },
 	{ key: ArticleCategory.FREELANCE, icon: LuBriefcaseBusiness },
 ];
+
+/** Articles this visitor liked in this visit, so every card of the same article agrees. */
+export const likedArticles = makeVar<Record<string, boolean>>({});
+
+interface LikeResult {
+	likeArticle: { data: { articleId: string; liked: boolean; likeCount: number } };
+}
+
+/** The heart on a card: likes / unlikes right there, without opening the article. */
+const LikeCount = ({ article }: { article: Article }) => {
+	const { t } = useTranslation('common');
+	const liked = useReactiveVar(likedArticles)[article._id] ?? false;
+	const [likeArticle, { loading }] = useMutation<LikeResult>(LIKE_ARTICLE, {
+		// the new count goes into every card showing this article
+		update: (cache, { data }) => {
+			const result = data?.likeArticle.data;
+			if (!result) return;
+			cache.modify({
+				id: cache.identify({ __typename: 'Article', _id: article._id }),
+				fields: { likeCount: () => result.likeCount },
+			});
+			likedArticles({ ...likedArticles(), [article._id]: result.liked });
+		},
+	});
+
+	/** HANDLERS **/
+	const toggle = (event: React.MouseEvent | React.KeyboardEvent) => {
+		// the card around it is a link: like here, don't open the article
+		event.preventDefault();
+		event.stopPropagation();
+		if (!loading) void likeArticle({ variables: { articleId: article._id } }).catch(() => undefined);
+	};
+
+	return (
+		<span
+			role={'button'}
+			tabIndex={0}
+			className={`meta-action like ${liked ? 'on' : ''}`}
+			title={t('journal.likes')}
+			aria-pressed={liked}
+			onClick={toggle}
+			onKeyDown={(event) => {
+				if (event.key === 'Enter' || event.key === ' ') toggle(event);
+			}}
+		>
+			<LuHeart />
+			{compactNumber(article.likeCount)}
+		</span>
+	);
+};
+
+/** The comment count on a card: opens the article right at its comments. */
+const CommentCount = ({ article }: { article: Article }) => {
+	const { t } = useTranslation('common');
+	const router = useRouter();
+	const open = (event: React.MouseEvent | React.KeyboardEvent) => {
+		event.preventDefault();
+		event.stopPropagation();
+		void router.push(`/journal/${article.slug}#comments`);
+	};
+	return (
+		<span
+			role={'link'}
+			tabIndex={0}
+			className={'meta-action'}
+			title={t('journal.comments')}
+			onClick={open}
+			onKeyDown={(event) => {
+				if (event.key === 'Enter') open(event);
+			}}
+		>
+			<LuMessageSquare />
+			{compactNumber(article.commentCount)}
+		</span>
+	);
+};
 
 /** Date, reading time and the counters under an article title. */
 export const ArticleMeta = ({
@@ -60,16 +138,8 @@ export const ArticleMeta = ({
 				<LuEye />
 				{compactNumber(article.viewCount)}
 			</span>
-			<span title={t('journal.likes')}>
-				<LuHeart />
-				{compactNumber(article.likeCount)}
-			</span>
-			{!short && (
-				<span title={t('journal.comments')}>
-					<LuMessageSquare />
-					{compactNumber(article.commentCount)}
-				</span>
-			)}
+			<LikeCount article={article} />
+			{!short && <CommentCount article={article} />}
 		</span>
 	);
 };
