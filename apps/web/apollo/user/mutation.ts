@@ -23,3 +23,35 @@ export const SEND_CONTACT_MESSAGE = gql`
 		}
 	}
 `;
+
+/**************************
+ *         JOURNAL        *
+ *************************/
+
+export const LIKE_ARTICLE = gql`
+	mutation LikeArticle($articleId: String!) {
+		likeArticle(articleId: $articleId) {
+			data {
+				articleId
+				liked
+				likeCount
+			}
+		}
+	}
+`;
+
+export const SHARE_ARTICLE = gql`
+	mutation ShareArticle($articleId: String!) {
+		shareArticle(articleId: $articleId) {
+			shareCount
+		}
+	}
+`;
+
+export const CREATE_COMMENT = gql`
+	mutation CreateComment($input: CommentInput!) {
+		createComment(input: $input) {
+			message
+		}
+	}
+`;

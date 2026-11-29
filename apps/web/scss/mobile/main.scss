@@ -114,6 +114,20 @@
 
 @media (max-width: $tablet) {
 	#pc-wrap {
+		// article page (tablet): the sidebar moves under the text
+		.article-page {
+			.article-main {
+				grid-template-columns: minmax(0, 1fr);
+			}
+			.article-side {
+				position: static;
+			}
+			.article-cover {
+				inset: 0;
+				opacity: 0.35;
+			}
+		}
+
 		// journal (tablet): stacked hero, two category columns, one highlights column
 		.journal-page {
 			.journal-hero-main,
@@ -455,6 +469,22 @@
 
 @media (max-width: $mobile) {
 	#pc-wrap {
+		.article-page {
+			.byline-author {
+				padding-right: 0;
+				border-right: 0;
+			}
+			.byline-actions {
+				margin-left: 0;
+			}
+			.comment-form .form-row {
+				grid-template-columns: 1fr;
+			}
+			.comment-form > .comment-avatar {
+				display: none;
+			}
+		}
+
 		.journal-page {
 			.title .title-line {
 				white-space: normal;

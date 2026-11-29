@@ -337,3 +337,63 @@ export const GET_JOURNAL_STATS = gql`
 		}
 	}
 `;
+
+export const GET_ARTICLE = gql`
+	query GetArticle($slug: String!) {
+		getArticle(slug: $slug) {
+			_id
+			slug
+			title {
+				en
+				ko
+			}
+			excerpt {
+				en
+				ko
+			}
+			content {
+				en
+				ko
+			}
+			category
+			tags
+			cover {
+				url
+				alt {
+					en
+					ko
+				}
+			}
+			publishedAt
+			featured
+			readingTime {
+				en
+				ko
+			}
+			viewCount
+			likeCount
+			commentCount
+			shareCount
+			meLiked
+		}
+	}
+`;
+
+export const GET_COMMENTS = gql`
+	query GetComments($articleId: String!) {
+		getComments(articleId: $articleId) {
+			_id
+			authorName
+			content
+			isOwnerReply
+			createdAt
+			replies {
+				_id
+				authorName
+				content
+				isOwnerReply
+				createdAt
+			}
+		}
+	}
+`;

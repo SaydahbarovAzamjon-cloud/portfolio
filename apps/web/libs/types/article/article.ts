@@ -23,6 +23,22 @@ export interface Article {
 	commentCount: number;
 }
 
+/** One article page: the body, the share count and whether this visitor liked it. */
+export interface ArticleDetail extends Article {
+	content?: LocalizedText | null;
+	shareCount: number;
+	meLiked?: boolean | null;
+}
+
+export interface ArticleComment {
+	_id: string;
+	authorName: string;
+	content: string;
+	isOwnerReply: boolean;
+	createdAt: string;
+	replies?: ArticleComment[] | null;
+}
+
 export interface Articles {
 	list: Article[];
 	metaCounter?: TotalCounter[] | null;
