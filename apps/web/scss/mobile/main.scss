@@ -122,6 +122,17 @@
 			.contact-visual {
 				min-height: 560px;
 			}
+			.info-main,
+			.form-main {
+				grid-template-columns: 1fr;
+			}
+			.form-envelope {
+				display: none;
+			}
+			.info-right {
+				padding-left: 0;
+				border-left: 0;
+			}
 		}
 
 		// article page (tablet): the sidebar moves under the text
@@ -494,6 +505,28 @@
 			}
 			.contact-visual {
 				min-height: 440px;
+			}
+			.social-grid,
+			.form-grid {
+				grid-template-columns: 1fr;
+			}
+			.field-label {
+				padding-left: 0;
+			}
+			.form-card {
+				border-radius: 28px;
+			}
+			.email-row {
+				flex-wrap: wrap;
+			}
+			.email-send {
+				width: 100%;
+			}
+			.email-plane {
+				display: none;
+			}
+			.email-text strong {
+				font-size: 16px;
 			}
 		}
 

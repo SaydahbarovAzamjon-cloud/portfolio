@@ -34,7 +34,7 @@ const ContactHero = () => {
 	/** HANDLERS **/
 	// the form further down the page, or straight to email while there is none
 	const getInTouch = (event: React.MouseEvent<HTMLAnchorElement>) => {
-		const form = document.getElementById('contact-form');
+		const form = document.getElementById('contact-form') ?? document.getElementById('contact-info');
 		if (!form) return;
 		event.preventDefault();
 		form.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -148,8 +148,6 @@ const ContactHero = () => {
 						animate={{ opacity: 1, y: 0 }}
 						transition={{ duration: 1.1, ease: EASE, delay: 0.35 }}
 					>
-						{/* the seat under the legs (the cut-out photo has none) */}
-						<span className={'visual-seat'} />
 						<Image src={portrait} alt={''} fill priority sizes={'(max-width: 1024px) 70vw, 30vw'} />
 					</motion.span>
 				</Box>

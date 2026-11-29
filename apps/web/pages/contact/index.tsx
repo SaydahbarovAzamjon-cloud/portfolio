@@ -3,6 +3,8 @@ import { Stack } from '@mui/material';
 import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
 import withLayoutBasic from '../../libs/components/layout/LayoutBasic';
 import ContactHero from '../../libs/components/contact/ContactHero';
+import ContactInfo from '../../libs/components/contact/ContactInfo';
+import ContactForm from '../../libs/components/contact/ContactForm';
 
 export const getStaticProps = async ({ locale }: { locale: string }) => ({
 	props: {
@@ -14,6 +16,8 @@ const Contact: NextPage = () => {
 	return (
 		<Stack className={'contact-page'}>
 			<ContactHero />
+			<ContactInfo />
+			<ContactForm />
 		</Stack>
 	);
 };

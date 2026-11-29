@@ -230,7 +230,7 @@
 		bottom: 0;
 		left: 50%;
 		height: 100%;
-		aspect-ratio: 618 / 1191;
+		aspect-ratio: 602 / 1169;
 		translate: -50% 0;
 		z-index: 1;
 
@@ -240,23 +240,620 @@
 			filter: drop-shadow(0 30px 40px rgba(#3a1408, 0.25));
 		}
 	}
-	// a soft grey seat, placed where the cube was in the photo
-	.visual-seat {
-		position: absolute;
-		top: 63.5%;
-		left: 26%;
-		width: 48%;
-		height: 25%;
-		border-radius: 6px;
-		background: linear-gradient(180deg, #6d6a6c 0%, #4d4a4d 55%, #3b393b 100%);
-		box-shadow:
-			inset 0 6px 10px rgba($white, 0.12),
-			0 30px 40px rgba(#3a1408, 0.3);
+	/* 2. let's talk: email card + social networks */
+	.contact-info {
+		position: relative;
+		padding: clamp(50px, 5vw, 100px) $side clamp(160px, 14vw, 260px);
+		overflow: hidden;
 	}
+	// peaks along the bottom, rising out of the clouds
+	.info-peaks {
+		position: absolute;
+		inset: 45% 0 0;
+		z-index: 0;
+		mask-image: linear-gradient(180deg, transparent 0%, #000 45%);
+		pointer-events: none;
+
+		img {
+			object-fit: cover;
+			object-position: 50% 75%;
+		}
+	}
+	.info-main {
+		position: relative;
+		z-index: 1;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: clamp(30px, 4vw, 80px);
+	}
+	.info-left {
+		display: flex;
+		flex-direction: column;
+		gap: clamp(26px, 2.4vw, 44px);
+	}
+	.info-head {
+		display: flex;
+		flex-direction: column;
+
+		h2 {
+			margin-top: clamp(16px, 1.6vw, 30px);
+			font-size: clamp(54px, 6vw, 116px);
+			font-weight: 800;
+			font-style: italic;
+			line-height: 1;
+			letter-spacing: -0.04em;
+			color: #2a120a;
+
+			.accent {
+				padding-right: 0.08em;
+				background: linear-gradient(90deg, #ff6a1a 0%, #ff3d00 100%);
+				-webkit-background-clip: text;
+				background-clip: text;
+				color: transparent;
+			}
+		}
+		.text {
+			max-width: 30em;
+			margin-top: clamp(14px, 1.4vw, 26px);
+			font-size: clamp(16px, 1.2vw, 22px);
+			line-height: 1.55;
+			color: #5c463c;
+		}
+	}
+	.info-eyebrow,
+	.social-eyebrow {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		font-size: clamp(13px, 0.9vw, 16px);
+		font-weight: 800;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: $black;
+
+		b {
+			font-weight: 600;
+			color: $accent;
+		}
+		.line {
+			width: 46px;
+			height: 1px;
+			background: rgba($black, 0.4);
+		}
+	}
+	.social-eyebrow b {
+		font-size: 1.6em;
+		font-weight: 800;
+		font-style: italic;
+		letter-spacing: -0.1em;
+	}
+	.info-stroke {
+		width: min(100%, 560px);
+		height: 22px;
+		margin-top: -4px;
+		overflow: visible;
+
+		path {
+			fill: none;
+			stroke: #ff6a1a;
+			stroke-width: 4;
+			stroke-linecap: round;
+			vector-effect: non-scaling-stroke;
+		}
+	}
+
+	.email-card {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: clamp(22px, 2vw, 36px);
+		max-width: 680px;
+		padding: clamp(26px, 2.4vw, 46px);
+		border-radius: 40px;
+		border: 1px solid rgba($white, 0.85);
+		background: linear-gradient(160deg, rgba(#fff6ef, 0.7) 0%, rgba(#ffd9bf, 0.35) 100%);
+		backdrop-filter: blur(14px);
+		box-shadow: 0 30px 70px rgba(#b54a12, 0.14);
+
+		> :not(.email-plane) {
+			position: relative;
+			z-index: 1;
+		}
+	}
+	.email-row {
+		display: flex;
+		align-items: center;
+		gap: clamp(16px, 1.6vw, 28px);
+		min-width: 0;
+	}
+	.email-icon {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: clamp(64px, 5vw, 96px);
+		aspect-ratio: 1;
+		border-radius: 24px;
+		background: linear-gradient(160deg, #fff 0%, #ffe9da 100%);
+		box-shadow: 0 12px 26px rgba(#b54a12, 0.14);
+		font-size: clamp(28px, 2.2vw, 42px);
+		color: $accent;
+	}
+	.email-text {
+		min-width: 0;
+
+		small {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			font-size: clamp(15px, 1.1vw, 20px);
+			font-weight: 600;
+			color: $black;
+		}
+		strong {
+			display: block;
+			overflow-wrap: anywhere;
+			font-size: clamp(18px, 1.6vw, 30px);
+			font-weight: 800;
+			color: $black;
+		}
+	}
+	.email-copy {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 32px;
+		height: 32px;
+		border: 0;
+		border-radius: 10px;
+		background: rgba($white, 0.75);
+		font-size: 17px;
+		color: $muted;
+		cursor: pointer;
+		transition:
+			background 0.3s ease,
+			color 0.3s ease;
+
+		&:hover {
+			background: $accent;
+			color: $white;
+		}
+	}
+	.email-send {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 12px;
+		min-width: min(100%, 340px);
+		padding: clamp(15px, 1.2vw, 22px) 36px;
+		border-radius: $pill;
+		background: linear-gradient(90deg, #ff7a1a 0%, #ff3d00 100%);
+		box-shadow: 0 16px 34px rgba($accent, 0.35);
+		font-size: clamp(16px, 1.2vw, 21px);
+		font-weight: 700;
+		color: $white;
+		transition: translate 0.3s ease;
+
+		svg {
+			transition: translate 0.3s ease;
+		}
+		&:hover {
+			translate: 0 -3px;
+
+			svg {
+				translate: 3px -3px;
+			}
+		}
+	}
+	.email-plane {
+		position: absolute;
+		right: 3%;
+		bottom: -22%;
+		width: 34%;
+		aspect-ratio: 3 / 2;
+		pointer-events: none;
+
+		.plane-trail {
+			position: absolute;
+			inset: 0;
+			width: 100%;
+			height: 100%;
+			overflow: visible;
+
+			path {
+				fill: none;
+				stroke: rgba($white, 0.9);
+				stroke-width: 2;
+			}
+		}
+		.plane-icon {
+			position: absolute;
+			top: 0;
+			right: 0;
+			display: block;
+			font-size: clamp(60px, 5.4vw, 104px);
+			color: $white;
+			filter: drop-shadow(0 14px 20px rgba(#b54a12, 0.3));
+
+			svg {
+				fill: rgba(#ffd2b3, 0.9);
+			}
+		}
+	}
+
+	.info-right {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		gap: clamp(22px, 2vw, 36px);
+		padding-left: clamp(20px, 3vw, 60px);
+		border-left: 1px solid rgba($accent, 0.25);
+	}
+	.social-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: clamp(14px, 1.4vw, 26px);
+	}
+	.social-card {
+		display: flex;
+		align-items: flex-start;
+		gap: clamp(14px, 1.3vw, 24px);
+		padding: clamp(20px, 1.8vw, 34px);
+		border-radius: 32px;
+		border: 1px solid rgba($white, 0.85);
+		background: linear-gradient(160deg, rgba(#fff6ef, 0.75) 0%, rgba(#ffe1cc, 0.4) 100%);
+		backdrop-filter: blur(12px);
+		box-shadow: 0 20px 46px rgba(#b54a12, 0.1);
+		white-space: normal;
+		color: $black;
+		transition:
+			translate 0.35s ease,
+			box-shadow 0.35s ease;
+
+		.social-icon {
+			flex: none;
+			display: grid;
+			place-items: center;
+			width: clamp(48px, 3.6vw, 66px);
+			aspect-ratio: 1;
+			border-radius: 16px;
+			font-size: clamp(24px, 1.9vw, 34px);
+			color: $white;
+		}
+		&.linkedin .social-icon {
+			background: #0a66c2;
+		}
+		&.github .social-icon {
+			border-radius: 50%;
+			background: #181717;
+		}
+		&.instagram .social-icon {
+			background: radial-gradient(circle at 30% 110%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+		}
+		&.telegram .social-icon {
+			border-radius: 50%;
+			background: #229ed9;
+		}
+		&.x .social-icon {
+			background: $black;
+		}
+		.social-text {
+			display: flex;
+			flex-direction: column;
+			gap: 8px;
+
+			strong {
+				display: inline-flex;
+				align-items: center;
+				gap: 10px;
+				font-size: clamp(19px, 1.5vw, 28px);
+				font-weight: 800;
+
+				svg {
+					color: $accent;
+					transition: translate 0.3s ease;
+				}
+			}
+			small {
+				font-size: clamp(14px, 1vw, 18px);
+				line-height: 1.45;
+				color: #5c463c;
+			}
+		}
+		&:hover {
+			translate: 0 -6px;
+			box-shadow: 0 30px 60px rgba(#b54a12, 0.18);
+
+			.social-text strong svg {
+				translate: 3px -3px;
+			}
+		}
+	}
+
+	/* 3. send me a message */
+	.contact-form-section {
+		position: relative;
+		padding: clamp(40px, 4vw, 80px) $side clamp(170px, 15vw, 280px);
+		overflow: hidden;
+	}
+	.form-peaks {
+		position: absolute;
+		inset: 55% 0 0;
+		z-index: 0;
+		mask-image: linear-gradient(180deg, transparent 0%, #000 50%);
+		pointer-events: none;
+
+		img {
+			object-fit: cover;
+			object-position: 50% 80%;
+		}
+	}
+	.form-main {
+		position: relative;
+		z-index: 1;
+		display: grid;
+		grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+		align-items: start;
+		gap: clamp(30px, 4vw, 80px);
+	}
+	.form-intro {
+		display: flex;
+		flex-direction: column;
+
+		h2 {
+			margin-top: clamp(16px, 1.6vw, 30px);
+			font-size: clamp(46px, 4.6vw, 90px);
+			font-weight: 800;
+			font-style: italic;
+			line-height: 1.02;
+			letter-spacing: -0.04em;
+			color: #2a120a;
+
+			.accent {
+				padding-right: 0.08em;
+				background: linear-gradient(90deg, #ff6a1a 0%, #ff3d00 100%);
+				-webkit-background-clip: text;
+				background-clip: text;
+				color: transparent;
+			}
+		}
+		.text {
+			max-width: 28em;
+			margin-top: clamp(14px, 1.4vw, 26px);
+			font-size: clamp(16px, 1.15vw, 21px);
+			line-height: 1.55;
+			color: #5c463c;
+		}
+	}
+
+	// a glass envelope with a letter, floating inside a glowing orbit
+	.form-envelope {
+		position: relative;
+		display: block;
+		width: min(100%, 440px);
+		aspect-ratio: 4 / 3;
+		margin-top: clamp(20px, 2.4vw, 50px);
+		pointer-events: none;
+	}
+	.envelope-orbit {
+		position: absolute;
+		top: 30%;
+		left: 0;
+		width: 100%;
+		height: 50%;
+		rotate: -12deg;
+		overflow: visible;
+
+		ellipse {
+			fill: none;
+			stroke: rgba(#fff4ea, 0.95);
+			stroke-width: 2;
+			vector-effect: non-scaling-stroke;
+			filter: drop-shadow(0 0 6px rgba(#ff9a4d, 0.9));
+		}
+	}
+	.envelope {
+		position: absolute;
+		top: 12%;
+		left: 22%;
+		width: 52%;
+		aspect-ratio: 1.15;
+	}
+	.envelope-letter {
+		position: absolute;
+		top: 0;
+		left: 12%;
+		width: 76%;
+		height: 72%;
+		display: grid;
+		place-items: center;
+		border-radius: 18px;
+		background: linear-gradient(180deg, #fffaf5 0%, #ffe9d8 100%);
+		box-shadow: 0 14px 30px rgba(#b54a12, 0.2);
+		font-size: clamp(48px, 4.4vw, 84px);
+		color: #ff7a1a;
+
+		svg {
+			filter: drop-shadow(0 4px 8px rgba(#ff6a1a, 0.35));
+		}
+	}
+	.envelope-front {
+		position: absolute;
+		inset: 38% 0 0;
+		border-radius: 0 0 22px 22px;
+		background: linear-gradient(160deg, rgba(#ffd2b0, 0.85) 0%, rgba(#ff9a4d, 0.75) 100%);
+		border: 1px solid rgba($white, 0.75);
+		backdrop-filter: blur(6px);
+		box-shadow: 0 30px 50px rgba(#b54a12, 0.25);
+		clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+	}
+
+	.form-card {
+		padding: clamp(24px, 2.4vw, 50px);
+		border-radius: 40px;
+		border: 1px solid rgba($white, 0.85);
+		background: linear-gradient(160deg, rgba(#fff6ef, 0.7) 0%, rgba(#ffd9bf, 0.35) 100%);
+		backdrop-filter: blur(14px);
+		box-shadow: 0 30px 70px rgba(#b54a12, 0.14);
+	}
+	.form-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: clamp(18px, 1.6vw, 28px) clamp(16px, 1.6vw, 30px);
+
+		.subject,
+		.message {
+			grid-column: 1 / -1;
+		}
+	}
+	.form-field {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+	.field-label {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		padding-left: clamp(50px, 4vw, 70px);
+		font-size: clamp(15px, 1.05vw, 18px);
+		font-weight: 800;
+		color: $black;
+
+		b {
+			color: $accent;
+		}
+	}
+	.message .field-label {
+		padding-left: 0;
+	}
+	.field-icon {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: clamp(44px, 3.4vw, 60px);
+		aspect-ratio: 1;
+		border-radius: 18px;
+		background: rgba($white, 0.75);
+		box-shadow: 0 8px 20px rgba(#b54a12, 0.12);
+		font-size: clamp(20px, 1.5vw, 26px);
+		color: $accent;
+	}
+	.field-box {
+		display: flex;
+		align-items: center;
+		border-radius: 20px;
+		background: rgba($white, 0.55);
+		box-shadow: inset 0 0 0 1px rgba($white, 0.9);
+		transition: box-shadow 0.3s ease;
+
+		&:focus-within {
+			box-shadow:
+				inset 0 0 0 1px rgba($white, 0.9),
+				0 0 0 2px rgba($accent, 0.35);
+		}
+		input {
+			flex: 1;
+			min-width: 0;
+		}
+	}
+	.form-field input,
+	.form-field textarea {
+		padding: clamp(13px, 1vw, 18px) clamp(14px, 1.2vw, 22px);
+		border: 0;
+		outline: 0;
+		background: none;
+		font: inherit;
+		font-size: clamp(15px, 1.05vw, 18px);
+		color: $black;
+
+		&::placeholder {
+			color: #9a8378;
+		}
+	}
+	.form-field textarea {
+		min-height: 150px;
+		border-radius: 20px;
+		background: rgba($white, 0.55);
+		box-shadow: inset 0 0 0 1px rgba($white, 0.9);
+		resize: vertical;
+		transition: box-shadow 0.3s ease;
+
+		&:focus {
+			box-shadow:
+				inset 0 0 0 1px rgba($white, 0.9),
+				0 0 0 2px rgba($accent, 0.35);
+		}
+	}
+	// the trap field: off screen, not just invisible
+	.form-trap {
+		position: absolute;
+		left: -9999px;
+		width: 1px;
+		height: 1px;
+		opacity: 0;
+	}
+	.form-submit {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 14px;
+		width: 100%;
+		margin-top: clamp(22px, 2vw, 36px);
+		padding: clamp(16px, 1.3vw, 24px);
+		border: 0;
+		border-radius: $pill;
+		background: linear-gradient(90deg, #ff7a1a 0%, #ff3d00 100%);
+		box-shadow: 0 18px 36px rgba($accent, 0.35);
+		font: inherit;
+		font-size: clamp(17px, 1.3vw, 23px);
+		font-weight: 700;
+		color: $white;
+		cursor: pointer;
+		transition: translate 0.3s ease;
+
+		svg:first-child {
+			font-size: 1.2em;
+		}
+		&:hover:not(:disabled) {
+			translate: 0 -3px;
+		}
+		&:disabled {
+			opacity: 0.7;
+			cursor: wait;
+		}
+		.spin {
+			animation: contact-spin 1s linear infinite;
+		}
+	}
+	.form-status {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		margin-top: 16px;
+		padding: 14px 18px;
+		border-radius: 16px;
+		font-weight: 600;
+
+		&.sent {
+			background: rgba(#2e9b57, 0.12);
+			color: #1f6e3c;
+		}
+		&.error {
+			background: rgba(#c81e00, 0.1);
+			color: #a3240c;
+		}
+	}
+
 }
 
 @media (prefers-reduced-motion: reduce) {
 	.contact-page .visual-orbit circle {
 		display: none;
+	}
+}
+@keyframes contact-spin {
+	to {
+		rotate: 360deg;
 	}
 }

@@ -1046,6 +1046,55 @@
 			"project": "프로젝트 상담",
 			"opportunity": "채용 기회",
 			"collaborate": "협업"
+		},
+		"info": {
+			"eyebrow": "연락처",
+			"title1": "이야기",
+			"title2": "나눠요",
+			"text": "*프로젝트나 아이디어*, 혹은 기회가 있으신가요? 연락 주시면 _함께 의미 있는 것을 만드는 방법_을 이야기해요.",
+			"email": "이메일",
+			"copy": "이메일 복사",
+			"send": "이메일 보내기",
+			"socialTitle": "소셜 채널",
+			"linkedin": {
+				"name": "LinkedIn",
+				"text": "경력과 전문 프로필"
+			},
+			"github": {
+				"name": "GitHub",
+				"text": "코드, 프로젝트, 오픈 소스"
+			},
+			"instagram": {
+				"name": "Instagram",
+				"text": "프로젝트 소식과 일상"
+			},
+			"telegram": {
+				"name": "Telegram",
+				"text": "빠른 메시지와 협업"
+			},
+			"x": {
+				"name": "X",
+				"text": "생각과 기술 뉴스"
+			}
+		},
+		"form": {
+			"eyebrow": "메시지 보내기",
+			"title1": "메시지를",
+			"title2": "",
+			"title3": "보내 주세요",
+			"text": "*질문이나 프로젝트 아이디어*가 있거나 인사를 나누고 싶으신가요? 양식을 작성해 주시면 _곧 답장드릴게요_.",
+			"name": "이름",
+			"namePlaceholder": "예: 홍길동",
+			"email": "이메일",
+			"emailPlaceholder": "예: hong@example.com",
+			"subject": "제목",
+			"subjectPlaceholder": "예: 프로젝트 협업",
+			"message": "메시지",
+			"messagePlaceholder": "아이디어, 프로젝트 또는 질문을 알려 주세요...",
+			"send": "메시지 보내기",
+			"sent": "감사합니다! 메시지가 전송되었습니다. 곧 답장드릴게요.",
+			"failed": "문제가 발생했습니다. 다시 시도하거나 이메일로 직접 연락해 주세요.",
+			"tooShort": "10자 이상 입력해 주세요."
 		}
 	}
 }

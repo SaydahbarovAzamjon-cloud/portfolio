@@ -1073,6 +1073,55 @@
 			"project": "Discuss a Project",
 			"opportunity": "Explore Opportunities",
 			"collaborate": "Collaborate"
+		},
+		"info": {
+			"eyebrow": "Contact Information",
+			"title1": "Let's",
+			"title2": "Talk",
+			"text": "Have a *project, idea* or opportunity in mind? I'd love to hear from you and discuss how we can _create something meaningful together_.",
+			"email": "Email",
+			"copy": "Copy email",
+			"send": "Send an Email",
+			"socialTitle": "Social Connections",
+			"linkedin": {
+				"name": "LinkedIn",
+				"text": "Professional profile & experience"
+			},
+			"github": {
+				"name": "GitHub",
+				"text": "Code, projects & open source"
+			},
+			"instagram": {
+				"name": "Instagram",
+				"text": "Project updates & daily life"
+			},
+			"telegram": {
+				"name": "Telegram",
+				"text": "Quick message & collaboration"
+			},
+			"x": {
+				"name": "X",
+				"text": "Thoughts & tech news"
+			}
+		},
+		"form": {
+			"eyebrow": "Send a Message",
+			"title1": "Send Me",
+			"title2": "a",
+			"title3": "Message",
+			"text": "Have a *question, a project idea*, or just want to say hi? Fill out the form and _I'll get back to you soon_.",
+			"name": "Your Name",
+			"namePlaceholder": "e.g. John Doe",
+			"email": "Your Email",
+			"emailPlaceholder": "e.g. john@example.com",
+			"subject": "Subject",
+			"subjectPlaceholder": "e.g. Project Collaboration",
+			"message": "Message",
+			"messagePlaceholder": "Tell me about your idea, project, or question...",
+			"send": "Send Message",
+			"sent": "Thank you! Your message has been sent. I'll get back to you soon.",
+			"failed": "Something went wrong. Please try again, or email me directly.",
+			"tooShort": "Please write at least 10 characters."
 		}
 	}
 }
