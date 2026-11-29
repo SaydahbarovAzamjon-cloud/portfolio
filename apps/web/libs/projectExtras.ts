@@ -12,6 +12,7 @@ import gadgetAdmin from '../public/img/projects/gadget-store/admin-welcome.webp'
 import gadgetAdminProducts from '../public/img/projects/gadget-store/admin-products.webp';
 import gadgetOrders from '../public/img/projects/gadget-store/orders.webp';
 import gadgetProduct from '../public/img/projects/gadget-store/product.webp';
+import gadgetHome from '../public/img/projects/gadget-store/home.webp';
 import foodWorkspace from '../public/img/projects/foodai/workspace.webp';
 import foodAnalysis from '../public/img/projects/foodai/analysis.webp';
 
@@ -22,6 +23,10 @@ import foodAnalysis from '../public/img/projects/foodai/analysis.webp';
 export interface ProjectExtra {
 	/** the card / main screenshot */
 	cover?: StaticImageData;
+	/** a different screenshot for the case-study hero, when the card one doesn't fit */
+	hero?: StaticImageData;
+	/** a second live link, e.g. an admin console */
+	consoleUrl?: string;
 	/** more screens, used by the flagship block and the case study */
 	gallery: StaticImageData[];
 	/** every kind of work in the project (the filter matches any of them); all were built end to end */
@@ -45,6 +50,8 @@ export const PROJECT_EXTRAS: Record<string, ProjectExtra> = {
 	'gadget-store': {
 		tags: [ProjectCategory.FULL_STACK],
 		cover: gadgetProducts,
+		hero: gadgetHome,
+		consoleUrl: 'https://gadjetstore.uz/admin',
 		gallery: [gadgetAdmin, gadgetAdminProducts, gadgetOrders, gadgetProduct],
 	},
 	foodai: {

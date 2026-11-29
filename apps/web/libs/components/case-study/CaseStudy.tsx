@@ -16,6 +16,7 @@ import RichText from '../common/RichText';
 import ScrollRise from '../common/ScrollRise';
 import FixoraCaseStudy from './FixoraCaseStudy';
 import CarviaCaseStudy from './CarviaCaseStudy';
+import GadgetStoreCaseStudy from './GadgetStoreCaseStudy';
 import peaks from '../../../public/img/experience-hero-bg.webp';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -24,6 +25,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 const FULL_STUDIES: Record<string, () => React.ReactElement> = {
 	fixora: () => <FixoraCaseStudy />,
 	carvia: () => <CarviaCaseStudy />,
+	'gadget-store': () => <GadgetStoreCaseStudy />,
 };
 
 const CaseStudy = ({ slug }: { slug: string }) => {
@@ -43,9 +45,13 @@ const CaseStudy = ({ slug }: { slug: string }) => {
 	}
 
 	const extra = PROJECT_EXTRAS[project.slug];
-	const next = projects[(index + 1) % projects.length];
+	// the next project that has screens to show (one still in the works without screens is skipped)
+	const next =
+		[...projects.slice(index + 1), ...projects.slice(0, index)].find((item) => PROJECT_EXTRAS[item.slug]?.cover) ??
+		projects[(index + 1) % projects.length];
 	const nextExtra = PROJECT_EXTRAS[next.slug];
 	const full = FULL_STUDIES[project.slug];
+	const heroImage = extra?.hero ?? extra?.cover;
 	const badges = t(`caseStudy.${project.slug}.badges`, { returnObjects: true, defaultValue: [] }) as string[];
 
 	const rise = (delay: number, y: number = 30) => ({
@@ -81,7 +87,7 @@ const CaseStudy = ({ slug }: { slug: string }) => {
 							))}
 						</motion.div>
 					)}
-					<motion.h1 className={'case-title'} {...rise(0.2, 40)}>
+					<motion.h1 className={`case-title ${project.title.length > 8 ? 'long' : ''}`} {...rise(0.2, 40)}>
 						{project.title}
 					</motion.h1>
 					<motion.p className={'case-subtitle'} {...rise(0.3)}>
@@ -101,11 +107,21 @@ const CaseStudy = ({ slug }: { slug: string }) => {
 								{t('projects.links.github')}
 							</a>
 						)}
+						{extra?.consoleUrl && (
+							<a href={extra.consoleUrl} target={'_blank'} rel={'noreferrer'} className={'link-github'}>
+								{t('caseStudy.common.console')}
+								<LuArrowUpRight />
+							</a>
+						)}
 					</motion.div>
 				</Stack>
-				{extra?.cover && (
-					<motion.span className={'case-hero-shot'} {...rise(0.3, 60)}>
-						<Image src={extra.cover} alt={project.title} fill priority sizes={'(max-width: 1024px) 90vw, 55vw'} />
+				{heroImage && (
+					<motion.span
+						className={'case-hero-shot'}
+						style={{ aspectRatio: `${heroImage.width} / ${heroImage.height}` }}
+						{...rise(0.3, 60)}
+					>
+						<Image src={heroImage} alt={project.title} fill priority sizes={'(max-width: 1024px) 90vw, 55vw'} />
 					</motion.span>
 				)}
 			</Box>
