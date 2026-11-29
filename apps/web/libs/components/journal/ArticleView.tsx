@@ -29,7 +29,7 @@ import { FaLinkedinIn } from 'react-icons/fa6';
 import { GET_ARTICLE, GET_ARTICLES, GET_COMMENTS, GET_PROFILE } from '../../../apollo/user/query';
 import { CREATE_COMMENT, LIKE_ARTICLE, SHARE_ARTICLE } from '../../../apollo/user/mutation';
 import { SocialPlatform } from '../../enums/profile.enum';
-import { FALLBACK_CONTACT } from '../../fallback';
+import { FALLBACK_CONTACT, withFallbackSocials } from '../../fallback';
 import { ArticleComment, ArticleDetail, Articles } from '../../types/article/article';
 import { Profile } from '../../types/profile/profile';
 import { compactNumber, formatDay, localize } from '../../utils';
@@ -252,12 +252,7 @@ const ArticleView = ({ slug }: { slug: string }) => {
 	);
 	const related = (relatedData?.getArticles.list ?? []).filter((item) => item._id !== article._id).slice(0, 3);
 	const minutes = (locale === 'ko' && article.readingTime?.ko) || article.readingTime?.en || 1;
-	const socials = profile?.socials?.length
-		? profile.socials.filter((social) => SOCIAL_ICONS[social.platform])
-		: [
-				{ platform: SocialPlatform.GITHUB, url: FALLBACK_CONTACT.github },
-				{ platform: SocialPlatform.LINKEDIN, url: FALLBACK_CONTACT.linkedin },
-			];
+	const socials = withFallbackSocials(profile?.socials).filter((social) => SOCIAL_ICONS[social.platform]);
 
 	/** HANDLERS **/
 	const share = async () => {

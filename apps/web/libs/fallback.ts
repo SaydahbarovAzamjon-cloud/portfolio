@@ -3,6 +3,8 @@ import { ProjectCategory, ProjectStatus } from './enums/project.enum';
 import { Education } from './types/education/education';
 import { Experience } from './types/experience/experience';
 import { DegreeType, EducationStatus } from './enums/education.enum';
+import { SocialPlatform } from './enums/profile.enum';
+import { SocialLink } from './types/profile/profile';
 
 /**
  * What the site shows while the database is still empty (before the admin fills it in).
@@ -13,6 +15,20 @@ export const FALLBACK_CONTACT = {
 	email: 'saydahbarovazamjon@gmail.com',
 	github: 'https://github.com/SaydahbarovAzamjon-cloud',
 	linkedin: 'https://www.linkedin.com/in/azamjon-saydahbarov',
+};
+
+/** Social networks given by the owner; the profile's own link wins when it has the same network. */
+export const FALLBACK_SOCIALS: SocialLink[] = [
+	{ platform: SocialPlatform.LINKEDIN, url: FALLBACK_CONTACT.linkedin },
+	{ platform: SocialPlatform.GITHUB, url: FALLBACK_CONTACT.github },
+	{ platform: SocialPlatform.INSTAGRAM, url: 'https://www.instagram.com/__aon21', handle: '__aon21' },
+	{ platform: SocialPlatform.TELEGRAM, url: 'https://t.me/iamsaidakbarov', handle: '@iamsaidakbarov' },
+];
+
+/** The profile's networks plus any network it doesn't have yet. */
+export const withFallbackSocials = (socials?: SocialLink[] | null): SocialLink[] => {
+	const own = socials ?? [];
+	return [...own, ...FALLBACK_SOCIALS.filter((item) => !own.some((social) => social.platform === item.platform))];
 };
 
 /** A skill stub built from its name ("Next.js" → slug "nextjs"). */
