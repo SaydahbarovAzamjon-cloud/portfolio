@@ -1923,6 +1923,126 @@
 		color: #8a6a55;
 	}
 
+	/* FoodAI blocks */
+	.training-grid {
+		display: grid;
+		grid-template-columns: 1fr 1.25fr 0.7fr;
+		gap: clamp(16px, 2vw, 32px);
+		align-items: start;
+	}
+	.chart-figure {
+		margin: 0;
+
+		figcaption {
+			margin-top: 8px;
+			text-align: center;
+			font-size: 12px;
+			font-weight: 700;
+			color: #8a3a20;
+		}
+	}
+	.result-tiles.three {
+		grid-template-columns: repeat(3, 1fr);
+
+		.result-tile small {
+			text-align: center;
+		}
+	}
+	.honest-card {
+		display: flex;
+		gap: 12px;
+		margin-top: 14px;
+		padding: 14px 16px;
+		border-radius: 18px;
+		border-left: 3px solid $accent;
+		background: rgba($white, 0.7);
+		font-size: 13px;
+		line-height: 1.5;
+		color: #3a302a;
+
+		> svg {
+			flex: none;
+			margin-top: 2px;
+			font-size: 20px;
+			color: $accent;
+		}
+		strong {
+			display: block;
+			margin-bottom: 2px;
+			font-size: 15px;
+			font-weight: 800;
+			color: $black;
+		}
+		em {
+			font-style: normal;
+			font-weight: 800;
+			color: $black;
+		}
+	}
+	.dash-shots {
+		display: grid;
+		grid-template-columns: 1fr 30%;
+		gap: 12px;
+		align-items: center;
+		margin-bottom: 14px;
+	}
+	.admin-chips.two-col {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 8px;
+	}
+	.case-row.api-row {
+		display: grid;
+		grid-template-columns: 1fr 1.2fr;
+		gap: clamp(16px, 1.5vw, 28px);
+	}
+	.endpoint-list {
+		margin: 0;
+		padding: 12px;
+		list-style: none;
+		border-radius: 18px;
+		background: #1a1210;
+
+		li {
+			display: grid;
+			grid-template-columns: 52px auto 1fr;
+			align-items: center;
+			gap: 10px;
+			padding: 8px 4px;
+			border-bottom: 1px solid rgba($white, 0.06);
+
+			&:last-child {
+				border-bottom: 0;
+			}
+		}
+		b {
+			padding: 3px 0;
+			border-radius: 6px;
+			text-align: center;
+			font-size: 11px;
+			font-weight: 800;
+			color: $white;
+			background: #16a34a;
+
+			&.post {
+				background: #ea580c;
+			}
+		}
+		code {
+			font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+			font-size: 13px;
+			color: #ffd2b0;
+		}
+		small {
+			text-align: right;
+			font-size: 12px;
+			color: rgba($white, 0.6);
+		}
+	}
+	.decision-grid.two {
+		grid-template-columns: 1fr 1fr;
+	}
+
 	// short version for projects without a full write-up
 	.case-summary {
 		.case-stack {

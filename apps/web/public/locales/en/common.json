@@ -882,6 +882,82 @@
 				"Admin automation: reports and alerts"
 			],
 			"erCaption": "The real schema: members, products, orders, order items, views and the MongoDB-stored admin sessions, with every enum."
+		},
+		"foodai": {
+			"badges": ["Live product", "Computer vision", "Transfer learning", "Built solo"],
+			"tldr": [
+				"What|Upload a food photo → *organic or processed*, with confidence and inference time.",
+				"My role|Built *solo*: data, training, API, dashboard and deployment.",
+				"Stack|Python, PyTorch, torchvision, MobileNetV2, FastAPI.",
+				"Result|*~36 ms* per image on CPU; 100% on a small *20-image* validation set."
+			],
+			"problemTitle": "Problem",
+			"problemLead": "Is this food whole or processed?",
+			"problem": "People want a *quick, visual answer* without reading labels.",
+			"solutionTitle": "Solution",
+			"solution": "A *small, fast vision model* behind a simple web dashboard: drop a photo, get the class, the confidence and the time it took.",
+			"howTitle": "How It Works",
+			"steps": [
+				"Upload|Drag & drop an image or pick a sample from the gallery.",
+				"Preprocess|Resize to 224 × 224 and apply ImageNet normalization.",
+				"MobileNetV2|ImageNet-pretrained backbone with a new 2-class head.",
+				"Softmax|Class probabilities (organic, processed) and confidence.",
+				"Response|Label, probabilities, inference time and device in the dashboard."
+			],
+			"dataTitle": "Data & Training",
+			"dataLead": "Dataset: *80 images* · 40 organic · 40 processed.",
+			"split_train": "75% Train",
+			"split_trainCount": "60 images",
+			"split_val": "25% Validation",
+			"split_valCount": "20 images",
+			"settings": ["12 epochs", "batch 8", "Adam lr 1e-3", "flip + color-jitter augmentation"],
+			"curvesAlt": "Training and validation loss, and validation accuracy over 12 epochs",
+			"curvesCaption": "Training curves (real run)",
+			"matrixAlt": "Confusion matrix: 12 organic and 8 processed, all correct",
+			"matrixCaption": "Confusion matrix (validation)",
+			"resultsTitle": "Results — Honestly",
+			"result_accuracy": "validation accuracy (20 images)",
+			"result_speed": "inference on CPU",
+			"result_classes": "classes: organic / processed",
+			"honestTitle": "What 100% really means",
+			"honestText": "A *tiny validation set* can look perfect, and validation accuracy moved between 85% and 100% during training. It shows the pipeline works *end to end*, not production-level accuracy. Next step: a larger held-out test set.",
+			"dashTitle": "The Dashboard",
+			"workspaceAlt": "FoodAI dashboard with the upload workspace and analysis panel",
+			"analysisAlt": "Analysis panel: organic food 99.9%, inference 35.8 ms, MobileNetV2",
+			"dashFeatures": [
+				"Drag-and-drop upload",
+				"Sample gallery",
+				"Confidence ring + probability meter",
+				"Inference time and device shown"
+			],
+			"apiTitle": "API",
+			"routes": [
+				"Dashboard (web UI)",
+				"Health check",
+				"Classify an uploaded image",
+				"List sample images",
+				"Get one sample image"
+			],
+			"apiCaption": "The model loads once at startup; every prediction is timed.",
+			"decisionsTitle": "Engineering Decisions",
+			"decisions": [
+				"Why MobileNetV2?|Small and fast: runs on a *laptop GPU or a CPU*.",
+				"Why transfer learning?|*80 images* are enough when the features are pretrained.",
+				"Why time every prediction?|Speed is *part of the product*.",
+				"Why a dashboard, not a notebook?|Makes the model *usable* and easy to demo."
+			],
+			"limitsTitle": "Limits",
+			"limits": [
+				"*Small dataset*: only 80 images",
+				"*Visual style only*: no nutrition facts",
+				"Web images can be *noisy* (backgrounds, mislabeled shots)"
+			],
+			"nextTitle": "Next",
+			"next": [
+				"A *larger dataset* with a held-out test set",
+				"More food categories",
+				"*Calibrated confidence*, like in CarVia"
+			]
 		}
 	}
 }

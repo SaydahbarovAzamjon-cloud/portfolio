@@ -156,7 +156,9 @@
 			.eco-grid,
 			.orders-grid,
 			.gs-auth-grid,
-			.case-row.admin-row {
+			.case-row.admin-row,
+			.training-grid,
+			.case-row.api-row {
 				grid-template-columns: 1fr;
 			}
 		}
@@ -432,6 +434,10 @@
 			.gs-auth-list,
 			.admin-grid,
 			.flow-grid,
+			.dash-shots,
+			.admin-chips.two-col,
+			.decision-grid.two,
+			.result-tiles.three,
 			.case-tldr,
 			.decision-grid,
 			.auth-grid,

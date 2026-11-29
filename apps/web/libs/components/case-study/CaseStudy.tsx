@@ -17,6 +17,7 @@ import ScrollRise from '../common/ScrollRise';
 import FixoraCaseStudy from './FixoraCaseStudy';
 import CarviaCaseStudy from './CarviaCaseStudy';
 import GadgetStoreCaseStudy from './GadgetStoreCaseStudy';
+import FoodAiCaseStudy from './FoodAiCaseStudy';
 import peaks from '../../../public/img/experience-hero-bg.webp';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -26,6 +27,7 @@ const FULL_STUDIES: Record<string, () => React.ReactElement> = {
 	fixora: () => <FixoraCaseStudy />,
 	carvia: () => <CarviaCaseStudy />,
 	'gadget-store': () => <GadgetStoreCaseStudy />,
+	foodai: () => <FoodAiCaseStudy />,
 };
 
 const CaseStudy = ({ slug }: { slug: string }) => {
