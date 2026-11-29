@@ -9,6 +9,7 @@ import { light } from '../scss/MaterialTheme';
 import { useApollo } from '../apollo/client';
 import SmoothScroll from '../libs/components/common/SmoothScroll';
 import CursorDot from '../libs/components/common/CursorDot';
+import ScrollBlur from '../libs/components/common/ScrollBlur';
 
 import '../scss/app.scss';
 import '../scss/pc/main.scss';
@@ -35,6 +36,7 @@ const MainApp = appWithTranslation(({ Component, pageProps }: AppProps) => {
 					<div className={fontVariables}>
 						<Component {...pageProps} />
 						<CursorDot />
+						<ScrollBlur />
 					</div>
 				</SmoothScroll>
 			</ThemeProvider>

@@ -3,7 +3,7 @@ import { useTranslation } from 'next-i18next/pages';
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react';
 
 /** What the cursor is over: nothing, something clickable, or an element with its own label (data-cursor="view"). */
-type CursorState = { kind: 'idle' | 'hover' | 'label'; label: string };
+type CursorState = { kind: 'idle' | 'hover' | 'lens' | 'label'; label: string };
 
 const IDLE: CursorState = { kind: 'idle', label: '' };
 
@@ -56,9 +56,11 @@ const CursorDot = () => {
 				);
 				return;
 			}
+			// over the navigation the dot becomes a magnifying lens (the link under it zooms in, see general.scss)
+			const lens = target?.closest('#top a, #top button');
 			const clickable = target?.closest('a, button, [role="button"], label, select, summary');
 			setState((current) => {
-				const kind = clickable ? 'hover' : 'idle';
+				const kind = lens ? 'lens' : clickable ? 'hover' : 'idle';
 				return current.kind === kind ? current : { kind, label: '' };
 			});
 		};
@@ -75,7 +77,7 @@ const CursorDot = () => {
 
 	if (!enabled) return null;
 
-	const size = state.kind === 'label' ? 92 : state.kind === 'hover' ? 46 : 18;
+	const size = state.kind === 'label' ? 92 : state.kind === 'lens' ? 78 : state.kind === 'hover' ? 46 : 18;
 
 	return (
 		<motion.div className={`cursor-dot ${state.kind}`} style={{ x: springX, y: springY }} aria-hidden={'true'}>
