@@ -84,18 +84,20 @@ export class CommentService {
       if (!parent) throw new BadRequestException(Message.REPLY_NOT_ALLOWED);
     }
 
-    // 3. save as PENDING
+    // 3. publish at once (the admin can still hide or remove it later)
     const result = await this.commentModel.create({
       ...input,
-      status: CommentStatus.PENDING,
+      status: CommentStatus.APPROVED,
       visitorId: ensureVisitorId(req, res),
       userAgent: req.headers['user-agent']?.slice(0, 300),
     });
 
+    await this.changeCommentCount(result.articleId, 1);
+
     // 4. tell the owner (does not wait, never fails the request)
     void this.notificationService.sendTelegram(
       [
-        '💬 New comment (waiting for review)',
+        '💬 New comment (published)',
         `Article: ${article.title.en}`,
         `From: ${input.authorName}${input.authorEmail ? ` <${input.authorEmail}>` : ''}`,
         '',
