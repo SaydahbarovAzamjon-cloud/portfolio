@@ -1059,5 +1059,20 @@
 			"views_one": "{{value}} view",
 			"views_other": "{{value}} views"
 		}
+	},
+	"contact": {
+		"hero": {
+			"eyebrow": "Contact",
+			"title1": "Let's Create",
+			"title2": "Something",
+			"title3": "Meaningful.",
+			"text": "Have a *project, idea* or _opportunity_ in mind? I'd love to hear from you.",
+			"touch": "Get in Touch",
+			"call": "Book a Call",
+			"callSubject": "Call request",
+			"project": "Discuss a Project",
+			"opportunity": "Explore Opportunities",
+			"collaborate": "Collaborate"
+		}
 	}
 }

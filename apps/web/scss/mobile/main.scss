@@ -114,6 +114,16 @@
 
 @media (max-width: $tablet) {
 	#pc-wrap {
+		// contact (tablet): photo under the text
+		.contact-page {
+			.contact-hero-main {
+				grid-template-columns: 1fr;
+			}
+			.contact-visual {
+				min-height: 560px;
+			}
+		}
+
 		// article page (tablet): the sidebar moves under the text
 		.article-page {
 			.article-main {
@@ -469,6 +479,24 @@
 
 @media (max-width: $mobile) {
 	#pc-wrap {
+		.contact-page {
+			.title .title-line {
+				white-space: normal;
+			}
+			.contact-buttons a {
+				width: 100%;
+				justify-content: center;
+			}
+			.contact-reasons > span {
+				padding: 0;
+				border-left: 0 !important;
+				width: 100%;
+			}
+			.contact-visual {
+				min-height: 440px;
+			}
+		}
+
 		.article-page {
 			.byline-author {
 				padding-right: 0;

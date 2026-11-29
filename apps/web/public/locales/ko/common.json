@@ -1032,5 +1032,20 @@
 			"related": "관련 글",
 			"views_other": "조회수 {{value}}"
 		}
+	},
+	"contact": {
+		"hero": {
+			"eyebrow": "연락하기",
+			"title1": "함께",
+			"title2": "의미 있는 것을",
+			"title3": "만들어요.",
+			"text": "*프로젝트나 아이디어*, 혹은 _기회_가 있으신가요? 언제든 연락 주세요.",
+			"touch": "연락하기",
+			"call": "통화 예약",
+			"callSubject": "통화 요청",
+			"project": "프로젝트 상담",
+			"opportunity": "채용 기회",
+			"collaborate": "협업"
+		}
 	}
 }
