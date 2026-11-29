@@ -11,7 +11,8 @@
     "start:dev": "nest start --watch",
     "start:prod": "node dist/main",
     "lint": "eslint \"src/**/*.ts\" --fix",
-    "seed:admin": "nest build && node dist/scripts/seed-admin.js"
+    "seed:admin": "nest build && node dist/scripts/seed-admin.js",
+    "seed:articles": "nest build && node dist/scripts/seed-articles.js"
   },
   "dependencies": {
     "@apollo/server": "^5.5.2",
