@@ -147,7 +147,7 @@ const ProfileSchema = new Schema(
     location: {
       city: {
         type: LocalizedTextSchema,
-        required: true,
+        required: false,
       },
       country: {
         type: LocalizedTextSchema,
@@ -213,6 +213,9 @@ const ProfileSchema = new Schema(
         type: MediaSchema,
       },
       contactPortrait: {
+        type: MediaSchema,
+      },
+      aboutHeroPortrait: {
         type: MediaSchema,
       },
       signature: {

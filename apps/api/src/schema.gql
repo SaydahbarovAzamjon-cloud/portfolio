@@ -582,13 +582,13 @@ input LocalizedTextInput {
 }
 
 type Location {
-  city: LocalizedText!
+  city: LocalizedText
   country: LocalizedText!
   timezone: String!
 }
 
 input LocationInput {
-  city: LocalizedTextInput!
+  city: LocalizedTextInput
   country: LocalizedTextInput!
   timezone: String
 }
@@ -709,6 +709,7 @@ type Profile {
 }
 
 type ProfileImages {
+  aboutHeroPortrait: Media
   aboutPortrait: Media
   contactPortrait: Media
   heroPortrait: Media
@@ -716,6 +717,7 @@ type ProfileImages {
 }
 
 input ProfileImagesInput {
+  aboutHeroPortrait: MediaInput
   aboutPortrait: MediaInput
   contactPortrait: MediaInput
   heroPortrait: MediaInput

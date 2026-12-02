@@ -29,5 +29,5 @@ export const REFRESH_TOKEN_COOKIE = 'refresh_token';
 export const VISITOR_COOKIE = 'visitor_id';
 export const VISIT_SESSION_COOKIE = 'visit_session';
 
-/** Biggest file the admin can upload (10 MB). */
-export const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
+/** Biggest file the admin can upload (100 MB: portfolio PDFs are large). */
+export const MAX_UPLOAD_BYTES = 100 * 1024 * 1024;

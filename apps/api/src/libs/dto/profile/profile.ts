@@ -5,8 +5,8 @@ import { IconCard, LocalizedText, Media, Stat } from '../common/common';
 
 @ObjectType()
 export class Location {
-  @Field(() => LocalizedText)
-  city: LocalizedText;
+  @Field(() => LocalizedText, { nullable: true })
+  city?: LocalizedText | null;
 
   @Field(() => LocalizedText)
   country: LocalizedText;
@@ -58,6 +58,10 @@ export class ProfileImages {
 
   @Field(() => Media, { nullable: true })
   contactPortrait?: Media;
+
+  /** the cut-out portrait on the About page */
+  @Field(() => Media, { nullable: true })
+  aboutHeroPortrait?: Media;
 
   @Field(() => Media, { nullable: true })
   signature?: Media;

@@ -21,10 +21,12 @@ import {
 
 @InputType()
 export class LocationInput {
+  // optional: the site shows only the country without it
+  @IsOptional()
   @ValidateNested()
   @Type(() => LocalizedTextInput)
-  @Field(() => LocalizedTextInput)
-  city: LocalizedTextInput;
+  @Field(() => LocalizedTextInput, { nullable: true })
+  city?: LocalizedTextInput | null;
 
   @ValidateNested()
   @Type(() => LocalizedTextInput)
@@ -106,6 +108,12 @@ export class ProfileImagesInput {
   @Type(() => MediaInput)
   @Field(() => MediaInput, { nullable: true })
   contactPortrait?: MediaInput;
+
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => MediaInput)
+  @Field(() => MediaInput, { nullable: true })
+  aboutHeroPortrait?: MediaInput;
 
   @IsOptional()
   @ValidateNested()
