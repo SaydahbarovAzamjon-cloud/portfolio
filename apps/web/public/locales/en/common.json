@@ -221,7 +221,8 @@
 			"quote2": "foundation to advanced financial management,",
 			"quote3": "building a multidisciplinary perspective for",
 			"quote4": "greater impact.",
-			"department": "Department"
+			"department": "Department",
+			"other": "Studies"
 		},
 		"beyond": {
 			"eyebrow": "Beyond coding",
@@ -1374,6 +1375,68 @@
 			"importTitle": "Start from your CV",
 			"importText": "The database has no skills yet. Import the {{count}} skills from your CV, in {{groups}} groups (Frontend, Backend, AI / ML, DevOps, Tools).",
 			"importButton": "Import {{count}} CV skills"
+		},
+		"timeline": {
+			"experienceSubtitle": "Your jobs, newest first, as the Experience page and home show them.",
+			"educationSubtitle": "Your degrees, as the About page shows them.",
+			"newExperience": "New Job",
+			"editExperience": "Edit Job",
+			"newEducation": "New Degree",
+			"editEducation": "Edit Degree",
+			"present": "Present",
+			"points_one": "{{count}} responsibility",
+			"points_other": "{{count}} responsibilities",
+			"company": "Company",
+			"role": "Role",
+			"start": "Start date",
+			"end": "End date",
+			"endHint": "Leave the end date empty while it is ongoing.",
+			"type": "Employment type",
+			"location": "Location",
+			"types": {
+				"FULL_TIME": "Full-time",
+				"PART_TIME": "Part-time",
+				"CONTRACT": "Contract",
+				"FREELANCE": "Freelance",
+				"INTERNSHIP": "Internship"
+			},
+			"responsibilities": "Responsibilities (EN / KO)",
+			"addLine": "Add a line",
+			"removeLine": "Remove this line",
+			"degree": "Degree",
+			"degrees": {
+				"BACHELOR": "Bachelor's",
+				"MASTER": "Master's",
+				"OTHER": "Other"
+			},
+			"fields": {
+				"institution": "Institution",
+				"program": "Program",
+				"major": "Major",
+				"qualification": "Qualification",
+				"location": "Location"
+			},
+			"native": "Institution name in its own language",
+			"experienceRequired": "Company, English role and start date are required.",
+			"educationRequired": "The English institution name and start date are required.",
+			"confirmDelete": "Delete \"{{name}}\"?",
+			"importTitle": "Your site shows the CV entries",
+			"importExperience": "The database is empty, so the site shows the {{count}} jobs from your CV. Import them to edit them here.",
+			"importEducation": "The database is empty, so the site shows the {{count}} degrees from your CV. Import them to edit them here.",
+			"importButton": "Import {{count}} from the CV",
+			"logo": "Company logo",
+			"photo": "Office or building photo",
+			"photoHint": "Shown on the Experience page; without one the site keeps its own picture for ITC Global and NGroup.",
+			"schoolPhoto": "Campus photo",
+			"schoolPhotoHint": "Shown on the About page; without one the built-in photo stays."
+		},
+		"fields": {
+			"month": "Month",
+			"year": "Year",
+			"present": "Present (still here)",
+			"newSkill": "Missing a skill? Type it here",
+			"group": "Skill group",
+			"removeImage": "Remove image"
 		}
 	}
 }

@@ -218,3 +218,49 @@ export const GET_ALL_PROJECTS_BY_ADMIN = gql`
 		}
 	}
 `;
+
+/**************************
+ *   EXPERIENCE / EDUCATION
+ *************************/
+
+export const GET_EXPERIENCES_BY_ADMIN = gql`
+	query GetExperiencesByAdmin {
+		getExperiences {
+			_id
+			company
+			companyLogo {
+				url
+				width
+				height
+				blurDataUrl
+			}
+			companyImage {
+				url
+				width
+				height
+				blurDataUrl
+			}
+			role {
+				en
+				ko
+			}
+			location {
+				en
+				ko
+			}
+			employmentType
+			startDate
+			endDate
+			summary {
+				en
+				ko
+			}
+			responsibilities {
+				en
+				ko
+			}
+			skillIds
+			order
+		}
+	}
+`;

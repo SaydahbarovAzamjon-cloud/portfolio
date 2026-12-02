@@ -2578,3 +2578,203 @@
 		color: $accent;
 	}
 }
+
+/** ADMIN: experience / education timeline **/
+.timeline-list {
+	position: relative;
+	list-style: none;
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	padding-left: 28px;
+
+	// the line the cards hang on
+	&::before {
+		content: '';
+		position: absolute;
+		top: 24px;
+		bottom: 24px;
+		left: 11px;
+		width: 2px;
+		border-radius: 1px;
+		background: linear-gradient(180deg, $accent 0%, rgba($accent, 0.15) 100%);
+	}
+}
+.timeline-card {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 16px;
+
+	.row-status {
+		flex: none;
+		padding: 4px 10px;
+		border-radius: $pill;
+		font-size: 12px;
+		font-weight: 700;
+
+		&.published {
+			background: rgba(#2e9b57, 0.14);
+			color: #1f6e3c;
+		}
+		&.draft {
+			background: rgba(#ff9a1a, 0.16);
+			color: #a35a00;
+		}
+	}
+}
+.timeline-dot {
+	position: absolute;
+	top: 50%;
+	left: -28px;
+	display: grid;
+	place-items: center;
+	width: 24px;
+	height: 24px;
+	margin-top: -12px;
+	border-radius: 50%;
+	background: $accent;
+	box-shadow: 0 0 0 4px rgba($accent, 0.18);
+	font-size: 12px;
+	color: $white;
+}
+.timeline-body {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+
+	strong {
+		font-size: 18px;
+		font-weight: 800;
+		color: $black;
+	}
+	span {
+		font-weight: 600;
+		color: $text;
+	}
+	small {
+		font-size: 13px;
+		color: $muted;
+	}
+}
+.admin-drawer.wide {
+	width: min(100%, 620px);
+}
+.line-pair {
+	display: grid;
+	grid-template-columns: 1fr 1fr 32px;
+	gap: 8px;
+	align-items: start;
+
+	textarea {
+		font-size: 14px;
+	}
+	button {
+		display: grid;
+		place-items: center;
+		width: 32px;
+		height: 32px;
+		margin-top: 4px;
+		border: 0;
+		border-radius: 50%;
+		background: rgba($white, 0.9);
+		color: $muted;
+		cursor: pointer;
+
+		&:hover {
+			color: #c81e00;
+		}
+	}
+}
+.add-line {
+	width: fit-content;
+	padding: 9px 16px;
+	font-size: 14px;
+}
+@media (max-width: 600px) {
+	.line-pair {
+		grid-template-columns: 1fr 32px;
+
+		textarea + textarea {
+			grid-column: 1;
+		}
+	}
+}
+
+/** ADMIN: shared fields (fields.tsx) **/
+.month-selects {
+	display: grid;
+	grid-template-columns: 1.3fr 1fr;
+	gap: 8px;
+
+	select:disabled {
+		opacity: 0.45;
+	}
+}
+.present-check {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	width: fit-content;
+	font-size: 13px;
+	font-weight: 600;
+	color: $text;
+	cursor: pointer;
+
+	input {
+		width: 16px;
+		height: 16px;
+		accent-color: $accent;
+	}
+}
+.skill-new {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 0.7fr) 40px;
+	gap: 6px;
+	margin-top: 6px;
+
+	.admin-field & input,
+	.admin-field & select {
+		padding: 10px 12px;
+		font-size: 14px;
+	}
+	button {
+		display: grid;
+		place-items: center;
+		height: 40px;
+		border: 0;
+		border-radius: 50%;
+		background: $accent;
+		font-size: 18px;
+		color: $white;
+		cursor: pointer;
+
+		&:disabled {
+			opacity: 0.45;
+			cursor: default;
+		}
+		.spin {
+			animation: admin-spin 1s linear infinite;
+		}
+	}
+}
+.field-error {
+	font-size: 12px;
+	font-weight: 600;
+	color: #a3240c;
+}
+.drawer-error {
+	margin: 0;
+}
+
+/** ADMIN: image fields **/
+.cover-drop.square {
+	width: 140px;
+	aspect-ratio: 1;
+}
+.drawer-row.images {
+	grid-template-columns: 150px 1fr;
+	align-items: start;
+}

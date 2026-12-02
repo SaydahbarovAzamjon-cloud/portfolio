@@ -211,3 +211,63 @@ export const REMOVE_SKILL = gql`
 		}
 	}
 `;
+
+/**************************
+ *   EXPERIENCE / EDUCATION
+ *************************/
+
+export const CREATE_EXPERIENCE = gql`
+	mutation CreateExperienceByAdmin($input: ExperienceInput!) {
+		createExperienceByAdmin(input: $input) {
+			data {
+				_id
+			}
+		}
+	}
+`;
+
+export const UPDATE_EXPERIENCE = gql`
+	mutation UpdateExperienceByAdmin($input: ExperienceUpdate!) {
+		updateExperienceByAdmin(input: $input) {
+			data {
+				_id
+			}
+		}
+	}
+`;
+
+export const REMOVE_EXPERIENCE = gql`
+	mutation RemoveExperienceByAdmin($experienceId: String!) {
+		removeExperienceByAdmin(experienceId: $experienceId) {
+			message
+		}
+	}
+`;
+
+export const CREATE_EDUCATION = gql`
+	mutation CreateEducationByAdmin($input: EducationInput!) {
+		createEducationByAdmin(input: $input) {
+			data {
+				_id
+			}
+		}
+	}
+`;
+
+export const UPDATE_EDUCATION = gql`
+	mutation UpdateEducationByAdmin($input: EducationUpdate!) {
+		updateEducationByAdmin(input: $input) {
+			data {
+				_id
+			}
+		}
+	}
+`;
+
+export const REMOVE_EDUCATION = gql`
+	mutation RemoveEducationByAdmin($educationId: String!) {
+		removeEducationByAdmin(educationId: $educationId) {
+			message
+		}
+	}
+`;

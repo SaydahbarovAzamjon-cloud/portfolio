@@ -10,7 +10,8 @@ const SmoothScroll = ({ children }: { children: React.ReactNode }) => {
 	/** LIFECYCLES **/
 	useEffect(() => {
 		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-		if (router.pathname.startsWith('/_admin')) return;
+		// the admin keeps native scrolling (long forms and side drawers scroll on their own)
+		if (router.pathname.startsWith('/admin')) return;
 
 		// lower lerp = softer glide; wheelMultiplier < 1 = each wheel step travels less (slower, calmer pages)
 		const lenis = new Lenis({ autoRaf: true, lerp: 0.07, wheelMultiplier: 0.8, anchors: true });

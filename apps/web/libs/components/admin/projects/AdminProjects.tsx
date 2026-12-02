@@ -21,6 +21,7 @@ import {
 import { GET_ALL_PROJECTS_BY_ADMIN } from '../../../../apollo/admin/query';
 import { CREATE_PROJECT, REMOVE_PROJECT, UPDATE_PROJECT } from '../../../../apollo/admin/mutation';
 import { GET_SKILLS } from '../../../../apollo/user/query';
+import { SkillPicker } from '../fields';
 import { ProjectCategory } from '../../../enums/project.enum';
 import { FALLBACK_PROJECTS } from '../../../fallback';
 import { PROJECT_EXTRAS } from '../../../projectExtras';
@@ -497,35 +498,11 @@ const AdminProjects = () => {
 								/>
 							</label>
 
-							<span className={'admin-field'}>
-								<span>{t('admin.projects.skills')}</span>
-								{skills.length === 0 ? (
-									<small className={'field-hint'}>{t('admin.projects.noSkills')}</small>
-								) : (
-									<span className={'skill-picker'}>
-										{skills.map((item) => {
-											const on = form.skillIds.includes(item._id);
-											return (
-												<button
-													key={item._id}
-													type={'button'}
-													className={on ? 'on' : ''}
-													onClick={() =>
-														setForm({
-															...form,
-															skillIds: on
-																? form.skillIds.filter((id) => id !== item._id)
-																: [...form.skillIds, item._id],
-														})
-													}
-												>
-													{item.name}
-												</button>
-											);
-										})}
-									</span>
-								)}
-							</span>
+							<SkillPicker
+								label={t('admin.projects.skills')}
+								value={form.skillIds}
+								onChange={(skillIds) => setForm({ ...form, skillIds })}
+							/>
 
 							<span className={'admin-field'}>
 								<span>{t('admin.editor.cover')}</span>
@@ -580,6 +557,12 @@ const AdminProjects = () => {
 								<i />
 							</label>
 
+							{error && (
+								<p className={'admin-notice error drawer-error'} role={'alert'}>
+									<LuCircleAlert />
+									{error}
+								</p>
+							)}
 							<button
 								type={'button'}
 								className={'admin-primary drawer-save'}

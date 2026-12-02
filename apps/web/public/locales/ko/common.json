@@ -221,7 +221,8 @@
 			"quote2": "기반에서 재무관리까지,",
 			"quote3": "더 큰 가치를 위한",
 			"quote4": "다학제적 시각을 키우고 있습니다.",
-			"department": "학과"
+			"department": "학과",
+			"other": "과정"
 		},
 		"beyond": {
 			"eyebrow": "코딩 너머",
@@ -1340,6 +1341,67 @@
 			"importTitle": "CV에서 시작하기",
 			"importText": "아직 기술이 없습니다. CV의 기술 {{count}}개를 {{groups}}개 그룹(프론트엔드, 백엔드, AI / ML, 데브옵스, 도구)으로 가져오세요.",
 			"importButton": "CV 기술 {{count}}개 가져오기"
+		},
+		"timeline": {
+			"experienceSubtitle": "경력 페이지와 홈에 표시되는 경력입니다 (최신순).",
+			"educationSubtitle": "소개 페이지에 표시되는 학력입니다.",
+			"newExperience": "새 경력",
+			"editExperience": "경력 수정",
+			"newEducation": "새 학력",
+			"editEducation": "학력 수정",
+			"present": "현재",
+			"points_other": "업무 {{count}}개",
+			"company": "회사",
+			"role": "직무",
+			"start": "시작일",
+			"end": "종료일",
+			"endHint": "진행 중이면 종료일을 비워 두세요.",
+			"type": "고용 형태",
+			"location": "위치",
+			"types": {
+				"FULL_TIME": "정규직",
+				"PART_TIME": "파트타임",
+				"CONTRACT": "계약직",
+				"FREELANCE": "프리랜스",
+				"INTERNSHIP": "인턴"
+			},
+			"responsibilities": "담당 업무 (EN / KO)",
+			"addLine": "항목 추가",
+			"removeLine": "이 항목 삭제",
+			"degree": "학위",
+			"degrees": {
+				"BACHELOR": "학사",
+				"MASTER": "석사",
+				"OTHER": "기타"
+			},
+			"fields": {
+				"institution": "학교",
+				"program": "과정",
+				"major": "전공",
+				"qualification": "자격",
+				"location": "위치"
+			},
+			"native": "학교의 현지어 이름",
+			"experienceRequired": "회사, 영어 직무, 시작일은 필수입니다.",
+			"educationRequired": "영어 학교 이름과 시작일은 필수입니다.",
+			"confirmDelete": "\"{{name}}\"을(를) 삭제할까요?",
+			"importTitle": "사이트에 CV 항목이 표시되고 있습니다",
+			"importExperience": "데이터베이스가 비어 있어 CV의 경력 {{count}}개가 표시됩니다. 가져오면 여기서 수정할 수 있습니다.",
+			"importEducation": "데이터베이스가 비어 있어 CV의 학력 {{count}}개가 표시됩니다. 가져오면 여기서 수정할 수 있습니다.",
+			"importButton": "CV에서 {{count}}개 가져오기",
+			"logo": "회사 로고",
+			"photo": "사무실 또는 건물 사진",
+			"photoHint": "경력 페이지에 표시됩니다. 없으면 ITC Global과 NGroup은 기본 사진이 유지됩니다.",
+			"schoolPhoto": "캠퍼스 사진",
+			"schoolPhotoHint": "소개 페이지에 표시됩니다. 없으면 기본 사진이 유지됩니다."
+		},
+		"fields": {
+			"month": "월",
+			"year": "연도",
+			"present": "현재 (진행 중)",
+			"newSkill": "없는 기술은 여기에 입력하세요",
+			"group": "기술 그룹",
+			"removeImage": "이미지 삭제"
 		}
 	}
 }
