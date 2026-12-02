@@ -38,8 +38,8 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 const MENU: { key: string; href: string; icon: IconType; ready: boolean }[] = [
 	{ key: 'overview', href: '/admin', icon: LuLayoutDashboard, ready: true },
 	{ key: 'journal', href: '/admin/journal', icon: LuBookOpen, ready: true },
-	{ key: 'comments', href: '/admin/comments', icon: LuMessageSquare, ready: false },
-	{ key: 'messages', href: '/admin/messages', icon: LuMail, ready: false },
+	{ key: 'comments', href: '/admin/comments', icon: LuMessageSquare, ready: true },
+	{ key: 'messages', href: '/admin/messages', icon: LuMail, ready: true },
 	{ key: 'projects', href: '/admin/projects', icon: LuFolderKanban, ready: false },
 	{ key: 'skills', href: '/admin/skills', icon: LuSparkles, ready: false },
 	{ key: 'experience', href: '/admin/experience', icon: LuBriefcaseBusiness, ready: false },

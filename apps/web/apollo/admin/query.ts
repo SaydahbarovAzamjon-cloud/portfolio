@@ -72,11 +72,14 @@ export const GET_COMMENTS_BY_ADMIN = gql`
 			list {
 				_id
 				authorName
+				authorEmail
+				parentId
 				content
 				status
 				isOwnerReply
 				createdAt
 				article {
+					_id
 					slug
 					title {
 						en
@@ -152,6 +155,21 @@ export const GET_ARTICLE_BY_ADMIN = gql`
 				en
 				ko
 			}
+		}
+	}
+`;
+
+export const GET_CONTACT_MESSAGE = gql`
+	query GetContactMessageByAdmin($messageId: String!) {
+		getContactMessageByAdmin(messageId: $messageId) {
+			_id
+			name
+			email
+			subject
+			message
+			locale
+			status
+			createdAt
 		}
 	}
 `;

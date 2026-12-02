@@ -36,6 +36,7 @@ export interface ContactMessage {
 	subject: string;
 	message: string;
 	status: ContactMessageStatus;
+	locale?: string | null;
 	createdAt: string;
 }
 
@@ -49,11 +50,13 @@ export type CommentStatus = 'PENDING' | 'APPROVED' | 'REJECTED' | 'SPAM';
 export interface AdminComment {
 	_id: string;
 	authorName: string;
+	authorEmail?: string | null;
+	parentId?: string | null;
 	content: string;
 	status: CommentStatus;
 	isOwnerReply: boolean;
 	createdAt: string;
-	article?: { slug: string; title: LocalizedText } | null;
+	article?: { _id?: string; slug: string; title: LocalizedText } | null;
 }
 
 export interface AdminComments {

@@ -84,3 +84,34 @@ export const REMOVE_ARTICLE = gql`
 		}
 	}
 `;
+
+export const REPLY_COMMENT = gql`
+	mutation ReplyCommentByAdmin($input: CommentReplyInput!) {
+		replyCommentByAdmin(input: $input) {
+			message
+		}
+	}
+`;
+
+/**************************
+ *        MESSAGES        *
+ *************************/
+
+export const UPDATE_MESSAGE_STATUS = gql`
+	mutation UpdateContactMessageStatusByAdmin($input: ContactStatusUpdate!) {
+		updateContactMessageStatusByAdmin(input: $input) {
+			data {
+				_id
+				status
+			}
+		}
+	}
+`;
+
+export const REMOVE_MESSAGE = gql`
+	mutation RemoveContactMessageByAdmin($messageId: String!) {
+		removeContactMessageByAdmin(messageId: $messageId) {
+			message
+		}
+	}
+`;

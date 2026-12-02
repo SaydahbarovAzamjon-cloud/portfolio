@@ -1245,6 +1245,53 @@
 			"slugTaken": "이미 다른 글에서 사용 중인 슬러그입니다.",
 			"saveFailed": "저장하지 못했습니다. 다시 시도해 주세요.",
 			"uploadFailed": "이미지를 업로드하지 못했습니다."
+		},
+		"comments": {
+			"subtitle": "글에 달린 댓글을 읽고, 답하고, 관리합니다.",
+			"tabs": {
+				"all": "전체",
+				"visible": "공개",
+				"hidden": "숨김",
+				"spam": "스팸"
+			},
+			"state": {
+				"REJECTED": "숨김",
+				"SPAM": "스팸",
+				"PENDING": "대기",
+				"APPROVED": "공개"
+			},
+			"reply": "답글",
+			"spam": "스팸",
+			"sendReply": "답글 등록",
+			"replyPlaceholder": "{{name}}님에게 답글 작성...",
+			"replyNote": "작성자로 등록되며, 원 댓글도 공개됩니다.",
+			"confirmDelete": "{{name}}님의 댓글을 완전히 삭제할까요? 답글도 함께 삭제됩니다.",
+			"showing": "전체 {{total}}개 중 {{count}}개 표시"
+		},
+		"messages": {
+			"subtitle": "연락 양식으로 받은 메시지입니다.",
+			"tabs": {
+				"all": "전체",
+				"new": "새 메시지",
+				"read": "읽음",
+				"replied": "답장함",
+				"archived": "보관",
+				"spam": "스팸"
+			},
+			"status": {
+				"NEW": "새 메시지",
+				"READ": "읽음",
+				"REPLIED": "답장함",
+				"ARCHIVED": "보관",
+				"SPAM": "스팸"
+			},
+			"pick": "읽을 메시지를 선택하세요.",
+			"back": "전체 메시지",
+			"reply": "이메일로 답장",
+			"markReplied": "답장함으로 표시",
+			"archive": "보관",
+			"spam": "스팸",
+			"confirmDelete": "{{name}}님의 메시지를 완전히 삭제할까요?"
 		}
 	}
 }

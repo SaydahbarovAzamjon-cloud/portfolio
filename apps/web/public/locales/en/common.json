@@ -1277,6 +1277,53 @@
 			"slugTaken": "That slug is already used by another article.",
 			"saveFailed": "Could not save. Please try again.",
 			"uploadFailed": "The image could not be uploaded."
+		},
+		"comments": {
+			"subtitle": "Read, answer and moderate the comments on your articles.",
+			"tabs": {
+				"all": "All",
+				"visible": "Visible",
+				"hidden": "Hidden",
+				"spam": "Spam"
+			},
+			"state": {
+				"REJECTED": "Hidden",
+				"SPAM": "Spam",
+				"PENDING": "Pending",
+				"APPROVED": "Visible"
+			},
+			"reply": "Reply",
+			"spam": "Spam",
+			"sendReply": "Post reply",
+			"replyPlaceholder": "Write your reply to {{name}}...",
+			"replyNote": "Posted as the author; the comment becomes visible too.",
+			"confirmDelete": "Delete the comment by {{name}} for good? Replies under it go too.",
+			"showing": "Showing {{count}} of {{total}} comments"
+		},
+		"messages": {
+			"subtitle": "Messages sent through the contact form.",
+			"tabs": {
+				"all": "All",
+				"new": "New",
+				"read": "Read",
+				"replied": "Replied",
+				"archived": "Archived",
+				"spam": "Spam"
+			},
+			"status": {
+				"NEW": "New",
+				"READ": "Read",
+				"REPLIED": "Replied",
+				"ARCHIVED": "Archived",
+				"SPAM": "Spam"
+			},
+			"pick": "Choose a message to read it.",
+			"back": "All messages",
+			"reply": "Reply by email",
+			"markReplied": "Mark as replied",
+			"archive": "Archive",
+			"spam": "Spam",
+			"confirmDelete": "Delete the message from {{name}} for good?"
 		}
 	}
 }
