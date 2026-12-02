@@ -1138,7 +1138,6 @@
 	},
 	"admin": {
 		"brand": "Admin Dashboard",
-		"signedIn": "Signed in as {{email}}.",
 		"login": {
 			"pageTitle": "Sign in",
 			"title1": "Welcome",
@@ -1152,6 +1151,61 @@
 			"wrong": "Email or password is incorrect.",
 			"tooMany": "Too many attempts. Please wait a minute and try again.",
 			"welcome": "Welcome back!"
+		},
+		"menu": {
+			"overview": "Overview",
+			"journal": "Journal",
+			"comments": "Comments",
+			"messages": "Messages",
+			"projects": "Projects",
+			"skills": "Skills",
+			"experience": "Experience",
+			"education": "Education",
+			"profile": "Profile",
+			"media": "Media",
+			"settings": "Settings"
+		},
+		"soon": "Soon",
+		"logout": "Log out",
+		"viewSite": "View site",
+		"todo_one": "{{count}} item needs attention",
+		"todo_other": "{{count}} items need attention",
+		"overview": {
+			"greeting": {
+				"morning": "Good Morning",
+				"afternoon": "Good Afternoon",
+				"evening": "Good Evening"
+			},
+			"subtitle": "Here's what is happening with your portfolio.",
+			"period": "Period",
+			"days_one": "{{count}} day",
+			"days_other": "{{count}} days",
+			"kpi": {
+				"visitors": "Visitors ({{count}} days)",
+				"pageViews": "Page views",
+				"visits": "Visits",
+				"messages": "New messages"
+			},
+			"newNote_one": "{{count}} new visitor",
+			"newNote_other": "{{count}} new visitors",
+			"unread": "waiting for you",
+			"visitsTitle": "Visitors – last {{count}} days",
+			"chartLabel": "Visitors per day",
+			"visitorsCount_one": "{{count}} visitor",
+			"visitorsCount_other": "{{count}} visitors",
+			"viewsCount_one": "{{count}} page view",
+			"viewsCount_other": "{{count}} page views",
+			"topPages": "Top pages",
+			"noData": "No visits in this period yet.",
+			"latestMessages": "Latest messages",
+			"noMessages": "No messages yet.",
+			"recentComments": "Recent comments",
+			"noComments": "No comments yet.",
+			"hidden": "Hidden",
+			"hide": "Hide",
+			"show": "Show",
+			"delete": "Delete",
+			"confirmDelete": "Delete this comment for good?"
 		}
 	}
 }

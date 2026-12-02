@@ -24,3 +24,26 @@ export const LOGOUT = gql`
 		logout
 	}
 `;
+
+/**************************
+ *        COMMENTS        *
+ *************************/
+
+export const UPDATE_COMMENT_STATUS = gql`
+	mutation UpdateCommentStatusByAdmin($input: CommentStatusUpdate!) {
+		updateCommentStatusByAdmin(input: $input) {
+			data {
+				_id
+				status
+			}
+		}
+	}
+`;
+
+export const REMOVE_COMMENT = gql`
+	mutation RemoveCommentByAdmin($commentId: String!) {
+		removeCommentByAdmin(commentId: $commentId) {
+			message
+		}
+	}
+`;
