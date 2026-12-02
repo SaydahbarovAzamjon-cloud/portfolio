@@ -789,3 +789,76 @@
 	}
 }
 
+/** LIKE BURST: ring, sparks and "+1" when a like lands (libs/components/common/LikeBurst.tsx) **/
+.like-burst {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 0;
+	height: 0;
+	pointer-events: none;
+
+	.burst-layer {
+		position: absolute;
+		inset: 0;
+	}
+	.burst-ring {
+		position: absolute;
+		top: -12px;
+		left: -12px;
+		width: 24px;
+		height: 24px;
+		border: 2.5px solid #ff3d00;
+		border-radius: 50%;
+	}
+	.burst-spark {
+		position: absolute;
+		top: -5px;
+		left: -5px;
+		width: 10px;
+		height: 10px;
+		box-shadow: 0 0 8px rgba(#ff7a1a, 0.7);
+		border-radius: 50%;
+		background: #ff3d00;
+
+		&:nth-child(odd) {
+			background: #ffb45c;
+		}
+	}
+	.burst-plus {
+		position: absolute;
+		top: -10px;
+		left: 8px;
+		font-size: 15px;
+		font-weight: 800;
+		color: #ff3d00;
+		white-space: nowrap;
+	}
+}
+// the heart that was liked pops
+.meta-action.like .heart,
+.icon-button {
+	position: relative;
+}
+.meta-action.like .heart {
+	display: inline-flex;
+}
+.meta-action.like.on .heart svg,
+.icon-button.on svg {
+	animation: like-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes like-pop {
+	0% {
+		scale: 1;
+	}
+	35% {
+		scale: 1.5;
+	}
+	60% {
+		scale: 0.85;
+	}
+	100% {
+		scale: 1;
+	}
+}
+

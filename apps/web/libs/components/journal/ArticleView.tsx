@@ -34,6 +34,7 @@ import { ArticleComment, ArticleDetail, Articles } from '../../types/article/art
 import { Profile } from '../../types/profile/profile';
 import { compactNumber, formatDay, localize } from '../../utils';
 import { ArticleCover } from './shared';
+import LikeBurst from '../common/LikeBurst';
 import portrait from '../../../public/img/home/about-portrait.webp';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -180,7 +181,13 @@ const ArticleView = ({ slug }: { slug: string }) => {
 		skip: !article,
 		fetchPolicy: 'cache-and-network',
 	});
-	const [likeArticle, { data: likeData, loading: liking }] = useMutation(LIKE_ARTICLE);
+	const [burst, setBurst] = useState<number>(0);
+	const [likeArticle, { data: likeData, loading: liking }] = useMutation(LIKE_ARTICLE, {
+		// celebrate a new like (not an unlike)
+		onCompleted: (result: { likeArticle?: { data?: { liked?: boolean } } }) => {
+			if (result.likeArticle?.data?.liked) setBurst((value) => value + 1);
+		},
+	});
 	const [shareArticle] = useMutation(SHARE_ARTICLE);
 	const [createComment, { loading: sending }] = useMutation(CREATE_COMMENT);
 
@@ -384,7 +391,8 @@ const ArticleView = ({ slug }: { slug: string }) => {
 								aria-pressed={liked}
 								aria-label={t('journal.likes')}
 							>
-								<LuHeart />
+								<LuHeart key={burst} />
+								<LikeBurst play={burst} />
 							</button>
 							<button type={'button'} className={'icon-button'} onClick={share} aria-label={t('journal.article.share')}>
 								{copied ? <LuCheck /> : <LuShare2 />}

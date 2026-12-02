@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { makeVar, useMutation, useReactiveVar } from '@apollo/client';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
@@ -17,6 +17,7 @@ import {
 } from 'react-icons/lu';
 import { ArticleCategory } from '../../enums/article.enum';
 import { LIKE_ARTICLE } from '../../../apollo/user/mutation';
+import LikeBurst from '../common/LikeBurst';
 import { Article } from '../../types/article/article';
 import { compactNumber, formatDay, localize, mediaSrc } from '../../utils';
 import peaks from '../../../public/img/experience-hero-bg.webp';
@@ -42,6 +43,8 @@ interface LikeResult {
 const LikeCount = ({ article }: { article: Article }) => {
 	const { t } = useTranslation('common');
 	const liked = useReactiveVar(likedArticles)[article._id] ?? false;
+	// a new number plays the burst once
+	const [burst, setBurst] = useState<number>(0);
 	const [likeArticle, { loading }] = useMutation<LikeResult>(LIKE_ARTICLE, {
 		// the new count goes into every card showing this article
 		update: (cache, { data }) => {
@@ -52,6 +55,7 @@ const LikeCount = ({ article }: { article: Article }) => {
 				fields: { likeCount: () => result.likeCount },
 			});
 			likedArticles({ ...likedArticles(), [article._id]: result.liked });
+			if (result.liked) setBurst((value) => value + 1);
 		},
 	});
 
@@ -75,7 +79,10 @@ const LikeCount = ({ article }: { article: Article }) => {
 				if (event.key === 'Enter' || event.key === ' ') toggle(event);
 			}}
 		>
-			<LuHeart />
+			<span className={'heart'}>
+				<LuHeart key={burst} />
+				<LikeBurst play={burst} />
+			</span>
 			{compactNumber(article.likeCount)}
 		</span>
 	);

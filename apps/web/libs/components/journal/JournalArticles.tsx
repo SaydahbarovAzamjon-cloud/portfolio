@@ -55,7 +55,7 @@ const ArticleCard = ({ article, shape, index }: { article: Article; shape: CardS
 			viewport={{ once: true, amount: 0.25 }}
 			transition={{ duration: 0.8, ease: EASE, delay: (index % PAGE) * 0.06 }}
 		>
-			<Link href={`/journal/${article.slug}`} data-cursor={'read'}>
+			<Link href={`/journal/${article.slug}`}>
 				<span className={'card-cover'}>
 					<ArticleCover
 						article={article}

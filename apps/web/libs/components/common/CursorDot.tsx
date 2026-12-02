@@ -9,7 +9,7 @@ const IDLE: CursorState = { kind: 'idle', label: '' };
 
 /**
  * A red dot that follows the mouse with a little lag. Over the navigation it becomes a lens,
- * and it shows a word ("View", "Read") over elements marked with data-cursor.
+ * and it shows a word ("View") over elements marked with data-cursor.
  * Mouse only: on touch screens and with reduced motion the normal cursor stays alone.
  */
 const CursorDot = () => {
@@ -46,8 +46,13 @@ const CursorDot = () => {
 			x.set(event.clientX);
 			y.set(event.clientY);
 			const target = event.target instanceof Element ? event.target : null;
-			// typing fields keep only the normal text cursor
-			setVisible(!target?.closest('input, textarea, select, [contenteditable="true"]'));
+			// over anything you can type in or click, only the normal cursor shows
+			// (the navigation lens and the labelled cards keep the dot: they are its own effects)
+			const special = target?.closest('[data-cursor], #top a, #top button');
+			const actionable = target?.closest(
+				'input, textarea, select, [contenteditable="true"], a, button, [role="button"], [role="link"], label, summary',
+			);
+			setVisible(!actionable || !!special);
 			const labelled = target?.closest<HTMLElement>('[data-cursor]');
 			if (labelled) {
 				const label = labelled.dataset.cursor ?? '';
