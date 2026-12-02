@@ -716,12 +716,6 @@
 		background: #ff1f1f;
 		box-shadow: 0 6px 18px rgba(#ff1f1f, 0.35);
 	}
-	// over links and buttons: a soft see-through ring
-	&.hover .cursor-body {
-		background: rgba(#ff3d00, 0.18);
-		box-shadow: inset 0 0 0 1.5px rgba(#ff3d00, 0.7);
-		backdrop-filter: blur(2px);
-	}
 	// over the navigation: a clear glass lens with a bright rim
 	&.lens .cursor-body {
 		background: radial-gradient(circle at 35% 30%, rgba($white, 0.35) 0%, rgba($white, 0.06) 55%, rgba($white, 0) 70%);

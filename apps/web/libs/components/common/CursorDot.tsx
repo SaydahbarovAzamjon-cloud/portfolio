@@ -2,14 +2,14 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'next-i18next/pages';
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react';
 
-/** What the cursor is over: nothing, something clickable, or an element with its own label (data-cursor="view"). */
-type CursorState = { kind: 'idle' | 'hover' | 'lens' | 'label'; label: string };
+/** What the cursor is over: the page, the navigation (lens), or an element with its own label (data-cursor="view"). */
+type CursorState = { kind: 'idle' | 'lens' | 'label'; label: string };
 
 const IDLE: CursorState = { kind: 'idle', label: '' };
 
 /**
- * A red dot that follows the mouse with a little lag. It grows over links and buttons,
- * and shows a word ("View", "Read") over elements marked with data-cursor.
+ * A red dot that follows the mouse with a little lag. Over the navigation it becomes a lens,
+ * and it shows a word ("View", "Read") over elements marked with data-cursor.
  * Mouse only: on touch screens and with reduced motion the normal cursor stays alone.
  */
 const CursorDot = () => {
@@ -45,9 +45,9 @@ const CursorDot = () => {
 			if (event.pointerType !== 'mouse') return;
 			x.set(event.clientX);
 			y.set(event.clientY);
-			setVisible(true);
-
 			const target = event.target instanceof Element ? event.target : null;
+			// typing fields keep only the normal text cursor
+			setVisible(!target?.closest('input, textarea, select, [contenteditable="true"]'));
 			const labelled = target?.closest<HTMLElement>('[data-cursor]');
 			if (labelled) {
 				const label = labelled.dataset.cursor ?? '';
@@ -58,9 +58,9 @@ const CursorDot = () => {
 			}
 			// over the navigation the dot becomes a magnifying lens (the link under it zooms in, see general.scss)
 			const lens = target?.closest('#top a, #top button');
-			const clickable = target?.closest('a, button, [role="button"], label, select, summary');
 			setState((current) => {
-				const kind = lens ? 'lens' : clickable ? 'hover' : 'idle';
+				// buttons and links keep the small dot: it only changes for the lens and for labelled cards
+				const kind = lens ? 'lens' : 'idle';
 				return current.kind === kind ? current : { kind, label: '' };
 			});
 		};
@@ -77,7 +77,7 @@ const CursorDot = () => {
 
 	if (!enabled) return null;
 
-	const size = state.kind === 'label' ? 92 : state.kind === 'lens' ? 78 : state.kind === 'hover' ? 46 : 18;
+	const size = state.kind === 'label' ? 92 : state.kind === 'lens' ? 78 : 18;
 
 	return (
 		<motion.div className={`cursor-dot ${state.kind}`} style={{ x: springX, y: springY }} aria-hidden={'true'}>
