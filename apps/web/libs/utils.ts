@@ -1,5 +1,6 @@
 import { LocalizedText } from './types/common';
 import { REACT_APP_API_URL } from './config';
+import { goToLogin, refreshSession } from '../apollo/client';
 
 /** Picks the text for the current language; Korean falls back to English. */
 export const localize = (text: LocalizedText | null | undefined, locale: string | undefined): string => {
@@ -79,7 +80,16 @@ export const uploadFile = async (
 	const body = new FormData();
 	body.append('file', file);
 	body.append('folder', folder);
-	const response = await fetch(`${REACT_APP_API_URL}/upload`, { method: 'POST', body, credentials: 'include' });
+	const send = () => fetch(`${REACT_APP_API_URL}/upload`, { method: 'POST', body, credentials: 'include' });
+	let response = await send();
+	// an expired token: refresh once and retry, otherwise back to the login page
+	if (response.status === 401) {
+		if (!(await refreshSession())) {
+			goToLogin();
+			throw new Error('Session expired');
+		}
+		response = await send();
+	}
 	const result = await response.json().catch(() => ({}));
 	if (!response.ok || !result?.data?.url) throw new Error(result?.message ?? 'Upload failed');
 	return result.data;
