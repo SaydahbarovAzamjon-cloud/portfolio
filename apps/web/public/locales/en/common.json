@@ -30,7 +30,7 @@
 		"featuredProjects": "Featured Projects",
 		"connect": "Let's Connect",
 		"email": "Email",
-		"copyright": "© {{year}} Azamjon. All rights reserved.",
+		"copyright": "© {{year}} {{name}}. All rights reserved.",
 		"builtWith": "Built with",
 		"builtUsing": "using Next.js, TypeScript and lots of coffee.",
 		"backToTop": "Back to top"
@@ -547,7 +547,12 @@
 			"erHint": "Hover to zoom in · click to open full size"
 		},
 		"fixora": {
-			"badges": ["Live product", "Multi-role", "AI-assisted", "Built solo"],
+			"badges": [
+				"Live product",
+				"Multi-role",
+				"AI-assisted",
+				"Built solo"
+			],
 			"tldr": [
 				"What|A marketplace connecting customers with *verified technicians* for iPhone, MacBook, iPad and Apple Watch repairs.",
 				"My role|Built *solo*: product, UI, backend, AI integration and DevOps.",
@@ -580,7 +585,13 @@
 			"rulePhone": "The phone number is revealed only after the booking is accepted.",
 			"aiTitle": "AI Matching: Gemini + Safe Fallback",
 			"aiInput": "Repair description",
-			"aiFields": ["Device", "Issue category", "Complexity", "Confidence", "Keywords"],
+			"aiFields": [
+				"Device",
+				"Issue category",
+				"Complexity",
+				"Confidence",
+				"Keywords"
+			],
 			"aiDown": "Gemini down",
 			"aiRules": "Rule-based keyword classifier",
 			"aiStill": "Booking still works",
@@ -621,7 +632,11 @@
 			"archDataTitle": "Data & services",
 			"archData": "MongoDB · Gemini API · Kakao Maps · notification pipeline",
 			"archBatchTitle": "fixora-batch (scheduled jobs)",
-			"archBatch": ["Nightly top-technician ranking", "Hourly review reminders", "08:00 KST email digest"],
+			"archBatch": [
+				"Nightly top-technician ranking",
+				"Hourly review reminders",
+				"08:00 KST email digest"
+			],
 			"archInfra": "Docker + NGINX on an Ubuntu VPS",
 			"decisionsTitle": "Engineering Decisions",
 			"decisions": [
@@ -632,7 +647,12 @@
 			],
 			"decisionsNote": "Every decision is logged with an ID in the repo.",
 			"qualityTitle": "Quality",
-			"quality": ["16 Jest test suites", "Documented decision log", "Deploy runbook", "Typed end to end (TypeScript)"],
+			"quality": [
+				"16 Jest test suites",
+				"Documented decision log",
+				"Deploy runbook",
+				"Typed end to end (TypeScript)"
+			],
 			"challengesTitle": "Challenges",
 			"challenges": [
 				"*Multi-role complexity*: different features and permissions per role",
@@ -674,7 +694,12 @@
 			"erCaption": "The real schema: users, devices, bookings, payments, reviews, messages, notifications, articles, comments, follows, likes and views, with every enum."
 		},
 		"carvia": {
-			"badges": ["Live product", "Computer vision", "37 classes", "Built solo"],
+			"badges": [
+				"Live product",
+				"Computer vision",
+				"37 classes",
+				"Built solo"
+			],
 			"tldr": [
 				"What|Upload a car photo → model, confidence, *Top-5 alternatives*, specs and a visual explanation.",
 				"My role|Built *solo*: data, training, evaluation, API, UI and deployment.",
@@ -707,7 +732,10 @@
 			"split_train": "Train",
 			"split_val": "Validation",
 			"split_test": "Test",
-			"dataChecks": ["0 duplicate images across splits", "0 corrupt files"],
+			"dataChecks": [
+				"0 duplicate images across splits",
+				"0 corrupt files"
+			],
 			"dataCaption": "Every image was audited before training, so the test score is honest.",
 			"resultsTitle": "Results",
 			"result_top1": "Top-1",
@@ -720,8 +748,17 @@
 			"gaugeLabel": "Confidence threshold",
 			"thresholdConfidence": "confidence",
 			"thresholdMargin": "margin over the next class",
-			"gateHead": ["Setting", "Confidence", "Margin", "Accepted accuracy", "Coverage"],
-			"gateRows": ["Max-utility setting|35%|0%|82.3%|78.8%", "Chosen setting|45%|8%|87.5%|67.7%"],
+			"gateHead": [
+				"Setting",
+				"Confidence",
+				"Margin",
+				"Accepted accuracy",
+				"Coverage"
+			],
+			"gateRows": [
+				"Max-utility setting|35%|0%|82.3%|78.8%",
+				"Chosen setting|45%|8%|87.5%|67.7%"
+			],
 			"gateResult": "*87.5%* of accepted answers are correct, with *67.7%* of photos accepted (validation set).",
 			"gateQuote": "I traded a little coverage for answers people can trust: below the gate the app says _Uncertain_.",
 			"tempTitle": "Temperature scaling (T = 0.89)",
@@ -781,7 +818,12 @@
 			"classesNote": "Three of the hardest classes have only *4–7 test images*, and most mistakes are *siblings of the same brand*. More data for those models is the next lever."
 		},
 		"gadget-store": {
-			"badges": ["Live product", "Storefront + SSR admin", "Built solo", "0 → production"],
+			"badges": [
+				"Live product",
+				"Storefront + SSR admin",
+				"Built solo",
+				"0 → production"
+			],
 			"tldr": [
 				"What|An online gadget store with catalog, cart, checkout, orders and a *separate admin console*.",
 				"My role|Built *solo*: storefront, backend, database, admin console and deployment.",
@@ -812,7 +854,12 @@
 			"modelRelations": "Member 1 → * Order · Order 1 → * OrderItem · Product 1 → * OrderItem · Member → * View",
 			"modelCaption": "Every order line keeps its own quantity and price, so old orders never change when prices do.",
 			"flowTitle": "Shopping Flow",
-			"flow": ["Add to cart", "Review items", "Enter details", "Place order"],
+			"flow": [
+				"Add to cart",
+				"Review items",
+				"Enter details",
+				"Place order"
+			],
 			"cartAlt": "GadgetStore cart with two items and the total",
 			"flowText": "Before an order is saved the backend checks *each item, its quantity and the stock*, so the cart can’t promise what the store doesn’t have.",
 			"ordersTitle": "Order Pipeline & Inventory",
@@ -842,7 +889,11 @@
 			],
 			"signupAlt": "GadgetStore create account form",
 			"adminTitle2": "SSR Admin Console",
-			"adminFeatures": ["Create products with up to 5 images", "Update stock and status", "Manage members"],
+			"adminFeatures": [
+				"Create products with up to 5 images",
+				"Update stock and status",
+				"Manage members"
+			],
 			"liveTitle": "Real-Time",
 			"liveLead": "Socket.IO connection tracking",
 			"liveMeter": "Live connection count",
@@ -885,7 +936,12 @@
 			"erCaption": "The real schema: members, products, orders, order items, views and the MongoDB-stored admin sessions, with every enum."
 		},
 		"foodai": {
-			"badges": ["Live product", "Computer vision", "Transfer learning", "Built solo"],
+			"badges": [
+				"Live product",
+				"Computer vision",
+				"Transfer learning",
+				"Built solo"
+			],
 			"tldr": [
 				"What|Upload a food photo → *organic or processed*, with confidence and inference time.",
 				"My role|Built *solo*: data, training, API, dashboard and deployment.",
@@ -911,7 +967,12 @@
 			"split_trainCount": "60 images",
 			"split_val": "25% Validation",
 			"split_valCount": "20 images",
-			"settings": ["12 epochs", "batch 8", "Adam lr 1e-3", "flip + color-jitter augmentation"],
+			"settings": [
+				"12 epochs",
+				"batch 8",
+				"Adam lr 1e-3",
+				"flip + color-jitter augmentation"
+			],
 			"curvesAlt": "Training and validation loss, and validation accuracy over 12 epochs",
 			"curvesCaption": "Training curves (real run)",
 			"matrixAlt": "Confusion matrix: 12 organic and 8 processed, all correct",
@@ -1436,7 +1497,63 @@
 			"present": "Present (still here)",
 			"newSkill": "Missing a skill? Type it here",
 			"group": "Skill group",
-			"removeImage": "Remove image"
+			"removeImage": "Remove image",
+			"siteDefault": "Now on the site"
+		},
+		"profile": {
+			"subtitle": "Your name, photos, contact details and documents, used all over the site.",
+			"images": "Profile Images",
+			"heroPortrait": "Home hero photo",
+			"aboutPortrait": "Home About photo",
+			"contactPortrait": "Contact photo",
+			"imagesHint": "Click a photo to replace it. Without an upload the site keeps the photo shown here.",
+			"basics": "Basics",
+			"name": "Short name",
+			"fullName": "Full name",
+			"headline": "Headline",
+			"tagline": "Tagline",
+			"contact": "Contact & Location",
+			"email": "Contact email",
+			"city": "City",
+			"country": "Country",
+			"timezone": "Time zone",
+			"available": "Available for work",
+			"availableLabel": "Availability label",
+			"socials": "Social Links",
+			"platform": "Platform",
+			"handle": "Handle (optional)",
+			"addSocial": "Add a link",
+			"documents": "Résumé & Portfolio",
+			"resumeEn": "Résumé (EN)",
+			"resumeKo": "Résumé (KO)",
+			"portfolioEn": "Portfolio (EN)",
+			"portfolioKo": "Portfolio (KO)",
+			"noFile": "No PDF yet",
+			"open": "Open",
+			"upload": "Upload a PDF",
+			"required": "Short name, full name, headline, city, country (in English) and email are required.",
+			"saved": "Profile saved. The site uses the new details now.",
+			"missing": "Please fill in: {{fields}}.",
+			"pdfReady": "PDF uploaded",
+			"pdfFailed": "The PDF could not be uploaded.",
+			"heroPortraitHint": "Home page, top. Background is removed.",
+			"aboutHeroPortrait": "About page photo",
+			"aboutHeroPortraitHint": "About page, top. Background is removed.",
+			"aboutPortraitHint": "Home page, About card. Keeps its background.",
+			"contactPortraitHint": "Contact page and the Home contact section. Background is removed."
+		},
+		"cropper": {
+			"title": "Fit the image",
+			"fit": "Fit to its place",
+			"zoom": "Zoom",
+			"hint": "Drag to move, scroll or slide to zoom. Portraits on the site look best without a background.",
+			"original": "Keep original",
+			"apply": "Crop & upload",
+			"cancel": "Cancel",
+			"removeBg": "Remove background",
+			"restoreBg": "Bring background back",
+			"removing": "Removing background…",
+			"removeFailed": "The background could not be removed. Check the connection (the model downloads once) and try again."
 		}
 	}
 }

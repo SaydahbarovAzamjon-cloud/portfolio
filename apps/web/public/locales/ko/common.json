@@ -30,7 +30,7 @@
 		"featuredProjects": "대표 프로젝트",
 		"connect": "연락하기",
 		"email": "이메일",
-		"copyright": "© {{year}} Azamjon. All rights reserved.",
+		"copyright": "© {{year}} {{name}}. All rights reserved.",
 		"builtWith": "Next.js와 TypeScript, 그리고 많은 커피와",
 		"builtUsing": "함께 만들었습니다.",
 		"backToTop": "맨 위로"
@@ -547,7 +547,12 @@
 			"erHint": "마우스를 올리면 확대 · 클릭하면 원본 크기"
 		},
 		"fixora": {
-			"badges": ["운영 중", "멀티 역할", "AI 기반", "1인 개발"],
+			"badges": [
+				"운영 중",
+				"멀티 역할",
+				"AI 기반",
+				"1인 개발"
+			],
 			"tldr": [
 				"무엇|고객과 *검증된 수리기사*를 연결하는 iPhone·MacBook·iPad·Apple Watch 수리 마켓플레이스.",
 				"역할|기획, UI, 백엔드, AI 연동, DevOps까지 *혼자* 구축.",
@@ -580,7 +585,13 @@
 			"rulePhone": "전화번호는 예약이 수락된 뒤에만 공개됩니다.",
 			"aiTitle": "AI 매칭: Gemini + 안전한 대체 로직",
 			"aiInput": "수리 설명",
-			"aiFields": ["기기", "문제 유형", "난이도", "신뢰도", "키워드"],
+			"aiFields": [
+				"기기",
+				"문제 유형",
+				"난이도",
+				"신뢰도",
+				"키워드"
+			],
 			"aiDown": "Gemini 장애",
 			"aiRules": "규칙 기반 키워드 분류기",
 			"aiStill": "예약은 계속 동작",
@@ -621,7 +632,11 @@
 			"archDataTitle": "데이터 & 서비스",
 			"archData": "MongoDB · Gemini API · Kakao Maps · 알림 파이프라인",
 			"archBatchTitle": "fixora-batch (예약 작업)",
-			"archBatch": ["매일 밤 우수 수리기사 순위 갱신", "매시간 리뷰 요청 알림", "오전 8시(KST) 이메일 요약"],
+			"archBatch": [
+				"매일 밤 우수 수리기사 순위 갱신",
+				"매시간 리뷰 요청 알림",
+				"오전 8시(KST) 이메일 요약"
+			],
 			"archInfra": "Ubuntu VPS 위의 Docker + NGINX",
 			"decisionsTitle": "엔지니어링 결정",
 			"decisions": [
@@ -632,7 +647,12 @@
 			],
 			"decisionsNote": "모든 결정은 저장소에 ID와 함께 기록되어 있습니다.",
 			"qualityTitle": "품질",
-			"quality": ["Jest 테스트 스위트 16개", "문서화된 결정 기록", "배포 런북", "끝까지 타입 안전 (TypeScript)"],
+			"quality": [
+				"Jest 테스트 스위트 16개",
+				"문서화된 결정 기록",
+				"배포 런북",
+				"끝까지 타입 안전 (TypeScript)"
+			],
 			"challengesTitle": "어려웠던 점",
 			"challenges": [
 				"*멀티 역할의 복잡도*: 역할마다 다른 기능과 권한",
@@ -674,7 +694,12 @@
 			"erCaption": "실제 스키마: 사용자, 기기, 예약, 결제, 리뷰, 메시지, 알림, 아티클, 댓글, 팔로우, 좋아요, 조회와 모든 enum."
 		},
 		"carvia": {
-			"badges": ["운영 중", "컴퓨터 비전", "37개 클래스", "1인 개발"],
+			"badges": [
+				"운영 중",
+				"컴퓨터 비전",
+				"37개 클래스",
+				"1인 개발"
+			],
 			"tldr": [
 				"무엇|차량 사진을 올리면 → 모델, 신뢰도, *Top-5 후보*, 제원과 시각적 설명.",
 				"역할|데이터, 학습, 평가, API, UI, 배포까지 *혼자* 구축.",
@@ -683,7 +708,12 @@
 			],
 			"problemTitle": "문제",
 			"problem": "사진으로 차량 모델을 알아내는 일은 *생각보다 어렵습니다*.",
-			"problems": ["현실의 다양성: 각도, 조명, 거리", "서로 비슷한 모델", "수작업 식별은 느림", "쓸 수 있는 API 부재"],
+			"problems": [
+				"현실의 다양성: 각도, 조명, 거리",
+				"서로 비슷한 모델",
+				"수작업 식별은 느림",
+				"쓸 수 있는 API 부재"
+			],
 			"solutionTitle": "해결",
 			"solutionLead": "간단한 API와 웹 UI 뒤의 파인튜닝된 비전 모델.",
 			"solution": "*사진 한 장*으로 차량 모델, 신뢰도, Top-5 후보, 주요 제원을 알려주고, 확실하지 않으면 추측 대신 _“불확실”_을 반환합니다.",
@@ -702,7 +732,10 @@
 			"split_train": "학습",
 			"split_val": "검증",
 			"split_test": "테스트",
-			"dataChecks": ["분할 간 중복 이미지 0장", "손상 파일 0개"],
+			"dataChecks": [
+				"분할 간 중복 이미지 0장",
+				"손상 파일 0개"
+			],
 			"dataCaption": "학습 전에 모든 이미지를 점검했기 때문에 테스트 점수를 신뢰할 수 있습니다.",
 			"resultsTitle": "결과",
 			"result_top1": "Top-1",
@@ -715,8 +748,17 @@
 			"gaugeLabel": "신뢰도 기준",
 			"thresholdConfidence": "신뢰도",
 			"thresholdMargin": "다음 후보와의 차이",
-			"gateHead": ["설정", "신뢰도", "마진", "채택 정확도", "커버리지"],
-			"gateRows": ["최대 효용 설정|35%|0%|82.3%|78.8%", "선택한 설정|45%|8%|87.5%|67.7%"],
+			"gateHead": [
+				"설정",
+				"신뢰도",
+				"마진",
+				"채택 정확도",
+				"커버리지"
+			],
+			"gateRows": [
+				"최대 효용 설정|35%|0%|82.3%|78.8%",
+				"선택한 설정|45%|8%|87.5%|67.7%"
+			],
 			"gateResult": "채택된 답변의 *87.5%*가 정답이며, 사진의 *67.7%*를 채택합니다 (검증 세트).",
 			"gateQuote": "커버리지를 조금 줄이는 대신 믿을 수 있는 답을 택했습니다. 기준 아래에서는 _“불확실”_이라고 답합니다.",
 			"tempTitle": "온도 스케일링 (T = 0.89)",
@@ -776,7 +818,12 @@
 			"classesNote": "가장 어려운 클래스 중 3개는 테스트 이미지가 *4–7장*뿐이고, 대부분의 오류는 *같은 브랜드의 형제 모델* 사이에서 생깁니다. 다음 개선 방향은 이 모델들의 데이터 보강입니다."
 		},
 		"gadget-store": {
-			"badges": ["운영 중", "쇼핑몰 + SSR 관리자", "1인 개발", "0 → 운영"],
+			"badges": [
+				"운영 중",
+				"쇼핑몰 + SSR 관리자",
+				"1인 개발",
+				"0 → 운영"
+			],
 			"tldr": [
 				"무엇|카탈로그, 장바구니, 결제, 주문과 *별도의 관리자 콘솔*을 갖춘 가젯 온라인 스토어.",
 				"역할|쇼핑몰, 백엔드, 데이터베이스, 관리자 콘솔, 배포까지 *혼자* 구축.",
@@ -797,12 +844,22 @@
 			"adminTitle": "관리자",
 			"adminUrl": "gadjetstore.uz/admin",
 			"adminAlt": "GadgetStore 관리자 상품 목록",
-			"adminPoints": ["서버 렌더링 EJS 콘솔", "상품, 재고, 회원 관리", "세션 인증", "ADMIN 역할 전용"],
+			"adminPoints": [
+				"서버 렌더링 EJS 콘솔",
+				"상품, 재고, 회원 관리",
+				"세션 인증",
+				"ADMIN 역할 전용"
+			],
 			"modelTitle": "데이터 모델",
 			"modelRelations": "회원 1 → * 주문 · 주문 1 → * 주문항목 · 상품 1 → * 주문항목 · 회원 → * 조회",
 			"modelCaption": "주문 항목마다 수량과 가격을 따로 저장해, 가격이 바뀌어도 지난 주문은 그대로입니다.",
 			"flowTitle": "구매 흐름",
-			"flow": ["장바구니 담기", "상품 확인", "정보 입력", "주문하기"],
+			"flow": [
+				"장바구니 담기",
+				"상품 확인",
+				"정보 입력",
+				"주문하기"
+			],
 			"cartAlt": "두 개의 상품과 합계가 있는 GadgetStore 장바구니",
 			"flowText": "주문을 저장하기 전에 백엔드가 *각 상품, 수량, 재고*를 확인하므로 장바구니가 없는 재고를 약속하지 않습니다.",
 			"ordersTitle": "주문 처리 & 재고",
@@ -832,7 +889,11 @@
 			],
 			"signupAlt": "GadgetStore 회원가입 화면",
 			"adminTitle2": "SSR 관리자 콘솔",
-			"adminFeatures": ["이미지 최대 5장으로 상품 등록", "재고와 상태 업데이트", "회원 관리"],
+			"adminFeatures": [
+				"이미지 최대 5장으로 상품 등록",
+				"재고와 상태 업데이트",
+				"회원 관리"
+			],
 			"liveTitle": "실시간",
 			"liveLead": "Socket.IO 접속 추적",
 			"liveMeter": "실시간 접속 수",
@@ -852,7 +913,12 @@
 				"왜 백엔드 주도 상태 전환?|쇼핑몰과 관리자가 모든 전환에서 *같은 규칙*을 따릅니다."
 			],
 			"qualityTitle": "품질",
-			"quality": ["양쪽 모두 TypeScript", "계층형 MVC 백엔드", "저장 전 서버 검증", "원커맨드 배포 스크립트"],
+			"quality": [
+				"양쪽 모두 TypeScript",
+				"계층형 MVC 백엔드",
+				"저장 전 서버 검증",
+				"원커맨드 배포 스크립트"
+			],
 			"challengesTitle": "어려웠던 점",
 			"challenges": [
 				"*재고 일관성*: 주문 변경이 실제 재고를 움직입니다",
@@ -870,7 +936,12 @@
 			"erCaption": "실제 스키마: 회원, 상품, 주문, 주문 항목, 조회, MongoDB에 저장되는 관리자 세션과 모든 enum."
 		},
 		"foodai": {
-			"badges": ["운영 중", "컴퓨터 비전", "전이학습", "1인 개발"],
+			"badges": [
+				"운영 중",
+				"컴퓨터 비전",
+				"전이학습",
+				"1인 개발"
+			],
 			"tldr": [
 				"무엇|음식 사진을 올리면 → 신뢰도와 추론 시간과 함께 *자연식인지 가공식품인지*.",
 				"역할|데이터, 학습, API, 대시보드, 배포까지 *혼자* 구축.",
@@ -896,7 +967,12 @@
 			"split_trainCount": "60장",
 			"split_val": "25% 검증",
 			"split_valCount": "20장",
-			"settings": ["12 에폭", "배치 8", "Adam lr 1e-3", "좌우 반전 + 색상 지터 증강"],
+			"settings": [
+				"12 에폭",
+				"배치 8",
+				"Adam lr 1e-3",
+				"좌우 반전 + 색상 지터 증강"
+			],
 			"curvesAlt": "12 에폭 동안의 학습·검증 손실과 검증 정확도",
 			"curvesCaption": "학습 곡선 (실제 실행)",
 			"matrixAlt": "혼동 행렬: 자연식 12, 가공식품 8 모두 정답",
@@ -910,7 +986,12 @@
 			"dashTitle": "대시보드",
 			"workspaceAlt": "업로드 작업 영역과 분석 패널이 있는 FoodAI 대시보드",
 			"analysisAlt": "분석 패널: 자연식 99.9%, 추론 35.8ms, MobileNetV2",
-			"dashFeatures": ["드래그 앤 드롭 업로드", "샘플 갤러리", "신뢰도 링 + 확률 막대", "추론 시간과 장치 표시"],
+			"dashFeatures": [
+				"드래그 앤 드롭 업로드",
+				"샘플 갤러리",
+				"신뢰도 링 + 확률 막대",
+				"추론 시간과 장치 표시"
+			],
 			"apiTitle": "API",
 			"routes": [
 				"대시보드 (웹 UI)",
@@ -934,7 +1015,11 @@
 				"웹 이미지는 *노이즈*가 있을 수 있음 (배경, 잘못된 라벨)"
 			],
 			"nextTitle": "다음 단계",
-			"next": ["별도 테스트 세트가 있는 *더 큰 데이터셋*", "더 많은 음식 카테고리", "CarVia처럼 *보정된 신뢰도*"]
+			"next": [
+				"별도 테스트 세트가 있는 *더 큰 데이터셋*",
+				"더 많은 음식 카테고리",
+				"CarVia처럼 *보정된 신뢰도*"
+			]
 		}
 	},
 	"journal": {
@@ -1401,7 +1486,63 @@
 			"present": "현재 (진행 중)",
 			"newSkill": "없는 기술은 여기에 입력하세요",
 			"group": "기술 그룹",
-			"removeImage": "이미지 삭제"
+			"removeImage": "이미지 삭제",
+			"siteDefault": "현재 사이트 사진"
+		},
+		"profile": {
+			"subtitle": "사이트 전체에 쓰이는 이름, 사진, 연락처와 문서입니다.",
+			"images": "프로필 이미지",
+			"heroPortrait": "홈 메인 사진",
+			"aboutPortrait": "홈 소개 사진",
+			"contactPortrait": "연락 사진",
+			"imagesHint": "사진을 눌러 바꾸세요. 업로드하지 않으면 여기 보이는 사진이 그대로 유지됩니다.",
+			"basics": "기본 정보",
+			"name": "짧은 이름",
+			"fullName": "전체 이름",
+			"headline": "헤드라인",
+			"tagline": "태그라인",
+			"contact": "연락처 & 위치",
+			"email": "연락 이메일",
+			"city": "도시",
+			"country": "국가",
+			"timezone": "시간대",
+			"available": "구직 가능",
+			"availableLabel": "구직 상태 문구",
+			"socials": "소셜 링크",
+			"platform": "플랫폼",
+			"handle": "핸들 (선택)",
+			"addSocial": "링크 추가",
+			"documents": "이력서 & 포트폴리오",
+			"resumeEn": "이력서 (EN)",
+			"resumeKo": "이력서 (KO)",
+			"portfolioEn": "포트폴리오 (EN)",
+			"portfolioKo": "포트폴리오 (KO)",
+			"noFile": "PDF 없음",
+			"open": "열기",
+			"upload": "PDF 업로드",
+			"required": "짧은 이름, 전체 이름, 헤드라인, 도시, 국가(영어)와 이메일은 필수입니다.",
+			"saved": "프로필을 저장했습니다. 사이트에 바로 반영됩니다.",
+			"missing": "다음 항목을 입력해 주세요: {{fields}}.",
+			"pdfReady": "PDF 업로드됨",
+			"pdfFailed": "PDF를 업로드하지 못했습니다.",
+			"heroPortraitHint": "홈 상단. 배경이 제거됩니다.",
+			"aboutHeroPortrait": "소개 페이지 사진",
+			"aboutHeroPortraitHint": "소개 페이지 상단. 배경이 제거됩니다.",
+			"aboutPortraitHint": "홈의 소개 카드. 배경이 유지됩니다.",
+			"contactPortraitHint": "연락 페이지와 홈 연락 섹션. 배경이 제거됩니다."
+		},
+		"cropper": {
+			"title": "이미지 맞추기",
+			"fit": "자리에 맞추기",
+			"zoom": "확대",
+			"hint": "드래그로 이동하고, 스크롤이나 슬라이더로 확대하세요. 사이트의 인물 사진은 배경이 없을 때 가장 잘 어울립니다.",
+			"original": "원본 유지",
+			"apply": "자르고 업로드",
+			"cancel": "취소",
+			"removeBg": "배경 제거",
+			"restoreBg": "배경 되돌리기",
+			"removing": "배경 제거 중…",
+			"removeFailed": "배경을 제거하지 못했습니다. 연결을 확인하고(모델은 한 번만 다운로드됩니다) 다시 시도하세요."
 		}
 	}
 }

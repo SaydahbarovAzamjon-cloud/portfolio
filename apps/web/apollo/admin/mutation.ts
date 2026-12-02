@@ -271,3 +271,15 @@ export const REMOVE_EDUCATION = gql`
 		}
 	}
 `;
+
+/**************************
+ *         PROFILE        *
+ *************************/
+
+export const UPDATE_PROFILE = gql`
+	mutation UpdateProfileByAdmin($input: ProfileUpdate!) {
+		updateProfileByAdmin(input: $input) {
+			message
+		}
+	}
+`;
