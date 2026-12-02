@@ -10,7 +10,10 @@ import ScrollRevealText from '../common/ScrollRevealText';
 import RichText from '../common/RichText';
 import RiseCard from '../common/RiseCard';
 import LiveMenu from '../common/LiveMenu';
-import { getSkillBrand } from '../../skillIcons';
+import { useQuery } from '@apollo/client';
+import { GET_SKILLS } from '../../../apollo/user/query';
+import { getSkillBrand, skillKey } from '../../skillIcons';
+import { SkillCategory } from '../../types/skill/skill';
 import frontendImage from '../../../public/img/skills/expertise-frontend.webp';
 import backendImage from '../../../public/img/skills/expertise-backend.webp';
 import aiImage from '../../../public/img/skills/expertise-ai.webp';
@@ -105,7 +108,20 @@ const SkillsExpertise = () => {
 	// which area the stack panel shows (hover, focus or tap on a card)
 	const [active, setActive] = useState(0);
 
-	const area = AREAS[active];
+	/** APOLLO REQUESTS **/
+	const { data } = useQuery<{ getSkills: SkillCategory[] }>(GET_SKILLS, { fetchPolicy: 'cache-and-network' });
+
+	// a group managed in the admin (same key) decides the list; where each tool was used still comes from the CV
+	const areas = AREAS.map((item) => {
+		const group = data?.getSkills.find((category) => category.key === item.key);
+		if (!group?.skills?.length) return item;
+		const tools = group.skills.map((skill) => ({
+			name: skill.name,
+			usedIn: item.tools.find((tool) => skillKey(tool.name) === skillKey(skill.name))?.usedIn ?? [],
+		}));
+		return { ...item, tools };
+	});
+	const area = areas[active];
 	const projectCount = new Set(area.tools.flatMap((tool) => tool.usedIn.filter((place) => PROJECTS.includes(place))))
 		.size;
 
@@ -209,7 +225,7 @@ const SkillsExpertise = () => {
 
 			{/* right: the four areas; they drive the panel */}
 			<Box className={'expertise-list'} ref={listRef}>
-				{AREAS.map((item, index) => (
+				{areas.map((item, index) => (
 					<RiseCard
 						key={item.key}
 						className={`expertise-card ${index === active ? 'active' : ''}`}
