@@ -55,6 +55,9 @@ const AboutPreview = () => {
 
 	const text = localize(profile?.bioShort, router.locale) || t('home.about.text');
 	const country = localize(profile?.location?.country, router.locale) || t('top.country');
+	const city = localize(profile?.location?.city, router.locale);
+	// "Busan, South Korea" once a city is set
+	const place = city ? `${city}, ${country}` : country;
 	const stat = profile?.manualStats?.[0];
 	const features = profile?.focusAreas?.length
 		? profile.focusAreas.slice(0, 4).map((area) => ({ icon: area.icon, label: localize(area.title, router.locale) }))
@@ -135,7 +138,7 @@ const AboutPreview = () => {
 						<LuMapPin className={'pin'} />
 						<span>
 							{t('home.about.basedIn')}
-							<strong>{country}</strong>
+							<strong>{place}</strong>
 						</span>
 						<span className={'mini-arrow'}>
 							<LuArrowUpRight />

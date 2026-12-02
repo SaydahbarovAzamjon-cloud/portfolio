@@ -30,6 +30,7 @@ const ContactHero = () => {
 	/** APOLLO REQUESTS **/
 	const { data } = useQuery<{ getProfile: Profile }>(GET_PROFILE, { fetchPolicy: 'cache-first' });
 	const email = data?.getProfile?.contactEmail || FALLBACK_CONTACT.email;
+	const uploaded = data?.getProfile?.images?.contactPortrait;
 
 	/** HANDLERS **/
 	// the form further down the page, or straight to email while there is none
@@ -148,7 +149,7 @@ const ContactHero = () => {
 						animate={{ opacity: 1, y: 0 }}
 						transition={{ duration: 1.1, ease: EASE, delay: 0.35 }}
 					>
-						<Image src={portrait} alt={''} fill priority sizes={'(max-width: 1024px) 70vw, 30vw'} />
+						<Image src={uploaded?.url ?? portrait} alt={''} fill priority sizes={'(max-width: 1024px) 70vw, 30vw'} />
 					</motion.span>
 				</Box>
 			</Box>

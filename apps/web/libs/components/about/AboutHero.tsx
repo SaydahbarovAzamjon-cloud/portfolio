@@ -179,14 +179,26 @@ const AboutHero = () => {
 							animate={{ opacity: 1, y: 0 }}
 							transition={{ duration: 1.2, ease: EASE, delay: 0.5 }}
 						>
-							<Image
-								src={defaultPortrait}
-								alt={profile?.name ?? 'Azamjon'}
-								fill
-								priority
-								sizes={'(max-width: 1024px) 80vw, 34vw'}
-								placeholder={'blur'}
-							/>
+							{profile?.images?.aboutHeroPortrait?.url ? (
+								<Image
+									src={profile.images.aboutHeroPortrait.url}
+									alt={profile.name ?? 'Azamjon'}
+									fill
+									priority
+									sizes={'(max-width: 1024px) 80vw, 34vw'}
+									placeholder={profile.images.aboutHeroPortrait.blurDataUrl ? 'blur' : 'empty'}
+									blurDataURL={profile.images.aboutHeroPortrait.blurDataUrl ?? undefined}
+								/>
+							) : (
+								<Image
+									src={defaultPortrait}
+									alt={profile?.name ?? 'Azamjon'}
+									fill
+									priority
+									sizes={'(max-width: 1024px) 80vw, 34vw'}
+									placeholder={'blur'}
+								/>
+							)}
 						</motion.div>
 					</motion.div>
 

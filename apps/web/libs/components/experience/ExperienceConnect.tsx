@@ -12,6 +12,7 @@ import { SEND_CONTACT_MESSAGE } from '../../../apollo/user/mutation';
 import { Profile } from '../../types/profile/profile';
 import { SocialPlatform } from '../../enums/profile.enum';
 import { FALLBACK_CONTACT } from '../../fallback';
+import { localize } from '../../utils';
 import ScrollRise from '../common/ScrollRise';
 import ScrollRevealText from '../common/ScrollRevealText';
 
@@ -32,6 +33,9 @@ const ExperienceConnect = () => {
 	const { data: getProfileData } = useQuery<{ getProfile: Profile }>(GET_PROFILE, { fetchPolicy: 'cache-first' });
 	const [sendMessage, { loading }] = useMutation(SEND_CONTACT_MESSAGE);
 	const profile = getProfileData?.getProfile;
+	// "Available for work" in the admin profile: hidden when switched off, its own label when given
+	const available = profile?.availability?.isAvailable ?? true;
+	const availableLabel = localize(profile?.availability?.label, router.locale);
 	const email = profile?.contactEmail || FALLBACK_CONTACT.email;
 	const github =
 		profile?.socials?.find((social) => social.platform === SocialPlatform.GITHUB)?.url ?? FALLBACK_CONTACT.github;
@@ -132,24 +136,26 @@ const ExperienceConnect = () => {
 						))}
 					</Box>
 
-					<motion.div
-						className={'availability'}
-						initial={{ opacity: 0, y: reduceMotion ? 0 : 30 }}
-						whileInView={{ opacity: 1, y: 0 }}
-						viewport={{ once: true, amount: 0.5 }}
-						transition={{ duration: 0.8, ease: EASE, delay: 0.3 }}
-					>
-						<span className={'availability-icon'}>
-							<LuCalendarCheck />
-						</span>
-						<span>
-							<strong>
-								<i className={'live-dot'} />
-								{t('experience.connect.available')}
-							</strong>
-							<small>{t('experience.connect.availableText')}</small>
-						</span>
-					</motion.div>
+					{available && (
+						<motion.div
+							className={'availability'}
+							initial={{ opacity: 0, y: reduceMotion ? 0 : 30 }}
+							whileInView={{ opacity: 1, y: 0 }}
+							viewport={{ once: true, amount: 0.5 }}
+							transition={{ duration: 0.8, ease: EASE, delay: 0.3 }}
+						>
+							<span className={'availability-icon'}>
+								<LuCalendarCheck />
+							</span>
+							<span>
+								<strong>
+									<i className={'live-dot'} />
+									{availableLabel || t('experience.connect.available')}
+								</strong>
+								<small>{t('experience.connect.availableText')}</small>
+							</span>
+						</motion.div>
+					)}
 				</Stack>
 
 				<motion.form

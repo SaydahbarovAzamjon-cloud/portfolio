@@ -37,6 +37,9 @@ const HeroSection = () => {
 	const eyebrow = headline ? headline.split(/\s*[•|]\s*/) : [t('home.hero.eyebrow1'), t('home.hero.eyebrow2')];
 	const tagline = localize(profile?.tagline, router.locale) || t('home.hero.tagline');
 	const country = localize(profile?.location?.country, router.locale) || t('top.country');
+	const city = localize(profile?.location?.city, router.locale);
+	// "Busan, South Korea" once a city is set
+	const place = city ? `${city}, ${country}` : country;
 	const orbit = profile?.heroOrbitLabels?.length
 		? profile.heroOrbitLabels.map((label) => localize(label, router.locale))
 		: [t('home.hero.orbit1'), t('home.hero.orbit2'), t('home.hero.orbit3')];
@@ -172,7 +175,7 @@ const HeroSection = () => {
 						<span>
 							{t('home.hero.basedIn')}
 							<br />
-							{country}
+							{place}
 						</span>
 					</motion.div>
 				</Stack>

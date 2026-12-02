@@ -185,7 +185,12 @@ const Footer = () => {
 				</Stack>
 
 				<Stack className={'bottom'}>
-					<span>{t('footer.copyright', { year: new Date().getFullYear() })}</span>
+					<span>
+						{t('footer.copyright', {
+							year: new Date().getFullYear(),
+							name: localize(profile?.fullName, router.locale) || 'Azamjon',
+						})}
+					</span>
 					<span className={'built'}>
 						{t('footer.builtWith')} <FaHeart className={'heart'} /> {t('footer.builtUsing')}
 					</span>

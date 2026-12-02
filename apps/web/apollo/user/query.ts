@@ -102,6 +102,12 @@ export const GET_PROFILE = gql`
 					height
 					blurDataUrl
 				}
+				aboutHeroPortrait {
+					url
+					width
+					height
+					blurDataUrl
+				}
 				aboutPortrait {
 					url
 					width

@@ -24,7 +24,7 @@ export interface SocialLink {
 }
 
 export interface Location {
-	city: LocalizedText;
+	city?: LocalizedText | null;
 	country: LocalizedText;
 	timezone: string;
 }
@@ -43,6 +43,7 @@ export interface ProfileImages {
 	heroPortrait?: Media | null;
 	aboutPortrait?: Media | null;
 	contactPortrait?: Media | null;
+	aboutHeroPortrait?: Media | null;
 }
 
 export interface Profile {

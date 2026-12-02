@@ -24,6 +24,9 @@ const Top = () => {
 	});
 	const profile = getProfileData?.getProfile;
 	const country = localize(profile?.location?.country, router.locale) || t('top.country');
+	const city = localize(profile?.location?.city, router.locale);
+	// "Busan, South Korea" once a city is set
+	const place = city ? `${city}, ${country}` : country;
 
 	/** LIFECYCLES **/
 	useEffect(() => {
@@ -56,18 +59,14 @@ const Top = () => {
 				<Stack className={'container'}>
 					<Box className={'local-time'}>
 						<span className={'dot'} />
-						<span className={'country'}>{country}</span>
+						<span className={'country'}>{place}</span>
 						<span className={'divider'}>•</span>
 						<LiveClock timeZone={profile?.location?.timezone} />
 					</Box>
 
 					<Box component={'nav'} className={'router-box'}>
 						{navLinks.map((link, index) => (
-							<Link
-								key={link.key}
-								href={link.href}
-								className={`nav-link ${isActive(link.href) ? 'active' : ''}`}
-							>
+							<Link key={link.key} href={link.href} className={`nav-link ${isActive(link.href) ? 'active' : ''}`}>
 								<span className={'label'}>{t(`nav.${link.key}`)}</span>
 								<sup className={'number'}>{String(index + 1).padStart(2, '0')}</sup>
 							</Link>
