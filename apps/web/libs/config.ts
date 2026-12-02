@@ -1,6 +1,14 @@
 import { PageType } from './enums/visitor.enum';
 
-export const REACT_APP_API_URL = `${process.env.REACT_APP_API_URL}`;
+/**
+ * The API's base URL (uploads, REST). When the env var doesn't reach the browser, it is taken
+ * from the GraphQL URL ("http://host:4000/graphql" → "http://host:4000"), or localhost in development.
+ * Never the string "undefined": that made requests like "/admin/journal/undefined/upload".
+ */
+export const REACT_APP_API_URL: string =
+	process.env.REACT_APP_API_URL ||
+	process.env.REACT_APP_API_GRAPHQL_URL?.replace(/\/graphql\/?$/, '') ||
+	'http://localhost:4000';
 
 /** Navbar / footer links, in mockup order (01 – 07). */
 export const navLinks = [
