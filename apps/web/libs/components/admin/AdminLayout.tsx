@@ -41,7 +41,7 @@ const MENU: { key: string; href: string; icon: IconType; ready: boolean }[] = [
 	{ key: 'comments', href: '/admin/comments', icon: LuMessageSquare, ready: true },
 	{ key: 'messages', href: '/admin/messages', icon: LuMail, ready: true },
 	{ key: 'projects', href: '/admin/projects', icon: LuFolderKanban, ready: true },
-	{ key: 'skills', href: '/admin/skills', icon: LuSparkles, ready: false },
+	{ key: 'skills', href: '/admin/skills', icon: LuSparkles, ready: true },
 	{ key: 'experience', href: '/admin/experience', icon: LuBriefcaseBusiness, ready: false },
 	{ key: 'education', href: '/admin/education', icon: LuGraduationCap, ready: false },
 	{ key: 'profile', href: '/admin/profile', icon: LuUser, ready: false },

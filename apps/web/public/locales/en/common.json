@@ -1352,6 +1352,28 @@
 			"importText": "The database has no projects yet, so the site shows the {{count}} projects from your CV. Import them to edit them here. Adding a single new project without importing would hide the CV ones.",
 			"importButton": "Import {{count}} CV projects",
 			"importFailed": "Importing stopped part way. Refresh and import the rest, or add them by hand."
+		},
+		"skills": {
+			"subtitle_one": "{{count}} skill in your groups. Starred skills are featured.",
+			"subtitle_other": "{{count}} skills in your groups. Starred skills are featured.",
+			"newCategory": "New Group",
+			"editCategory": "Edit Group",
+			"count_one": "{{count}} skill",
+			"count_other": "{{count}} skills",
+			"feature": "Feature this skill",
+			"removeSkill": "Remove {{name}}",
+			"add": "Add skill",
+			"addPlaceholder": "Add a skill, press Enter",
+			"description": "Description",
+			"icon": "Icon",
+			"iconHint": "A technology name such as react, nestjs, pytorch or docker; the matching logo appears.",
+			"titleRequired": "The English title is required.",
+			"exists": "A skill or group with that name already exists.",
+			"confirmCategory": "Delete the group \"{{title}}\"? Its skills go too.",
+			"confirmSkill": "Remove {{name}}?",
+			"importTitle": "Start from your CV",
+			"importText": "The database has no skills yet. Import the {{count}} skills from your CV, in {{groups}} groups (Frontend, Backend, AI / ML, DevOps, Tools).",
+			"importButton": "Import {{count}} CV skills"
 		}
 	}
 }

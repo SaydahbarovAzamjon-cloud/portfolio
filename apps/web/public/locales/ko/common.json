@@ -1320,6 +1320,26 @@
 			"importText": "데이터베이스에 프로젝트가 없어 CV의 프로젝트 {{count}}개가 표시됩니다. 가져오면 여기서 수정할 수 있습니다. 가져오지 않고 새 프로젝트를 하나만 추가하면 CV 프로젝트가 숨겨집니다.",
 			"importButton": "CV 프로젝트 {{count}}개 가져오기",
 			"importFailed": "가져오기가 중간에 멈췄습니다. 새로고침 후 나머지를 가져오거나 직접 추가하세요."
+		},
+		"skills": {
+			"subtitle_other": "그룹에 기술 {{count}}개가 있습니다. 별표 기술은 추천으로 표시됩니다.",
+			"newCategory": "새 그룹",
+			"editCategory": "그룹 수정",
+			"count_other": "기술 {{count}}개",
+			"feature": "추천 기술로 표시",
+			"removeSkill": "{{name}} 삭제",
+			"add": "기술 추가",
+			"addPlaceholder": "기술 입력 후 Enter",
+			"description": "설명",
+			"icon": "아이콘",
+			"iconHint": "react, nestjs, pytorch, docker 같은 기술 이름을 입력하면 로고가 표시됩니다.",
+			"titleRequired": "영어 제목은 필수입니다.",
+			"exists": "같은 이름의 기술이나 그룹이 이미 있습니다.",
+			"confirmCategory": "\"{{title}}\" 그룹을 삭제할까요? 포함된 기술도 함께 삭제됩니다.",
+			"confirmSkill": "{{name}}을(를) 삭제할까요?",
+			"importTitle": "CV에서 시작하기",
+			"importText": "아직 기술이 없습니다. CV의 기술 {{count}}개를 {{groups}}개 그룹(프론트엔드, 백엔드, AI / ML, 데브옵스, 도구)으로 가져오세요.",
+			"importButton": "CV 기술 {{count}}개 가져오기"
 		}
 	}
 }

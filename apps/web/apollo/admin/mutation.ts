@@ -150,3 +150,64 @@ export const REMOVE_PROJECT = gql`
 		}
 	}
 `;
+
+/**************************
+ *          SKILLS        *
+ *************************/
+
+export const CREATE_SKILL_CATEGORY = gql`
+	mutation CreateSkillCategoryByAdmin($input: SkillCategoryInput!) {
+		createSkillCategoryByAdmin(input: $input) {
+			data {
+				_id
+			}
+		}
+	}
+`;
+
+export const UPDATE_SKILL_CATEGORY = gql`
+	mutation UpdateSkillCategoryByAdmin($input: SkillCategoryUpdate!) {
+		updateSkillCategoryByAdmin(input: $input) {
+			data {
+				_id
+			}
+		}
+	}
+`;
+
+export const REMOVE_SKILL_CATEGORY = gql`
+	mutation RemoveSkillCategoryByAdmin($categoryId: String!) {
+		removeSkillCategoryByAdmin(categoryId: $categoryId) {
+			message
+		}
+	}
+`;
+
+export const CREATE_SKILL = gql`
+	mutation CreateSkillByAdmin($input: SkillInput!) {
+		createSkillByAdmin(input: $input) {
+			data {
+				_id
+			}
+		}
+	}
+`;
+
+export const UPDATE_SKILL = gql`
+	mutation UpdateSkillByAdmin($input: SkillUpdate!) {
+		updateSkillByAdmin(input: $input) {
+			data {
+				_id
+				featured
+			}
+		}
+	}
+`;
+
+export const REMOVE_SKILL = gql`
+	mutation RemoveSkillByAdmin($skillId: String!) {
+		removeSkillByAdmin(skillId: $skillId) {
+			message
+		}
+	}
+`;
