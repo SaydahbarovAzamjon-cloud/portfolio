@@ -1206,6 +1206,77 @@
 			"show": "Show",
 			"delete": "Delete",
 			"confirmDelete": "Delete this comment for good?"
+		},
+		"journal": {
+			"subtitle": "Manage your articles, drafts and publications.",
+			"new": "New Article",
+			"category": "Category",
+			"allCategories": "All categories",
+			"search": "Search articles...",
+			"tabs": {
+				"all": "All",
+				"published": "Published",
+				"drafts": "Drafts"
+			},
+			"col": {
+				"article": "Article",
+				"category": "Category",
+				"status": "Status",
+				"featured": "Featured",
+				"stats": "Views · Likes · Comments",
+				"date": "Date"
+			},
+			"status": {
+				"PUBLISHED": "Published",
+				"DRAFT": "Draft"
+			},
+			"edit": "Edit",
+			"view": "View on site",
+			"delete": "Delete",
+			"confirmDelete": "Delete \"{{title}}\" for good? Its comments and likes go too.",
+			"empty": "No articles here yet.",
+			"showing": "Showing {{count}} of {{total}} articles"
+		},
+		"editor": {
+			"newTitle1": "Write",
+			"editTitle1": "Edit",
+			"title2": "Article",
+			"subtitle": "English is required; Korean is optional and falls back to English on the site.",
+			"titleLabel": "Title",
+			"slug": "Slug",
+			"slugAuto": "made from the English title",
+			"excerpt": "Excerpt",
+			"content": "Content (Markdown)",
+			"preview": "Live preview",
+			"contentPlaceholder": "## Start with a heading\n\nWrite your article in Markdown...",
+			"nothing": "*Nothing written yet.*",
+			"tools": {
+				"h2": "Heading",
+				"bold": "Bold text",
+				"italic": "Italic text",
+				"list": "List item",
+				"numbered": "Numbered item",
+				"quote": "Quote",
+				"code": "code",
+				"link": "Link text"
+			},
+			"settings": "Publication Settings",
+			"status": "Status",
+			"tags": "Tags",
+			"addTag": "Add a tag, press Enter",
+			"removeTag": "Remove {{tag}}",
+			"cover": "Cover image",
+			"coverPick": "Choose an image (PNG, JPG, WebP)",
+			"coverRemove": "Remove cover",
+			"saveDraft": "Save draft",
+			"publish": "Publish",
+			"update": "Update",
+			"saved": "Saved as a draft.",
+			"published": "Published. It is live on the site.",
+			"needEnglish": "Title, excerpt and content in English are required.",
+			"slugTaken": "That slug is already used by another article.",
+			"saveFailed": "Could not save. Please try again.",
+			"uploadFailed": "The image could not be uploaded."
 		}
 	}
 }

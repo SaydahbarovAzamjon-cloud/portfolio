@@ -53,7 +53,9 @@ export const formatDay = (date: string, locale: string | undefined): string => {
 		const pad = (n: number) => String(n).padStart(2, '0');
 		return `${value.getUTCFullYear()}.${pad(value.getUTCMonth() + 1)}.${pad(value.getUTCDate())}`;
 	}
-	return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(value);
+	return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(
+		value,
+	);
 };
 
 /** 12600 → "12.6K". */
@@ -62,3 +64,33 @@ export const compactNumber = (value: number): string =>
 
 /** Uploaded files come back as "/uploads/..." from the API; full URLs are kept as they are. */
 export const mediaSrc = (url: string): string => (/^https?:\/\//.test(url) ? url : `${REACT_APP_API_URL}${url}`);
+
+/** Sends one file to the API's upload endpoint (admin only; the session cookie goes along). */
+export const uploadFile = async (
+	file: File,
+	folder: string,
+): Promise<{
+	_id: string;
+	url: string;
+	width?: number | null;
+	height?: number | null;
+	blurDataUrl?: string | null;
+}> => {
+	const body = new FormData();
+	body.append('file', file);
+	body.append('folder', folder);
+	const response = await fetch(`${REACT_APP_API_URL}/upload`, { method: 'POST', body, credentials: 'include' });
+	const result = await response.json().catch(() => ({}));
+	if (!response.ok || !result?.data?.url) throw new Error(result?.message ?? 'Upload failed');
+	return result.data;
+};
+
+/** "How I Built Fixora!" → "how-i-built-fixora" (the API's slug rule). */
+export const slugify = (text: string): string =>
+	text
+		.toLowerCase()
+		.normalize('NFKD')
+		.replace(/[̀-ͯ]/g, '')
+		.replace(/[^a-z0-9]+/g, '-')
+		.replace(/^-+|-+$/g, '')
+		.slice(0, 80);

@@ -60,3 +60,43 @@ export interface AdminComments {
 	list: AdminComment[];
 	metaCounter?: TotalCounter[] | null;
 }
+
+/** An article as the admin sees it (drafts too). */
+export interface AdminArticle {
+	_id: string;
+	slug: string;
+	title: LocalizedText;
+	excerpt: LocalizedText;
+	content?: LocalizedText | null;
+	category: string;
+	tags: string[];
+	cover?: {
+		url: string;
+		width?: number | null;
+		height?: number | null;
+		blurDataUrl?: string | null;
+		alt?: LocalizedText | null;
+	} | null;
+	status: 'DRAFT' | 'PUBLISHED';
+	publishedAt?: string | null;
+	featured: boolean;
+	readingTime?: { en?: number | null; ko?: number | null } | null;
+	viewCount: number;
+	likeCount: number;
+	commentCount: number;
+	updatedAt: string;
+}
+
+export interface AdminArticles {
+	list: AdminArticle[];
+	metaCounter?: TotalCounter[] | null;
+}
+
+/** What POST /upload answers. */
+export interface UploadedFile {
+	_id: string;
+	url: string;
+	width?: number | null;
+	height?: number | null;
+	blurDataUrl?: string | null;
+}

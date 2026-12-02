@@ -37,7 +37,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 /** The sidebar menu; `ready: false` items are listed but not built yet. */
 const MENU: { key: string; href: string; icon: IconType; ready: boolean }[] = [
 	{ key: 'overview', href: '/admin', icon: LuLayoutDashboard, ready: true },
-	{ key: 'journal', href: '/admin/journal', icon: LuBookOpen, ready: false },
+	{ key: 'journal', href: '/admin/journal', icon: LuBookOpen, ready: true },
 	{ key: 'comments', href: '/admin/comments', icon: LuMessageSquare, ready: false },
 	{ key: 'messages', href: '/admin/messages', icon: LuMail, ready: false },
 	{ key: 'projects', href: '/admin/projects', icon: LuFolderKanban, ready: false },

@@ -90,3 +90,68 @@ export const GET_COMMENTS_BY_ADMIN = gql`
 		}
 	}
 `;
+
+/**************************
+ *         JOURNAL        *
+ *************************/
+
+const ADMIN_ARTICLE_FIELDS = `
+	_id
+	slug
+	title {
+		en
+		ko
+	}
+	excerpt {
+		en
+		ko
+	}
+	category
+	tags
+	cover {
+		url
+		width
+		height
+		blurDataUrl
+		alt {
+			en
+			ko
+		}
+	}
+	status
+	publishedAt
+	featured
+	readingTime {
+		en
+		ko
+	}
+	viewCount
+	likeCount
+	commentCount
+	updatedAt
+`;
+
+export const GET_ALL_ARTICLES_BY_ADMIN = gql`
+	query GetAllArticlesByAdmin($input: AllArticlesInquiry) {
+		getAllArticlesByAdmin(input: $input) {
+			list {
+				${ADMIN_ARTICLE_FIELDS}
+			}
+			metaCounter {
+				total
+			}
+		}
+	}
+`;
+
+export const GET_ARTICLE_BY_ADMIN = gql`
+	query GetArticleByAdmin($articleId: String!) {
+		getArticleByAdmin(articleId: $articleId) {
+			${ADMIN_ARTICLE_FIELDS}
+			content {
+				en
+				ko
+			}
+		}
+	}
+`;

@@ -47,3 +47,40 @@ export const REMOVE_COMMENT = gql`
 		}
 	}
 `;
+
+/**************************
+ *         JOURNAL        *
+ *************************/
+
+export const CREATE_ARTICLE = gql`
+	mutation CreateArticleByAdmin($input: ArticleInput!) {
+		createArticleByAdmin(input: $input) {
+			data {
+				_id
+				slug
+				status
+			}
+		}
+	}
+`;
+
+export const UPDATE_ARTICLE = gql`
+	mutation UpdateArticleByAdmin($input: ArticleUpdate!) {
+		updateArticleByAdmin(input: $input) {
+			data {
+				_id
+				slug
+				status
+				featured
+			}
+		}
+	}
+`;
+
+export const REMOVE_ARTICLE = gql`
+	mutation RemoveArticleByAdmin($articleId: String!) {
+		removeArticleByAdmin(articleId: $articleId) {
+			message
+		}
+	}
+`;
