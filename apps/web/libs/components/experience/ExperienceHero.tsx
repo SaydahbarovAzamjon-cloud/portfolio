@@ -22,16 +22,28 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 const PHOTO = { width: 1921, height: 819 };
 const TRAIL =
 	'M 830 819 C 858 806, 947 764, 1000 738 C 1053 712, 1100 684, 1150 662 C 1200 640, 1252 624, 1300 605 C 1348 586, 1403 569, 1440 550 C 1477 531, 1499 512, 1520 490 C 1541 468, 1551 445, 1565 420 C 1579 395, 1598 353, 1605 340';
-const PINS = [
-	{ x: 1150, y: 662 },
-	{ x: 1605, y: 340 },
+/** Points on the trail for one, two or three jobs (oldest lowest, newest on the summit). */
+const PIN_SETS: { x: number; y: number }[][] = [
+	[{ x: 1605, y: 340 }],
+	[
+		{ x: 1150, y: 662 },
+		{ x: 1605, y: 340 },
+	],
+	[
+		{ x: 1000, y: 738 },
+		{ x: 1300, y: 605 },
+		{ x: 1605, y: 340 },
+	],
 ];
+const MAX_PINS = PIN_SETS.length;
 
 const ExperienceHero = () => {
 	const router = useRouter();
 	const { t } = useTranslation('common');
 	const reduceMotion = useReducedMotion();
-	const experiences = useExperiences();
+	// the latest jobs (oldest first), one per pin
+	const experiences = useExperiences().slice(-MAX_PINS);
+	const pins = PIN_SETS[Math.max(0, experiences.length - 1)];
 	const sceneRef = useRef<HTMLDivElement>(null);
 	// where each pin lands on screen, so the company cards can sit right above it
 	const [pinSpots, setPinSpots] = useState<{ x: number; y: number }[]>([]);
@@ -46,11 +58,11 @@ const ExperienceHero = () => {
 			const scale = Math.max(width / PHOTO.width, height / PHOTO.height);
 			const offsetX = width - PHOTO.width * scale;
 			const offsetY = height - PHOTO.height * scale;
-			setPinSpots(PINS.map((pin) => ({ x: offsetX + pin.x * scale, y: offsetY + pin.y * scale })));
+			setPinSpots(pins.map((pin) => ({ x: offsetX + pin.x * scale, y: offsetY + pin.y * scale })));
 		});
 		observer.observe(scene);
 		return () => observer.disconnect();
-	}, []);
+	}, [pins]);
 
 	/** APOLLO REQUESTS **/
 	const { data: getProfileData } = useQuery<{ getProfile: Profile }>(GET_PROFILE, { fetchPolicy: 'cache-first' });
@@ -97,8 +109,8 @@ const ExperienceHero = () => {
 						animate={{ pathLength: 1 }}
 						transition={{ duration: 2.2, ease: EASE, delay: 0.6 }}
 					/>
-					{/* one pin per company (at most two) */}
-					{PINS.slice(0, experiences.length).map((pin, index) => (
+					{/* one pin per company (at most three) */}
+					{pins.map((pin, index) => (
 						<motion.circle
 							key={index}
 							className={'trail-pin'}
@@ -112,8 +124,8 @@ const ExperienceHero = () => {
 					))}
 				</svg>
 
-				{pinSpots.length > 0 &&
-					experiences.slice(0, 2).map((experience, index) => (
+				{pinSpots.length === experiences.length &&
+					experiences.map((experience, index) => (
 						<motion.div
 							key={experience._id}
 							className={'trail-card'}

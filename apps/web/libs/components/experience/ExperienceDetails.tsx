@@ -7,7 +7,7 @@ import { Stack, Box } from '@mui/material';
 import { motion, useReducedMotion, useScroll } from 'motion/react';
 import { IconType } from 'react-icons';
 import { LuArrowUpRight, LuCalendarDays, LuCar, LuLayers, LuShoppingCart, LuUtensils, LuWrench } from 'react-icons/lu';
-import { localize, formatMonth } from '../../utils';
+import { localize, formatMonth, mediaSrc } from '../../utils';
 import { getSkillBrand } from '../../skillIcons';
 import useExperiences from '../../hooks/useExperiences';
 import useDuration from '../../hooks/useDuration';
@@ -111,8 +111,16 @@ const ExperienceDetails = () => {
 							progress={scrollYProgress}
 						>
 							<Stack className={'role-head'}>
-								<span className={`company-logo ${Logo ? 'outline' : ''}`}>
-									{Logo ? <Logo /> : experience.company.charAt(0)}
+								<span
+									className={`company-logo ${Logo && !experience.companyLogo ? 'outline' : ''} ${experience.companyLogo ? 'has-image' : ''}`}
+								>
+									{experience.companyLogo ? (
+										<Image src={mediaSrc(experience.companyLogo.url)} alt={''} fill sizes={'60px'} unoptimized />
+									) : Logo ? (
+										<Logo />
+									) : (
+										experience.company.charAt(0)
+									)}
 								</span>
 								<span className={'company'}>
 									<strong>{experience.company}</strong>
@@ -128,11 +136,29 @@ const ExperienceDetails = () => {
 								</span>
 							</Stack>
 
-							<Box className={`role-body ${company ? '' : 'no-photo'}`}>
-								{company && (
+							<Box className={`role-body ${company || experience.companyImage ? '' : 'no-photo'}`}>
+								{/* an uploaded photo first, then the built-in one */}
+								{experience.companyImage ? (
 									<span className={'role-photo'}>
-										<Image src={company.image} alt={experience.company} fill sizes={'(max-width: 768px) 90vw, 280px'} />
+										<Image
+											src={mediaSrc(experience.companyImage.url)}
+											alt={experience.company}
+											fill
+											sizes={'(max-width: 768px) 90vw, 280px'}
+											unoptimized
+										/>
 									</span>
+								) : (
+									company && (
+										<span className={'role-photo'}>
+											<Image
+												src={company.image}
+												alt={experience.company}
+												fill
+												sizes={'(max-width: 768px) 90vw, 280px'}
+											/>
+										</span>
+									)
 								)}
 
 								<Stack className={'role-content'}>

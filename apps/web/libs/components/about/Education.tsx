@@ -9,7 +9,7 @@ import { LuAward, LuCalendarCheck, LuCalendarRange, LuGraduationCap, LuLayers, L
 import { RiDoubleQuotesL } from 'react-icons/ri';
 import { IconType } from 'react-icons';
 import { GET_EDUCATIONS } from '../../../apollo/user/query';
-import { localize } from '../../utils';
+import { localize, mediaSrc } from '../../utils';
 import { FALLBACK_EDUCATION } from '../../fallback';
 import { Education as EducationItem } from '../../types/education/education';
 import { DegreeType } from '../../enums/education.enum';
@@ -37,32 +37,45 @@ const formatDate = (date: string, locale: string | undefined, withDay: boolean) 
 		timeZone: 'UTC',
 	}).format(new Date(date));
 
+/** "Master's" / "Bachelor's" / anything else, in the page language. */
+const degreeLabel = (degree: DegreeType, t: (key: string) => string): string =>
+	degree === DegreeType.MASTER
+		? t('about.education.master')
+		: degree === DegreeType.BACHELOR
+			? t('about.education.bachelor')
+			: t('about.education.other');
+
 const year = (date?: string | null) => (date ? new Date(date).getUTCFullYear() : '');
 
 interface EduCardProps {
 	item: EducationItem;
 	index: number;
+	/** how many cards there are */
+	total: number;
 	/** scroll progress of the card row (0 → 1) */
 	progress: MotionValue<number>;
 }
 
 const EduCard = (props: EduCardProps) => {
-	const { item, index, progress } = props;
+	const { item, index, total, progress } = props;
 	const router = useRouter();
 	const { t } = useTranslation('common');
 	const reduceMotion = useReducedMotion();
 	// "in progress" turns into "completed" on its own once the end date has passed
 	const done = useIsPast(item.endDate);
-	const photo = item.image?.url ?? DEFAULT_PHOTOS[item.degree];
+	// an uploaded photo (served by the API) first, then the built-in one for the degree
+	const uploaded = item.image?.url ? mediaSrc(item.image.url) : '';
+	const photo = uploaded || DEFAULT_PHOTOS[item.degree];
 	const isMaster = item.degree === DegreeType.MASTER;
 
 	/** SCROLL MOTION (MarketingLab "Our Process" style): each card rises in on its own slice of the scroll, one after another **/
 	const range = reduceMotion ? 0 : 1;
-	// strictly one after another: the bachelor's finishes (0 → 0.45) before the master's starts (0.5 → 0.95)
-	const start = index * 0.5;
-	const end = start + 0.45;
+	// strictly one after another, each in its own slice of the scroll (two cards: 0 → 0.45, then 0.5 → 0.95)
+	const slice = 1 / Math.max(total, 1);
+	const start = index * slice;
+	const end = start + slice * 0.9;
 	const cardY = useTransform(progress, [start, end], [220 * range, 0]);
-	const cardOpacity = useTransform(progress, [start, start + 0.25], [reduceMotion ? 1 : 0, 1]);
+	const cardOpacity = useTransform(progress, [start, start + slice * 0.5], [reduceMotion ? 1 : 0, 1]);
 	const cardScale = useTransform(progress, [start, end], [1 - 0.06 * range, 1]);
 	const cardRotate = useTransform(progress, [start, end], [(index % 2 ? 3 : -3) * range, 0]);
 
@@ -102,7 +115,7 @@ const EduCard = (props: EduCardProps) => {
 		>
 			{photo && (
 				<Box className={'edu-photo'}>
-					<Image src={photo} alt={''} fill sizes={'(max-width: 1024px) 100vw, 30vw'} />
+					<Image src={photo} alt={''} fill sizes={'(max-width: 1024px) 100vw, 30vw'} unoptimized={!!uploaded} />
 				</Box>
 			)}
 
@@ -110,7 +123,7 @@ const EduCard = (props: EduCardProps) => {
 				<Stack className={'edu-top'}>
 					<span className={'degree-pill'}>
 						<LuGraduationCap />
-						{isMaster ? t('about.education.master') : t('about.education.bachelor')}
+						{degreeLabel(item.degree, t)}
 					</span>
 					<span className={`status-pill ${done ? 'done' : 'progress'}`}>
 						<span className={'status-dot'} />
@@ -157,12 +170,11 @@ const EduCard = (props: EduCardProps) => {
 const DegreePoint = (props: { item: EducationItem }) => {
 	const { t } = useTranslation('common');
 	const done = useIsPast(props.item.endDate);
-	const isMaster = props.item.degree === DegreeType.MASTER;
 	return (
 		<span className={`degree-point ${done ? 'done' : 'progress'}`}>
 			<span className={'point-pin'} />
 			<span className={'point-label'}>
-				{isMaster ? t('about.education.master') : t('about.education.bachelor')}
+				{degreeLabel(props.item.degree, t)}
 				<small>{done ? t('about.education.completed') : t('about.education.inProgress')}</small>
 			</span>
 		</span>
@@ -229,9 +241,13 @@ const Education = () => {
 				</ScrollRise>
 			</Stack>
 
-			<Box className={'edu-grid'} ref={gridRef}>
+			<Box
+				className={'edu-grid'}
+				ref={gridRef}
+				style={{ '--edu-cols': Math.min(ordered.length, 3) } as React.CSSProperties}
+			>
 				{ordered.map((item, index) => (
-					<EduCard key={item._id} item={item} index={index} progress={cardsProgress} />
+					<EduCard key={item._id} item={item} index={index} total={ordered.length} progress={cardsProgress} />
 				))}
 			</Box>
 

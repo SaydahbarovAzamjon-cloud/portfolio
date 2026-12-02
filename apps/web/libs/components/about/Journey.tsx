@@ -1,24 +1,47 @@
 import React, { useRef } from 'react';
+import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next/pages';
+import { useQuery } from '@apollo/client';
 import { Stack, Box } from '@mui/material';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
-import { LuCpu, LuGraduationCap, LuLayers, LuRocket, LuZap } from 'react-icons/lu';
+import { LuBriefcaseBusiness, LuCpu, LuGraduationCap, LuLayers, LuRocket, LuZap } from 'react-icons/lu';
 import { RiDoubleQuotesL } from 'react-icons/ri';
 import { IconType } from 'react-icons';
-import { dunePath } from '../../utils';
+import { GET_EDUCATIONS } from '../../../apollo/user/query';
+import { DegreeType } from '../../enums/education.enum';
+import { FALLBACK_EDUCATION } from '../../fallback';
+import useExperiences from '../../hooks/useExperiences';
+import { Education } from '../../types/education/education';
+import { dunePath, formatMonth, localize } from '../../utils';
 import CountUp from '../common/CountUp';
 import ScrollRise from '../common/ScrollRise';
 import ScrollRevealText from '../common/ScrollRevealText';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-/** Timeline steps, left to right. Text lives in the locale files (about.journey.<key>...). */
-const STEPS: { key: string; icon: IconType; bullets: number; future?: boolean }[] = [
-	{ key: 'bachelor', icon: LuZap, bullets: 2 },
-	{ key: 'itc', icon: LuLayers, bullets: 3 },
-	{ key: 'ngroup', icon: LuCpu, bullets: 3 },
-	{ key: 'inje', icon: LuGraduationCap, bullets: 2 },
-	{ key: 'future', icon: LuRocket, bullets: 2, future: true },
+/** A step on the timeline. The known ones keep their written text (about.journey.<key>...); new ones are built from the data. */
+interface Step {
+	id: string;
+	icon: IconType;
+	start: string;
+	date: string;
+	title: string;
+	role: string;
+	points: string[];
+	future?: boolean;
+}
+
+/** Entries that have their own hand-written story in the locale files, and how many points it has. */
+const KNOWN: { key: string; icon: IconType; bullets: number; match: (name: string, degree?: string) => boolean }[] = [
+	{
+		key: 'bachelor',
+		icon: LuZap,
+		bullets: 2,
+		match: (name, degree) => degree === DegreeType.BACHELOR && /tashkent/i.test(name),
+	},
+	{ key: 'itc', icon: LuLayers, bullets: 3, match: (name) => name === 'ITC Global' },
+	{ key: 'ngroup', icon: LuCpu, bullets: 3, match: (name) => name === 'NGroup' },
+	{ key: 'inje', icon: LuGraduationCap, bullets: 2, match: (name) => /inje/i.test(name) },
 ];
 
 /** The rising timeline curve (viewBox 1000 x 120): one function draws the line and places the pins. */
@@ -27,13 +50,6 @@ const CURVE = Array.from({ length: 51 }, (_, index) => {
 	const x = index * 20;
 	return `${index === 0 ? 'M' : 'L'} ${x} ${curveY(x).toFixed(1)}`;
 }).join(' ');
-const PIN_X = STEPS.map((_, index) => 100 + index * 200);
-
-const STATS = [
-	{ key: 'years', value: 3, suffix: '+' },
-	{ key: 'companies', value: 2 },
-	{ key: 'projects', value: 4 },
-];
 
 const WAVE_FAR = dunePath(
 	60,
@@ -55,7 +71,70 @@ const WAVE_NEAR = dunePath(
 const Journey = () => {
 	const { t } = useTranslation('common');
 	const reduceMotion = useReducedMotion();
+	const { locale } = useRouter();
 	const trackRef = useRef<HTMLDivElement>(null);
+
+	/** DATA: degrees and jobs from the database (the CV while it is empty), oldest first, then what's next **/
+	const experiences = useExperiences();
+	const { data } = useQuery<{ getEducations: Education[] }>(GET_EDUCATIONS, { fetchPolicy: 'cache-first' });
+	const educations = data?.getEducations.length ? data.getEducations : FALLBACK_EDUCATION;
+	const range = (start: string, end?: string | null) =>
+		`${formatMonth(start, locale)} – ${end ? formatMonth(end, locale) : t('experience.present')}`;
+	const written = (key: string, bullets: number) => ({
+		date: t(`about.journey.${key}Date`),
+		title: t(`about.journey.${key}Title`),
+		role: t(`about.journey.${key}Role`),
+		points: Array.from({ length: bullets }, (_, bullet) => t(`about.journey.${key}Point${bullet + 1}`)),
+	});
+	const steps: Step[] = [
+		...educations.map((item): Step => {
+			const name = localize(item.institution, 'en');
+			const known = KNOWN.find((entry) => entry.match(name, item.degree));
+			if (known) return { id: item._id, icon: known.icon, start: item.startDate, ...written(known.key, known.bullets) };
+			const degree =
+				item.degree === DegreeType.MASTER
+					? t('about.education.master')
+					: item.degree === DegreeType.BACHELOR
+						? t('about.education.bachelor')
+						: t('about.education.other');
+			const subject = localize(item.major ?? item.program, locale);
+			return {
+				id: item._id,
+				icon: LuGraduationCap,
+				start: item.startDate,
+				date: range(item.startDate, item.endDate),
+				title: localize(item.institution, locale),
+				role: subject ? `${degree}, ${subject}` : degree,
+				points: [localize(item.qualification, locale), localize(item.location, locale)].filter(Boolean),
+			};
+		}),
+		...experiences.map((item): Step => {
+			const known = KNOWN.find((entry) => entry.match(item.company));
+			if (known) return { id: item._id, icon: known.icon, start: item.startDate, ...written(known.key, known.bullets) };
+			return {
+				id: item._id,
+				icon: LuBriefcaseBusiness,
+				start: item.startDate,
+				date: range(item.startDate, item.endDate),
+				title: item.company,
+				role: localize(item.role, locale),
+				points: item.responsibilities.slice(0, 3).map((point) => localize(point, locale)),
+			};
+		}),
+	].sort((a, b) => new Date(a.start).getTime() - new Date(b.start).getTime());
+	steps.push({ id: 'future', icon: LuRocket, start: '', future: true, ...written('future', 2) });
+
+	// pins over the middle of each column
+	const pinX = steps.map((_, index) => ((index + 0.5) * 1000) / steps.length);
+	const stats = [
+		{ key: 'years', value: 3, suffix: '+', text: t('about.journey.yearsText') },
+		{
+			key: 'companies',
+			value: experiences.length,
+			text: experiences.map((item) => item.company).join(' & '),
+		},
+		{ key: 'projects', value: 4, text: t('about.journey.projectsText') },
+	];
 
 	/** SCROLL MOTION: the line draws itself from left to right as the timeline comes up **/
 	const { scrollYProgress } = useScroll({ target: trackRef, offset: ['start 0.9', 'start 0.35'] });
@@ -110,11 +189,11 @@ const Journey = () => {
 					<path className={'track-base'} d={CURVE} />
 					<motion.path className={'track-fill'} d={CURVE} style={{ pathLength: lineLength }} />
 				</svg>
-				{STEPS.map((step, index) => (
+				{steps.map((step, index) => (
 					<motion.span
-						key={step.key}
+						key={step.id}
 						className={`pin ${step.future ? 'future' : ''}`}
-						style={{ left: `${PIN_X[index] / 10}%`, top: `${(curveY(PIN_X[index]) / 120) * 100}%` }}
+						style={{ left: `${pinX[index] / 10}%`, top: `${(curveY(pinX[index]) / 120) * 100}%` }}
 						initial={{ opacity: 0, scale: reduceMotion ? 1 : 0 }}
 						whileInView={{ opacity: 1, scale: 1 }}
 						viewport={{ once: true, amount: 1 }}
@@ -123,27 +202,27 @@ const Journey = () => {
 				))}
 			</Box>
 
-			<Box className={'timeline-steps'}>
-				{STEPS.map((step, index) => {
+			<Box className={'timeline-steps'} style={{ '--steps': steps.length } as React.CSSProperties}>
+				{steps.map((step, index) => {
 					const Icon = step.icon;
 					return (
 						<motion.article
-							key={step.key}
+							key={step.id}
 							className={`step ${step.future ? 'future' : ''}`}
 							initial={{ opacity: 0, y: reduceMotion ? 0 : 50 }}
 							whileInView={{ opacity: 1, y: 0 }}
 							viewport={{ once: true, amount: 0.25 }}
 							transition={{ duration: 0.9, ease: EASE, delay: 0.1 + index * 0.12 }}
 						>
-							<span className={'date'}>{t(`about.journey.${step.key}Date`)}</span>
+							<span className={'date'}>{step.date}</span>
 							<span className={'icon'}>
 								<Icon />
 							</span>
-							<h3 className={'step-title'}>{t(`about.journey.${step.key}Title`)}</h3>
-							<strong className={'step-role'}>{t(`about.journey.${step.key}Role`)}</strong>
+							<h3 className={'step-title'}>{step.title}</h3>
+							<strong className={'step-role'}>{step.role}</strong>
 							<ul className={'step-list'}>
-								{Array.from({ length: step.bullets }, (_, bullet) => (
-									<li key={bullet}>{t(`about.journey.${step.key}Point${bullet + 1}`)}</li>
+								{step.points.map((point) => (
+									<li key={point}>{point}</li>
 								))}
 							</ul>
 						</motion.article>
@@ -152,13 +231,13 @@ const Journey = () => {
 			</Box>
 
 			<Box className={'journey-stats'}>
-				{STATS.map((stat, index) => (
+				{stats.map((stat, index) => (
 					<motion.div key={stat.key} className={'stat'} {...reveal(0.1 + index * 0.1, 24)}>
 						<strong>
 							<CountUp value={stat.value} suffix={stat.suffix} />
 							<span>{t(`about.journey.${stat.key}Label`)}</span>
 						</strong>
-						<small>{t(`about.journey.${stat.key}Text`)}</small>
+						<small>{stat.text}</small>
 					</motion.div>
 				))}
 				<motion.div className={'journey-quote'} {...reveal(0.4, 24)}>

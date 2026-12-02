@@ -4,7 +4,7 @@ import { useTranslation } from 'next-i18next/pages';
 import Image from 'next/image';
 import { Stack, Box } from '@mui/material';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
-import { LuBuilding2, LuCalendarDays, LuCodeXml, LuLayers, LuShoppingBag } from 'react-icons/lu';
+import { LuBuilding2, LuCalendarDays, LuCodeXml, LuLayers, LuShoppingBag, LuBriefcaseBusiness } from 'react-icons/lu';
 import { localize, formatMonth } from '../../utils';
 import useDuration from '../../hooks/useDuration';
 import useExperiences from '../../hooks/useExperiences';
@@ -18,14 +18,27 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 /** The wavy road (viewBox 1000 x 160); pins sit at 28% (lower) and 72% (higher). */
 const ROAD =
 	'M 0 140 C 120 130, 200 100, 280 100 C 380 100, 440 120, 520 110 C 600 98, 660 70, 720 68 C 820 64, 900 40, 1000 30';
-const PIN_X = [28, 72];
-const PIN_Y = [62, 42];
+/** Where the pins sit on the road (% of its box) for one, two or three jobs; the newest is furthest right and highest. */
+const STOPS: { x: number; y: number }[][] = [
+	[{ x: 72, y: 42 }],
+	[
+		{ x: 28, y: 62 },
+		{ x: 72, y: 42 },
+	],
+	[
+		{ x: 17, y: 73 },
+		{ x: 50, y: 70 },
+		{ x: 83, y: 36 },
+	],
+];
 
 const CareerJourney = () => {
 	const router = useRouter();
 	const { t } = useTranslation('common');
 	const reduceMotion = useReducedMotion();
-	const experiences = useExperiences();
+	// the latest jobs (oldest first), one per stop
+	const experiences = useExperiences().slice(-STOPS.length);
+	const stops = STOPS[Math.max(0, experiences.length - 1)];
 	const duration = useDuration();
 	const roadRef = useRef<HTMLDivElement>(null);
 
@@ -63,12 +76,13 @@ const CareerJourney = () => {
 					<motion.path className={'road-fill'} d={ROAD} style={{ pathLength: roadLength }} />
 				</svg>
 
-				{experiences.slice(0, 2).map((experience, index) => {
+				{experiences.map((experience, index) => {
 					return (
 						<React.Fragment key={experience._id}>
 							<motion.div
-								className={`road-card card-${index}`}
-								style={{ left: `${PIN_X[index]}%` }}
+								className={`road-card card-${index} ${experiences.length > 2 ? 'compact' : ''}`}
+								// the card stands just above its pin
+								style={{ left: `${stops[index].x}%`, bottom: `calc(${100 - stops[index].y}% + 46px)` }}
 								initial={{ opacity: 0, y: reduceMotion ? 0 : 40 }}
 								whileInView={{ opacity: 1, y: 0 }}
 								viewport={{ once: true, amount: 0.6 }}
@@ -87,7 +101,7 @@ const CareerJourney = () => {
 										<span className={'duration'}>{duration(experience.startDate, experience.endDate)}</span>
 									</span>
 								</span>
-								{index === 0 ? (
+								{experience.company === 'ITC Global' ? (
 									// ITC Global: the Gadget Store project on a small laptop, with a shopping bag
 									<span className={'card-art laptop-art'}>
 										<span className={'laptop-screen'}>
@@ -98,7 +112,7 @@ const CareerJourney = () => {
 											<LuShoppingBag />
 										</span>
 									</span>
-								) : (
+								) : experience.company === 'NGroup' ? (
 									// NGroup: a glossy AI chip on stacked plates
 									<span className={'card-art chip-art'}>
 										<span className={'chip-plate plate-1'} />
@@ -107,9 +121,14 @@ const CareerJourney = () => {
 											<b>{'AI'}</b>
 										</span>
 									</span>
+								) : (
+									// any other company: its building on a soft tile
+									<span className={'card-art tile-art'}>
+										<LuBriefcaseBusiness />
+									</span>
 								)}
 							</motion.div>
-							<span className={'road-pin'} style={{ left: `${PIN_X[index]}%`, top: `${PIN_Y[index]}%` }}>
+							<span className={'road-pin'} style={{ left: `${stops[index].x}%`, top: `${stops[index].y}%` }}>
 								<i />
 								<b>{String(index + 1).padStart(2, '0')}</b>
 							</span>

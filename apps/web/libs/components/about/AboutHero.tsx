@@ -12,7 +12,7 @@ import { dunePath, localize } from '../../utils';
 import { pageCount } from '../../config';
 import { Profile } from '../../types/profile/profile';
 import { Education } from '../../types/education/education';
-import { DegreeType, EducationStatus } from '../../enums/education.enum';
+import { DegreeType } from '../../enums/education.enum';
 import { FALLBACK_EDUCATION } from '../../fallback';
 import DownloadMenu from '../common/DownloadMenu';
 import defaultPortrait from '../../../public/img/about/about-hero-portrait.webp';
@@ -53,14 +53,16 @@ const AboutHero = () => {
 	const profile = getProfileData?.getProfile;
 	const loadedEducations = getEducationsData?.getEducations ?? [];
 	const educations = loadedEducations.length ? loadedEducations : FALLBACK_EDUCATION;
-	// the degree in progress (the master's), otherwise the first one
-	const education = educations.find((item) => item.status === EducationStatus.IN_PROGRESS) ?? educations[0];
-	const school = education ? localize(education.institution, router.locale) : t('about.hero.school');
-	const bachelor = educations.find((item) => item.degree === DegreeType.BACHELOR);
-	// "Master's, Financial Management" / "재무관리 석사"
-	const degree = education
-		? t('about.hero.masterOf', { major: localize(education.major ?? education.program, router.locale) })
-		: t('about.hero.degree');
+	// every degree (up to three), newest first: a new one goes on top and the bachelor's stays
+	const latest = [...educations]
+		.sort((a, b) => new Date(b.startDate).getTime() - new Date(a.startDate).getTime())
+		.slice(0, 3);
+	const degreeLine = (item: Education) => {
+		const subject = localize(item.major ?? item.program, router.locale);
+		if (item.degree === DegreeType.MASTER) return t('about.hero.masterOf', { major: subject });
+		if (item.degree === DegreeType.BACHELOR) return t('about.hero.bachelorDegree');
+		return subject || t('about.education.other');
+	};
 	const country = localize(profile?.location?.country, router.locale) || t('top.country');
 	const city = localize(profile?.location?.city, router.locale);
 	const stat = profile?.manualStats?.[0];
@@ -204,26 +206,17 @@ const AboutHero = () => {
 
 					{/* floating info cards */}
 					<motion.div className={'info-cards'} style={{ y: cardsY }}>
-						<motion.div className={'info-card'} {...rise(1, 24)}>
-							<span className={'icon'}>
-								<LuGraduationCap />
-							</span>
-							<span className={'info-text'}>
-								<strong>{school}</strong>
-								<small>{degree}</small>
-							</span>
-						</motion.div>
-						{bachelor && (
-							<motion.div className={'info-card'} {...rise(1.12, 24)}>
+						{latest.map((item, index) => (
+							<motion.div key={item._id} className={'info-card'} {...rise(1 + index * 0.12, 24)}>
 								<span className={'icon'}>
 									<LuGraduationCap />
 								</span>
 								<span className={'info-text'}>
-									<strong>{localize(bachelor.institution, router.locale)}</strong>
-									<small>{t('about.hero.bachelorDegree')}</small>
+									<strong>{localize(item.institution, router.locale)}</strong>
+									<small>{degreeLine(item)}</small>
 								</span>
 							</motion.div>
-						)}
+						))}
 					</motion.div>
 
 					{/* right side: experience and location (two cards on each side of the photo) */}

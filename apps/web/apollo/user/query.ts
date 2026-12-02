@@ -251,6 +251,18 @@ export const GET_EXPERIENCES = gql`
 		getExperiences {
 			_id
 			company
+			companyLogo {
+				url
+				width
+				height
+				blurDataUrl
+			}
+			companyImage {
+				url
+				width
+				height
+				blurDataUrl
+			}
 			role {
 				en
 				ko

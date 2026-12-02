@@ -475,12 +475,21 @@
 				border-right: 1px solid rgba($white, 0.9);
 				border-bottom: 1px solid rgba($white, 0.9);
 			}
-			&.card-0 {
-				bottom: calc(38% + 46px);
-			}
+			// the height comes from its pin (inline style); neighbours float out of step
 			&.card-1 {
-				bottom: calc(58% + 46px);
 				animation-delay: -3s;
+			}
+			&.card-2 {
+				animation-delay: -1.5s;
+			}
+			// three jobs: narrower cards so they don't touch
+			&.compact {
+				grid-template-columns: auto 1fr;
+				width: clamp(280px, 24vw, 420px);
+
+				.card-art {
+					display: none;
+				}
 			}
 
 			.card-logo {
@@ -1765,5 +1774,30 @@
 	.typing-dot,
 	.journey-bg {
 		animation: none !important;
+	}
+}
+
+// a third company (no special art of its own): a soft tile with a briefcase
+.career-journey .tile-art {
+	display: grid;
+	place-items: center;
+	width: clamp(64px, 5vw, 92px);
+	aspect-ratio: 1;
+	border-radius: 22px;
+	background: linear-gradient(160deg, #fff 0%, #ffe1cc 100%);
+	box-shadow: 0 12px 26px rgba(#b54a12, 0.16);
+	font-size: clamp(28px, 2.2vw, 40px);
+	color: #ff3d00;
+}
+
+// an uploaded company logo fills its badge
+.experience-details .company-logo.has-image {
+	position: relative;
+	overflow: hidden;
+	background: $white;
+
+	img {
+		object-fit: contain;
+		padding: 6px;
 	}
 }

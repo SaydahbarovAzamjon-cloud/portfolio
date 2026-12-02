@@ -829,7 +829,7 @@
 		/* five step cards, one under every pin */
 		.timeline-steps {
 			display: grid;
-			grid-template-columns: repeat(5, 1fr);
+			grid-template-columns: repeat(var(--steps, 5), minmax(0, 1fr));
 			padding: 0 $side;
 		}
 		.step {
@@ -1117,10 +1117,10 @@
 			}
 		}
 
-		/* two degree cards */
+		/* one card per degree (two by default, up to three in a row) */
 		.edu-grid {
 			display: grid;
-			grid-template-columns: repeat(2, 1fr);
+			grid-template-columns: repeat(var(--edu-cols, 2), minmax(0, 1fr));
 			gap: clamp(16px, 2vw, 40px);
 			margin-top: clamp(28px, 2.6vw, 48px);
 		}

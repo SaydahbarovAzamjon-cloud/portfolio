@@ -1,9 +1,11 @@
-import { LocalizedText } from '../common';
+import { LocalizedText, Media } from '../common';
 import { ProjectSkill } from '../project/project';
 
 export interface Experience {
 	_id: string;
 	company: string;
+	companyLogo?: Media | null;
+	companyImage?: Media | null;
 	role: LocalizedText;
 	location?: LocalizedText | null;
 	startDate: string;
