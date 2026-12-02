@@ -1135,5 +1135,23 @@
 	"cursor": {
 		"view": "View",
 		"read": "Read"
+	},
+	"admin": {
+		"brand": "Admin Dashboard",
+		"signedIn": "Signed in as {{email}}.",
+		"login": {
+			"pageTitle": "Sign in",
+			"title1": "Welcome",
+			"title2": "Back",
+			"text": "Sign in to manage your portfolio, articles, projects and site content.",
+			"email": "Email",
+			"password": "Password",
+			"show": "Show password",
+			"hide": "Hide password",
+			"submit": "Sign in",
+			"wrong": "Email or password is incorrect.",
+			"tooMany": "Too many attempts. Please wait a minute and try again.",
+			"welcome": "Welcome back!"
+		}
 	}
 }

@@ -1,0 +1,300 @@
+@use '../../variables' as *;
+
+/** ADMIN: login **/
+.admin-login {
+	position: relative;
+	min-height: 100vh;
+	align-items: center;
+	justify-content: center;
+	padding: 40px 20px 120px;
+	overflow: hidden;
+	background:
+		radial-gradient(50% 45% at 50% 35%, rgba(#fff3ea, 0.9) 0%, rgba(#fff3ea, 0) 70%),
+		linear-gradient(180deg, #fde3cf 0%, #fbd3b5 100%);
+	font-family: $font;
+
+	.login-peaks {
+		position: absolute;
+		inset: 55% 0 0;
+		pointer-events: none;
+		mask-image: linear-gradient(180deg, transparent 0%, #000 45%);
+
+		img {
+			object-fit: cover;
+			object-position: 50% 75%;
+		}
+	}
+	.login-sun {
+		position: absolute;
+		bottom: 18%;
+		left: 50%;
+		width: clamp(280px, 34vw, 620px);
+		aspect-ratio: 1;
+		translate: -50% 0;
+		border-radius: 50%;
+		background: radial-gradient(circle, rgba(#fff7d6, 0.9) 0%, rgba(#ffb45c, 0.45) 32%, rgba(#ff7a1a, 0) 70%);
+		pointer-events: none;
+	}
+	.login-peaks img {
+		animation: login-drift 26s ease-in-out infinite alternate;
+	}
+	.login-embers {
+		position: absolute;
+		inset: 45% 0 0;
+		pointer-events: none;
+
+		i {
+			position: absolute;
+			bottom: 0;
+			border-radius: 50%;
+			background: radial-gradient(circle, #fff7e0 0%, #ffb45c 55%, rgba(#ff7a1a, 0) 100%);
+			box-shadow:
+				0 0 12px 3px rgba(#ffb45c, 0.8),
+				0 0 26px 6px rgba(#ff7a1a, 0.3);
+			opacity: 0;
+			animation: closing-ember linear infinite;
+		}
+	}
+	.login-stage {
+		position: relative;
+		z-index: 1;
+		width: min(100%, 460px);
+		perspective: 1000px;
+	}
+	.login-tilt {
+		transform-style: preserve-3d;
+	}
+	.login-pieces {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 16px;
+		width: 100%;
+	}
+	.login-card {
+		position: relative;
+		z-index: 1;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		width: 100%;
+		padding: clamp(30px, 3vw, 48px) clamp(24px, 3vw, 44px);
+		border-radius: 36px;
+		border: 1px solid rgba($white, 0.85);
+		background: linear-gradient(160deg, rgba(#fff6ef, 0.78) 0%, rgba(#ffe1cc, 0.5) 100%);
+		backdrop-filter: blur(16px);
+		box-shadow: 0 30px 80px rgba(#b54a12, 0.18);
+		text-align: center;
+
+		h1 {
+			margin-top: 6px;
+			font-size: clamp(34px, 3vw, 46px);
+			font-weight: 800;
+			font-style: italic;
+			line-height: 1.05;
+			letter-spacing: -0.03em;
+			color: #2a120a;
+
+			.accent {
+				padding-right: 0.06em;
+				background: linear-gradient(90deg, #ff6a1a 0%, #ff3d00 100%);
+				-webkit-background-clip: text;
+				background-clip: text;
+				color: transparent;
+			}
+		}
+	}
+	.login-brand {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 4px;
+
+		strong {
+			font-size: 24px;
+			font-weight: 800;
+			font-style: italic;
+			letter-spacing: -0.02em;
+			color: $black;
+
+			b {
+				color: $accent;
+			}
+		}
+		small {
+			font-size: 11px;
+			font-weight: 700;
+			letter-spacing: 0.24em;
+			text-transform: uppercase;
+			color: $muted;
+		}
+	}
+	.login-text {
+		max-width: 26em;
+		margin-bottom: 8px;
+		font-size: 15px;
+		line-height: 1.5;
+		color: #5c463c;
+	}
+	.login-field {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		width: 100%;
+		padding: 0 16px;
+		border-radius: 18px;
+		background: rgba($white, 0.7);
+		box-shadow: inset 0 0 0 1px rgba($white, 0.95);
+		transition: box-shadow 0.3s ease;
+
+		> svg {
+			flex: none;
+			font-size: 19px;
+			color: $accent;
+		}
+		input {
+			flex: 1;
+			min-width: 0;
+			padding: 15px 0;
+			border: 0;
+			outline: 0;
+			background: none;
+			font: inherit;
+			font-size: 15px;
+			color: $black;
+
+			&::placeholder {
+				color: #9a8378;
+			}
+		}
+		&:focus-within {
+			box-shadow:
+				inset 0 0 0 1px rgba($white, 0.95),
+				0 0 0 2px rgba($accent, 0.35);
+		}
+	}
+	.login-eye {
+		display: grid;
+		place-items: center;
+		padding: 6px;
+		border: 0;
+		background: none;
+		font-size: 18px;
+		color: $muted;
+		cursor: pointer;
+
+		&:hover {
+			color: $accent;
+		}
+	}
+	.login-error {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		width: 100%;
+		padding: 12px 14px;
+		border-radius: 14px;
+		background: rgba(#c81e00, 0.1);
+		font-size: 14px;
+		font-weight: 600;
+		color: #a3240c;
+		text-align: left;
+	}
+	.login-submit {
+		position: relative;
+		overflow: hidden;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 10px;
+		width: 100%;
+		margin-top: 8px;
+		padding: 16px;
+		border: 0;
+		border-radius: $pill;
+		background: linear-gradient(90deg, #ff7a1a 0%, #ff3d00 100%);
+		box-shadow: 0 16px 34px rgba($accent, 0.35);
+		font: inherit;
+		font-size: 17px;
+		font-weight: 700;
+		color: $white;
+		cursor: pointer;
+		transition: translate 0.3s ease;
+
+		&:hover:not(:disabled) {
+			translate: 0 -2px;
+		}
+		&:disabled {
+			opacity: 0.7;
+			cursor: wait;
+		}
+		.spin {
+			animation: admin-spin 1s linear infinite;
+		}
+		.submit-content {
+			position: relative;
+			display: inline-flex;
+			align-items: center;
+			gap: 10px;
+		}
+		.button-shine {
+			position: absolute;
+			top: 0;
+			left: -60%;
+			width: 40%;
+			height: 100%;
+			background: linear-gradient(100deg, transparent 0%, rgba($white, 0.5) 50%, transparent 100%);
+			animation: closing-shine 3.4s ease-in-out infinite;
+		}
+		&.done {
+			background: linear-gradient(90deg, #2fb36a 0%, #1f8f50 100%);
+			box-shadow: 0 16px 34px rgba(#1f8f50, 0.35);
+			opacity: 1;
+			cursor: default;
+		}
+	}
+	.login-error {
+		overflow: hidden;
+	}
+}
+
+@keyframes login-drift {
+	from {
+		scale: 1;
+		translate: 0 0;
+	}
+	to {
+		scale: 1.08;
+		translate: -2% -1%;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.admin-login .login-peaks img,
+	.admin-login .button-shine {
+		animation: none !important;
+	}
+}
+
+/** ADMIN: waiting for the sign-in check **/
+.admin-pending {
+	min-height: 100vh;
+	align-items: center;
+	justify-content: center;
+	background: linear-gradient(180deg, #fde3cf 0%, #fbd3b5 100%);
+	font-family: $font;
+	color: $text;
+}
+.admin-spinner {
+	width: 38px;
+	height: 38px;
+	border: 3px solid rgba($accent, 0.2);
+	border-top-color: $accent;
+	border-radius: 50%;
+	animation: admin-spin 0.9s linear infinite;
+}
+
+@keyframes admin-spin {
+	to {
+		rotate: 360deg;
+	}
+}
