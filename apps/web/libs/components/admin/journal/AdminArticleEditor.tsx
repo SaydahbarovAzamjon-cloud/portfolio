@@ -32,6 +32,8 @@ import { CREATE_ARTICLE, UPDATE_ARTICLE } from '../../../../apollo/admin/mutatio
 import { ArticleCategory } from '../../../enums/article.enum';
 import { AdminArticle } from '../../../types/admin/dashboard';
 import { mediaSrc, slugify, uploadFile } from '../../../utils';
+import { useImageCrop } from '../ImageCropper';
+import { shownRatio } from '../fields';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 type Lang = 'en' | 'ko';
@@ -160,10 +162,7 @@ const AdminArticleEditor = ({ articleId }: { articleId?: string }) => {
 		setTagInput('');
 	};
 
-	const pickCover = async (event: React.ChangeEvent<HTMLInputElement>) => {
-		const file = event.target.files?.[0];
-		event.target.value = '';
-		if (!file) return;
+	const uploadCover = async (file: File) => {
 		setUploading(true);
 		setNotice(null);
 		const preview = URL.createObjectURL(file);
@@ -184,6 +183,8 @@ const AdminArticleEditor = ({ articleId }: { articleId?: string }) => {
 			URL.revokeObjectURL(preview);
 		}
 	};
+	// the cover is cropped to the journal cards' shape first (or kept as it is)
+	const { pick: pickCover, dialog: cropDialog } = useImageCrop(16 / 10, uploadCover);
 
 	const save = async (status: 'DRAFT' | 'PUBLISHED') => {
 		setNotice(null);
@@ -436,9 +437,11 @@ const AdminArticleEditor = ({ articleId }: { articleId?: string }) => {
 					</label>
 
 					<span className={'admin-field'}>
+						{cropDialog}
 						<span>{t('admin.editor.cover')}</span>
 						<label
 							className={`cover-drop ${draft.cover || localPreview ? 'has-image' : ''} ${uploading ? 'uploading' : ''}`}
+							style={{ aspectRatio: shownRatio(draft.cover) }}
 						>
 							{localPreview ? (
 								// eslint-disable-next-line @next/next/no-img-element

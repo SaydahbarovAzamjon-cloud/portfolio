@@ -28,6 +28,8 @@ import { PROJECT_EXTRAS } from '../../../projectExtras';
 import { AdminProject } from '../../../types/admin/dashboard';
 import { SkillCategory } from '../../../types/skill/skill';
 import { mediaSrc, slugify, uploadFile } from '../../../utils';
+import { useImageCrop } from '../ImageCropper';
+import { shownRatio } from '../fields';
 import peaks from '../../../../public/img/experience-hero-bg.webp';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -164,10 +166,8 @@ const AdminProjects = () => {
 		}
 	};
 
-	const pickCover = async (event: React.ChangeEvent<HTMLInputElement>) => {
-		const file = event.target.files?.[0];
-		event.target.value = '';
-		if (!file || !form) return;
+	const uploadCover = async (file: File) => {
+		if (!form) return;
 		setUploading(true);
 		try {
 			const uploaded = await uploadFile(file, 'projects');
@@ -178,6 +178,8 @@ const AdminProjects = () => {
 			setUploading(false);
 		}
 	};
+	// the cover is cropped to the project cards' shape first (or kept as it is)
+	const { pick: pickCover, dialog: cropDialog } = useImageCrop(16 / 10, uploadCover);
 
 	const save = async () => {
 		if (!form) return;
@@ -505,8 +507,12 @@ const AdminProjects = () => {
 							/>
 
 							<span className={'admin-field'}>
+								{cropDialog}
 								<span>{t('admin.editor.cover')}</span>
-								<label className={`cover-drop ${form.cover ? 'has-image' : ''} ${uploading ? 'uploading' : ''}`}>
+								<label
+									className={`cover-drop ${form.cover ? 'has-image' : ''} ${uploading ? 'uploading' : ''}`}
+									style={{ aspectRatio: shownRatio(form.cover) }}
+								>
 									{form.cover ? (
 										<Image src={mediaSrc(form.cover.url)} alt={''} fill sizes={'420px'} unoptimized />
 									) : (

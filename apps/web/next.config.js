@@ -8,6 +8,8 @@ const nextConfig = {
 		REACT_APP_API_GRAPHQL_URL: process.env.REACT_APP_API_GRAPHQL_URL,
 	},
 	images: {
+		// the API runs on localhost in development; Next 16 refuses local addresses unless told otherwise
+		dangerouslyAllowLocalIP: process.env.NODE_ENV !== 'production',
 		remotePatterns: [
 			{ protocol: 'http', hostname: 'localhost', port: '4000', pathname: '/uploads/**' },
 		],

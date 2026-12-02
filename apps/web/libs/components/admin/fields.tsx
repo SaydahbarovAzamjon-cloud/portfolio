@@ -9,6 +9,7 @@ import { GET_SKILLS } from '../../../apollo/user/query';
 import { skillKey } from '../../skillIcons';
 import { SkillCategory } from '../../types/skill/skill';
 import { localize, mediaSrc, uploadFile } from '../../utils';
+import { useImageCrop } from './ImageCropper';
 
 /** Form fields the admin screens share. */
 
@@ -213,20 +214,33 @@ interface ImageFieldProps {
 	folder: string;
 	/** square for a logo, wide for a photo */
 	shape?: 'square' | 'wide';
+	/** the shape of the place on the site (width / height); the cropper starts with it */
+	aspect?: number;
+	/** a portrait: the cropper offers to take its background off */
+	portrait?: boolean;
+	/** the picture the site shows while nothing is uploaded */
+	fallback?: { url: string; width: number; height: number };
 	hint?: string;
 }
 
 /** Pick an image, see it at once, upload it to the API's media folder. */
-export const ImageField = ({ label, value, onChange, folder, shape = 'wide', hint }: ImageFieldProps) => {
+export const ImageField = ({
+	label,
+	value,
+	onChange,
+	folder,
+	shape = 'wide',
+	aspect,
+	portrait,
+	fallback,
+	hint,
+}: ImageFieldProps) => {
 	const { t } = useTranslation('common');
 	const [preview, setPreview] = useState<string>('');
 	const [uploading, setUploading] = useState<boolean>(false);
 	const [error, setError] = useState<string>('');
 
-	const pick = async (event: React.ChangeEvent<HTMLInputElement>) => {
-		const file = event.target.files?.[0];
-		event.target.value = '';
-		if (!file) return;
+	const send = async (file: File) => {
 		setError('');
 		setUploading(true);
 		const local = URL.createObjectURL(file);
@@ -243,16 +257,27 @@ export const ImageField = ({ label, value, onChange, folder, shape = 'wide', hin
 			URL.revokeObjectURL(local);
 		}
 	};
+	// the cropper opens first, then the fitted image uploads
+	const { pick, dialog } = useImageCrop(aspect ?? (shape === 'square' ? 1 : 16 / 10), send, portrait);
 
 	return (
 		<span className={'admin-field'}>
+			{dialog}
 			<span>{label}</span>
-			<label className={`cover-drop ${shape} ${value || preview ? 'has-image' : ''} ${uploading ? 'uploading' : ''}`}>
+			<label
+				className={`cover-drop ${shape} ${value || preview || fallback ? 'has-image' : ''} ${uploading ? 'uploading' : ''}`}
+				style={{ aspectRatio: shownRatio(value ?? fallback, aspect) }}
+			>
 				{preview ? (
 					// eslint-disable-next-line @next/next/no-img-element
 					<img src={preview} alt={''} className={'cover-local'} />
 				) : value ? (
 					<Image src={mediaSrc(value.url)} alt={''} fill sizes={'360px'} unoptimized />
+				) : fallback ? (
+					<>
+						<Image src={fallback.url} alt={''} fill sizes={'360px'} />
+						<span className={'cover-default'}>{t('admin.fields.siteDefault')}</span>
+					</>
 				) : (
 					<span className={'cover-empty'}>
 						{uploading ? <LuLoaderCircle className={'spin'} /> : <LuImagePlus />}
@@ -272,6 +297,10 @@ export const ImageField = ({ label, value, onChange, folder, shape = 'wide', hin
 		</span>
 	);
 };
+
+/** The preview box takes the uploaded image's own shape (otherwise the place's), so nothing is cut off. */
+export const shownRatio = (value?: { width?: number | null; height?: number | null } | null, fallback?: number) =>
+	value?.width && value.height ? `${value.width} / ${value.height}` : fallback ? `${fallback}` : undefined;
 
 /** A stored image as the API takes it back (drops the fields it doesn't accept). */
 export const mediaInput = (value: UploadedMedia | null) =>
