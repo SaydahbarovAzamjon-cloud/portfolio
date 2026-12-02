@@ -103,3 +103,23 @@ export interface UploadedFile {
 	height?: number | null;
 	blurDataUrl?: string | null;
 }
+
+/** A project as the admin edits it. */
+export interface AdminProject {
+	_id: string;
+	slug: string;
+	title: string;
+	subtitle: LocalizedText;
+	summary: LocalizedText;
+	category: string;
+	status: 'COMPLETED' | 'IN_PROGRESS';
+	order: number;
+	showOnHome: boolean;
+	isPublished: boolean;
+	links?: { live?: string | null; github?: string | null; demo?: string | null } | null;
+	skillIds: string[];
+	theme?: { accent?: string | null; dark?: boolean | null } | null;
+	media?: {
+		cover?: { url: string; width?: number | null; height?: number | null; blurDataUrl?: string | null } | null;
+	} | null;
+}

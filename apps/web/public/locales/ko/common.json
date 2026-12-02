@@ -1292,6 +1292,34 @@
 			"archive": "보관",
 			"spam": "스팸",
 			"confirmDelete": "{{name}}님의 메시지를 완전히 삭제할까요?"
+		},
+		"projects": {
+			"subtitle": "사이트의 프로젝트와 표시 순서를 관리합니다.",
+			"new": "새 프로젝트",
+			"edit": "프로젝트 수정",
+			"close": "닫기",
+			"save": "변경 사항 저장",
+			"status": {
+				"COMPLETED": "완료",
+				"IN_PROGRESS": "진행 중"
+			},
+			"showOnHome": "홈에 표시",
+			"published": "사이트에 공개",
+			"up": "위로",
+			"down": "아래로",
+			"subtitleLabel": "부제목",
+			"summary": "요약",
+			"live": "라이브 사이트",
+			"skills": "기술",
+			"noSkills": "아직 기술이 없습니다. 기술 메뉴에서 추가한 뒤 여기서 선택하세요.",
+			"coverHint": "커버가 없으면 사이트에 이미 있는 스크린샷이 그대로 표시됩니다.",
+			"accent": "강조 색상",
+			"required": "제목과 영어 부제목, 요약은 필수입니다.",
+			"confirmDelete": "\"{{title}}\" 프로젝트를 완전히 삭제할까요?",
+			"importTitle": "사이트에 CV 프로젝트가 표시되고 있습니다",
+			"importText": "데이터베이스에 프로젝트가 없어 CV의 프로젝트 {{count}}개가 표시됩니다. 가져오면 여기서 수정할 수 있습니다. 가져오지 않고 새 프로젝트를 하나만 추가하면 CV 프로젝트가 숨겨집니다.",
+			"importButton": "CV 프로젝트 {{count}}개 가져오기",
+			"importFailed": "가져오기가 중간에 멈췄습니다. 새로고침 후 나머지를 가져오거나 직접 추가하세요."
 		}
 	}
 }

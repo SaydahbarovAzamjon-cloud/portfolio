@@ -1324,6 +1324,34 @@
 			"archive": "Archive",
 			"spam": "Spam",
 			"confirmDelete": "Delete the message from {{name}} for good?"
+		},
+		"projects": {
+			"subtitle": "Manage the projects on your site and the order they appear in.",
+			"new": "New Project",
+			"edit": "Edit Project",
+			"close": "Close",
+			"save": "Save changes",
+			"status": {
+				"COMPLETED": "Completed",
+				"IN_PROGRESS": "In progress"
+			},
+			"showOnHome": "Show on home",
+			"published": "Published on the site",
+			"up": "Move up",
+			"down": "Move down",
+			"subtitleLabel": "Subtitle",
+			"summary": "Summary",
+			"live": "Live site",
+			"skills": "Skills",
+			"noSkills": "No skills in the database yet: add them under Skills, then pick them here.",
+			"coverHint": "Without a cover, the site keeps the screenshot it already has for this project.",
+			"accent": "Accent colour",
+			"required": "Title, and the English subtitle and summary are required.",
+			"confirmDelete": "Delete \"{{title}}\" for good?",
+			"importTitle": "Your site shows the CV projects",
+			"importText": "The database has no projects yet, so the site shows the {{count}} projects from your CV. Import them to edit them here. Adding a single new project without importing would hide the CV ones.",
+			"importButton": "Import {{count}} CV projects",
+			"importFailed": "Importing stopped part way. Refresh and import the rest, or add them by hand."
 		}
 	}
 }

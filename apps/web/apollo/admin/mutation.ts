@@ -115,3 +115,38 @@ export const REMOVE_MESSAGE = gql`
 		}
 	}
 `;
+
+/**************************
+ *        PROJECTS        *
+ *************************/
+
+export const CREATE_PROJECT = gql`
+	mutation CreateProjectByAdmin($input: ProjectInput!) {
+		createProjectByAdmin(input: $input) {
+			data {
+				_id
+			}
+		}
+	}
+`;
+
+export const UPDATE_PROJECT = gql`
+	mutation UpdateProjectByAdmin($input: ProjectUpdate!) {
+		updateProjectByAdmin(input: $input) {
+			data {
+				_id
+				order
+				showOnHome
+				isPublished
+			}
+		}
+	}
+`;
+
+export const REMOVE_PROJECT = gql`
+	mutation RemoveProjectByAdmin($projectId: String!) {
+		removeProjectByAdmin(projectId: $projectId) {
+			message
+		}
+	}
+`;

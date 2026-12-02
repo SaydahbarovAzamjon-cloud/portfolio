@@ -173,3 +173,48 @@ export const GET_CONTACT_MESSAGE = gql`
 		}
 	}
 `;
+
+/**************************
+ *        PROJECTS        *
+ *************************/
+
+export const GET_ALL_PROJECTS_BY_ADMIN = gql`
+	query GetAllProjectsByAdmin {
+		getAllProjectsByAdmin {
+			_id
+			slug
+			title
+			subtitle {
+				en
+				ko
+			}
+			summary {
+				en
+				ko
+			}
+			category
+			status
+			order
+			showOnHome
+			isPublished
+			links {
+				live
+				github
+				demo
+			}
+			skillIds
+			theme {
+				accent
+				dark
+			}
+			media {
+				cover {
+					url
+					width
+					height
+					blurDataUrl
+				}
+			}
+		}
+	}
+`;
