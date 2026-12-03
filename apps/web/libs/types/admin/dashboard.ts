@@ -123,3 +123,26 @@ export interface AdminProject {
 		cover?: { url: string; width?: number | null; height?: number | null; blurDataUrl?: string | null } | null;
 	} | null;
 }
+
+export type UploadFolderKey = 'PROFILE' | 'PROJECTS' | 'ARTICLES' | 'EXPERIENCE' | 'EDUCATION' | 'SKILLS' | 'OTHER';
+
+/** A file in the media library; usedIn names the places the site shows it. */
+export interface MediaFile {
+	_id: string;
+	folder: UploadFolderKey;
+	path: string;
+	url: string;
+	originalName: string;
+	mimeType: string;
+	size: number;
+	width?: number | null;
+	height?: number | null;
+	blurDataUrl?: string | null;
+	createdAt: string;
+	usedIn?: string[] | null;
+}
+
+export interface MediaFiles {
+	list: MediaFile[];
+	metaCounter: { total: number }[];
+}

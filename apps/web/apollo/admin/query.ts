@@ -264,3 +264,31 @@ export const GET_EXPERIENCES_BY_ADMIN = gql`
 		}
 	}
 `;
+
+/**************************
+ *          MEDIA         *
+ *************************/
+
+export const GET_UPLOADS_BY_ADMIN = gql`
+	query GetUploadsByAdmin($input: UploadsInquiry) {
+		getUploadsByAdmin(input: $input) {
+			list {
+				_id
+				folder
+				path
+				url
+				originalName
+				mimeType
+				size
+				width
+				height
+				blurDataUrl
+				createdAt
+				usedIn
+			}
+			metaCounter {
+				total
+			}
+		}
+	}
+`;
