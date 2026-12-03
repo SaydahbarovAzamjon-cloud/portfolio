@@ -1608,6 +1608,88 @@
 			"empty": "모두 확인했습니다. 새 항목이 없습니다.",
 			"allMessages": "모든 메시지",
 			"allComments": "모든 댓글"
+		},
+		"publish": {
+			"title": "게시",
+			"where": "어디에 게시할까요?",
+			"dest": {
+				"PORTFOLIO": "포트폴리오",
+				"LINKEDIN": "LinkedIn",
+				"BOTH": "둘 다"
+			},
+			"account": "LinkedIn",
+			"history": "게시 기록",
+			"noHistory": "아직 게시한 내용이 없습니다.",
+			"status": {
+				"DRAFT": "초안",
+				"PENDING": "전송 중…",
+				"PUBLISHED": "게시됨",
+				"FAILED": "실패",
+				"CANCELLED": "취소됨"
+			},
+			"notConfigured": "LinkedIn이 설정되지 않았습니다",
+			"notConfiguredText": "API .env에 LinkedIn 키를 추가하고 다시 시작하세요.",
+			"notConnected": "연결되지 않음",
+			"notConnectedText": "LinkedIn 계정을 연결하면 글을 게시할 수 있습니다.",
+			"connectedUntil": "{{date}}까지 연결됨",
+			"expiresSoon": "{{date}}에 만료됩니다",
+			"expired": "연결이 만료되었습니다.",
+			"reconnectHint": "LinkedIn 토큰은 60일 동안 유효합니다. 계속 게시하려면 다시 연결하세요.",
+			"connect": "LinkedIn 연결",
+			"reconnect": "다시 연결",
+			"disconnect": "연결 해제",
+			"disconnectYes": "네, 해제합니다",
+			"cancel": "취소",
+			"format": "게시 형식",
+			"formats": {
+				"LINK": "링크 게시",
+				"CUSTOM": "직접 작성"
+			},
+			"formatHint": {
+				"LINK": "제목, 짧은 요약, 글 링크가 들어갑니다.",
+				"CUSTOM": "직접 쓴 글 끝에 글 링크가 붙습니다."
+			},
+			"caption": "게시 문구",
+			"captionPlaceholder": "이 글에 대해 무엇을 말하고 싶나요?",
+			"captionNeeded": "먼저 게시 문구를 작성하세요.",
+			"hashtags": "해시태그",
+			"addHashtag": "해시태그 입력 후 Enter",
+			"preview": "LinkedIn 미리보기",
+			"now": "방금",
+			"tooLong": "{{count}} / {{limit}}자: LinkedIn에 너무 깁니다.",
+			"linkNeedsPortfolio": "링크 게시는 포트폴리오에도 게시되어야 합니다.",
+			"connectFirst": "먼저 LinkedIn을 연결하세요.",
+			"nothingToDo": "게시할 내용이 없습니다.",
+			"alreadyPosted": "이미 LinkedIn에 게시되었습니다.",
+			"linkedinFailed": "마지막 LinkedIn 게시가 실패했습니다:",
+			"retry": "다시 시도",
+			"cancelLinkedIn": "게시하지 않기",
+			"confirm": {
+				"PORTFOLIO": "포트폴리오에 이 글을 게시할까요?",
+				"LINKEDIN": "지금 LinkedIn에 게시할까요? 공개됩니다.",
+				"BOTH": "포트폴리오와 LinkedIn에 지금 게시할까요? 공개됩니다."
+			},
+			"confirmYes": "네, 게시합니다",
+			"publish": "게시",
+			"failed": "게시에 실패했습니다.",
+			"open": "게시물 열기",
+			"saveFirst": "먼저 초안을 저장하면 포트폴리오와 LinkedIn에 게시할 수 있습니다.",
+			"callback": {
+				"connected": "LinkedIn이 연결되었습니다.",
+				"denied": "LinkedIn에서 취소했습니다.",
+				"invalid-state": "LinkedIn 로그인이 만료되었거나 변조되었습니다. 다시 시도하세요.",
+				"failed": "LinkedIn을 연결하지 못했습니다. 다시 시도하세요.",
+				"no-permission": "LinkedIn이 게시 권한을 주지 않았습니다.",
+				"not-configured": "서버에 LinkedIn 키가 없습니다."
+			},
+			"ask": {
+				"question": "LinkedIn에도 게시할까요?",
+				"text": "예: 포트폴리오와 LinkedIn (바로 공개). 아니요: 포트폴리오만.",
+				"yes": "예, LinkedIn에도",
+				"no": "아니요, 포트폴리오만",
+				"done": "포트폴리오에 게시하고 LinkedIn에도 올렸습니다.",
+				"linkedinFailed": "포트폴리오에는 게시했지만 LinkedIn 게시가 실패했습니다: {{error}}"
+			}
 		}
 	},
 	"intro": {

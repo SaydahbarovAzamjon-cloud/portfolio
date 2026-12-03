@@ -2,6 +2,7 @@ import { UseGuards } from '@nestjs/common';
 import { Args, Context, Mutation, Query, Resolver } from '@nestjs/graphql';
 import {
   Article,
+  ArticleMeta,
   ArticleLikeResult,
   ArticleResult,
   Articles,
@@ -38,6 +39,14 @@ export class ArticleResolver {
   @Query(() => JournalStats)
   public async getJournalStats(): Promise<JournalStats> {
     return await this.articleService.getJournalStats();
+  }
+
+  /** Public: link preview data (Open Graph) for the article page; counts no view. */
+  @Query(() => ArticleMeta)
+  public async getArticleMeta(
+    @Args('slug') slug: string,
+  ): Promise<ArticleMeta> {
+    return await this.articleService.getArticleMeta(slug);
   }
 
   /** Public: one article page (counts the view). */

@@ -19,6 +19,8 @@ import {
 } from 'react-icons/lu';
 import { CHANGE_PASSWORD, REQUEST_PASSWORD_CODE } from '../../../../apollo/admin/mutation';
 import useAdmin from '../../../hooks/useAdmin';
+import LinkedInConnectionCard, { LinkedInMark } from '../linkedin/LinkedInConnectionCard';
+import PublishingHistory from '../linkedin/PublishingHistory';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const MIN_LENGTH = 12;
@@ -43,7 +45,9 @@ const maskEmail = (email: string) =>
 /** Account details and the password change (a code by email, then the new password). */
 const AdminSettings = () => {
 	const { t } = useTranslation('common');
-	const { locale } = useRouter();
+	const { locale, query } = useRouter();
+	// back from LinkedIn: /admin/settings?linkedin=connected | denied | invalid-state | ...
+	const linkedinResult = typeof query.linkedin === 'string' ? query.linkedin : '';
 	const reduceMotion = useReducedMotion();
 	const { admin } = useAdmin();
 	const [codeSent, setCodeSent] = useState<boolean>(false);
@@ -239,6 +243,22 @@ const AdminSettings = () => {
 						)}
 					</AnimatePresence>
 				</motion.form>
+
+				{/* LinkedIn: the account articles are posted with, and every publishing attempt */}
+				<motion.section className={'admin-card settings-linkedin'} {...rise(0.26)}>
+					<h2>
+						<LinkedInMark />
+						{t('admin.publish.account')}
+					</h2>
+					{linkedinResult && (
+						<p className={`admin-notice ${linkedinResult === 'connected' ? 'ok' : 'error'}`}>
+							{t(`admin.publish.callback.${linkedinResult}`, { defaultValue: t('admin.publish.callback.failed') })}
+						</p>
+					)}
+					<LinkedInConnectionCard />
+					<h3>{t('admin.publish.history')}</h3>
+					<PublishingHistory limit={20} />
+				</motion.section>
 			</Box>
 		</Box>
 	);

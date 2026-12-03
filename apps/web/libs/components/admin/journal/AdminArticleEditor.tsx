@@ -28,13 +28,16 @@ import {
 	LuSend,
 	LuX,
 } from 'react-icons/lu';
-import { GET_ALL_ARTICLES_BY_ADMIN, GET_ARTICLE_BY_ADMIN } from '../../../../apollo/admin/query';
-import { CREATE_ARTICLE, UPDATE_ARTICLE } from '../../../../apollo/admin/mutation';
+import { GET_ALL_ARTICLES_BY_ADMIN, GET_ARTICLE_BY_ADMIN, GET_ARTICLE_LINKEDIN } from '../../../../apollo/admin/query';
+import { CREATE_ARTICLE, PUBLISH_ARTICLE, UPDATE_ARTICLE } from '../../../../apollo/admin/mutation';
+import { ArticleLinkedIn, PlatformResult } from '../../../types/admin/linkedin';
 import { ArticleCategory } from '../../../enums/article.enum';
 import { AdminArticle } from '../../../types/admin/dashboard';
 import { mediaSrc, slugify, uploadFile } from '../../../utils';
 import { useImageCrop } from '../ImageCropper';
 import { shownRatio } from '../fields';
+import PublishingPanel from '../linkedin/PublishingPanel';
+import { LinkedInMark, useLinkedInConnection } from '../linkedin/LinkedInConnectionCard';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 type Lang = 'en' | 'ko';
@@ -95,6 +98,9 @@ const AdminArticleEditor = ({ articleId }: { articleId?: string }) => {
 	// the picked file shown at once, before the upload finishes
 	const [localPreview, setLocalPreview] = useState<string>('');
 	const [notice, setNotice] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null);
+	// Publish asks first: LinkedIn too, or the portfolio only?
+	const [askLinkedIn, setAskLinkedIn] = useState<boolean>(false);
+	const [postingLinkedIn, setPostingLinkedIn] = useState<boolean>(false);
 
 	/** APOLLO REQUESTS **/
 	const { loading } = useQuery<{ getArticleByAdmin: AdminArticle }>(GET_ARTICLE_BY_ADMIN, {
@@ -120,7 +126,16 @@ const AdminArticleEditor = ({ articleId }: { articleId?: string }) => {
 			});
 		},
 	});
-	const refetchQueries = [GET_ALL_ARTICLES_BY_ADMIN];
+	// publishing an article also posts it to LinkedIn (on the server): refresh that panel too
+	const refetchQueries = [GET_ALL_ARTICLES_BY_ADMIN, 'GetArticleLinkedInByAdmin', 'GetPublishingHistory'];
+	const { connection } = useLinkedInConnection();
+	const { data: linkedinData } = useQuery<{ getArticleLinkedInByAdmin: ArticleLinkedIn }>(GET_ARTICLE_LINKEDIN, {
+		variables: { articleId },
+		skip: !articleId,
+	});
+	const [publishArticle] = useMutation<{ publishArticleByAdmin: { results: PlatformResult[] } }>(PUBLISH_ARTICLE, {
+		refetchQueries: ['GetArticleLinkedInByAdmin', 'GetPublishingHistory'],
+	});
 	const [createArticle, { loading: creating }] = useMutation(CREATE_ARTICLE, { refetchQueries });
 	const [updateArticle, { loading: updating }] = useMutation(UPDATE_ARTICLE, { refetchQueries });
 	const saving = creating || updating;
@@ -187,12 +202,13 @@ const AdminArticleEditor = ({ articleId }: { articleId?: string }) => {
 	// the cover is cropped to the journal cards' shape first (or kept as it is)
 	const { pick: pickCover, dialog: cropDialog } = useImageCrop(16 / 10, uploadCover);
 
-	const save = async (status: 'DRAFT' | 'PUBLISHED') => {
+	/** the article id when saved, null when not (the publishing panel saves first, then publishes) */
+	const save = async (status: 'DRAFT' | 'PUBLISHED'): Promise<string | null> => {
 		setNotice(null);
 		if (!draft.title.en.trim() || !draft.excerpt.en.trim() || !draft.content.en.trim()) {
 			setLang('en');
 			setNotice({ kind: 'error', text: t('admin.editor.needEnglish') });
-			return;
+			return null;
 		}
 		const ko = (value: string) => value.trim() || undefined;
 		const input = {
@@ -220,17 +236,56 @@ const AdminArticleEditor = ({ articleId }: { articleId?: string }) => {
 				await updateArticle({ variables: { input: { _id: articleId, ...input } } });
 				setDraft({ ...draft, status });
 				setNotice({ kind: 'ok', text: t(status === 'PUBLISHED' ? 'admin.editor.published' : 'admin.editor.saved') });
-			} else {
-				const { data } = await createArticle({ variables: { input } });
-				const created = data?.createArticleByAdmin.data;
-				if (created?._id) await router.replace(`/admin/journal/${created._id}`);
+				return articleId;
 			}
+			const { data } = await createArticle({ variables: { input } });
+			const created = data?.createArticleByAdmin.data;
+			if (created?._id) await router.replace(`/admin/journal/${created._id}`);
+			return created?._id ?? null;
 		} catch (err) {
 			const message = err instanceof Error ? err.message : '';
 			setNotice({
 				kind: 'error',
 				text: /slug|duplicate|exist/i.test(message) ? t('admin.editor.slugTaken') : t('admin.editor.saveFailed'),
 			});
+			return null;
+		}
+	};
+
+	const linkedinStatus = linkedinData?.getArticleLinkedInByAdmin.status ?? 'DRAFT';
+	// first publish, LinkedIn usable, not posted (or being posted) yet
+	const canAskLinkedIn =
+		draft.status !== 'PUBLISHED' &&
+		Boolean(connection?.connected && !connection.expired) &&
+		linkedinStatus !== 'PUBLISHED' &&
+		linkedinStatus !== 'PENDING';
+
+	const onPublish = () => {
+		if (canAskLinkedIn) setAskLinkedIn(true);
+		else void save('PUBLISHED');
+	};
+
+	/** Yes: portfolio first (the post links to it), then LinkedIn. No: the portfolio only. */
+	const publishWith = async (linkedin: boolean) => {
+		setAskLinkedIn(false);
+		const id = await save('PUBLISHED');
+		if (!id || !linkedin) return;
+		setPostingLinkedIn(true);
+		try {
+			const { data } = await publishArticle({ variables: { input: { articleId: id, destination: 'LINKEDIN' } } });
+			const result = data?.publishArticleByAdmin.results[0];
+			setNotice(
+				result?.status === 'PUBLISHED'
+					? { kind: 'ok', text: t('admin.publish.ask.done') }
+					: { kind: 'error', text: t('admin.publish.ask.linkedinFailed', { error: result?.error ?? '' }) },
+			);
+		} catch (err) {
+			setNotice({
+				kind: 'error',
+				text: t('admin.publish.ask.linkedinFailed', { error: err instanceof Error ? err.message : '' }),
+			});
+		} finally {
+			setPostingLinkedIn(false);
 		}
 	};
 
@@ -474,7 +529,7 @@ const AdminArticleEditor = ({ articleId }: { articleId?: string }) => {
 						<button
 							type={'button'}
 							className={'admin-secondary'}
-							onClick={() => save('DRAFT')}
+							onClick={() => void save('DRAFT')}
 							disabled={saving || uploading}
 						>
 							<LuSave />
@@ -483,15 +538,75 @@ const AdminArticleEditor = ({ articleId }: { articleId?: string }) => {
 						<button
 							type={'button'}
 							className={'admin-primary'}
-							onClick={() => save('PUBLISHED')}
-							disabled={saving || uploading}
+							onClick={onPublish}
+							disabled={saving || uploading || postingLinkedIn || askLinkedIn}
 						>
-							{saving ? <LuLoaderCircle className={'spin'} /> : <LuSend />}
+							{saving || postingLinkedIn ? <LuLoaderCircle className={'spin'} /> : <LuSend />}
 							{t(draft.status === 'PUBLISHED' ? 'admin.editor.update' : 'admin.editor.publish')}
 						</button>
 					</span>
+
+					{/* Publish: LinkedIn too? */}
+					<AnimatePresence>
+						{askLinkedIn && (
+							<motion.span
+								className={'linkedin-ask'}
+								role={'dialog'}
+								aria-label={t('admin.publish.ask.question')}
+								initial={{ opacity: 0, y: -6 }}
+								animate={{ opacity: 1, y: 0 }}
+								exit={{ opacity: 0, y: -6 }}
+							>
+								<strong>
+									<LinkedInMark />
+									{t('admin.publish.ask.question')}
+								</strong>
+								<small>{t('admin.publish.ask.text')}</small>
+								<span className={'answers'}>
+									<button
+										type={'button'}
+										className={'admin-primary linkedin-button'}
+										onClick={() => void publishWith(true)}
+									>
+										{t('admin.publish.ask.yes')}
+									</button>
+									<button type={'button'} className={'admin-secondary'} onClick={() => void publishWith(false)}>
+										{t('admin.publish.ask.no')}
+									</button>
+								</span>
+								<button
+									type={'button'}
+									className={'close'}
+									onClick={() => setAskLinkedIn(false)}
+									aria-label={t('admin.publish.cancel')}
+								>
+									<LuX />
+								</button>
+							</motion.span>
+						)}
+					</AnimatePresence>
 				</motion.aside>
 			</Box>
+
+			{/* where the article goes: portfolio, LinkedIn or both (once it exists) */}
+			<motion.div {...rise(0.3)}>
+				{articleId ? (
+					<PublishingPanel
+						article={{
+							_id: articleId,
+							title: draft.title.en,
+							excerpt: draft.excerpt.en,
+							tags: draft.tags,
+							coverUrl: draft.cover?.url,
+							status: draft.status,
+						}}
+						onSave={async () => Boolean(await save(draft.status))}
+						onPortfolioPublished={() => setDraft((current) => ({ ...current, status: 'PUBLISHED' }))}
+					/>
+				) : (
+					<p className={'admin-card publishing-later'}>{t('admin.publish.saveFirst')}</p>
+				)}
+			</motion.div>
 		</Box>
 	);
 };

@@ -1,4 +1,5 @@
 import { gql } from '@apollo/client';
+import { ARTICLE_LINKEDIN_FIELDS } from './query';
 
 /**************************
  *          AUTH          *
@@ -311,6 +312,50 @@ export const REQUEST_PASSWORD_CODE = gql`
 export const CHANGE_PASSWORD = gql`
 	mutation ChangePasswordByAdmin($input: ChangePasswordInput!) {
 		changePasswordByAdmin(input: $input) {
+			message
+		}
+	}
+`;
+
+/**************************
+ *   LINKEDIN PUBLISHING   *
+ *************************/
+
+export const UPDATE_LINKEDIN_POST = gql`
+	mutation UpdateLinkedInPostByAdmin($input: LinkedInPostInput!) {
+		updateLinkedInPostByAdmin(input: $input) {
+			${ARTICLE_LINKEDIN_FIELDS}
+		}
+	}
+`;
+
+export const PUBLISH_ARTICLE = gql`
+	mutation PublishArticleByAdmin($input: PublishInput!) {
+		publishArticleByAdmin(input: $input) {
+			results {
+				platform
+				status
+				error
+				postUrl
+			}
+			linkedin {
+				${ARTICLE_LINKEDIN_FIELDS}
+			}
+		}
+	}
+`;
+
+export const CANCEL_LINKEDIN = gql`
+	mutation CancelLinkedInByAdmin($articleId: String!) {
+		cancelLinkedInByAdmin(articleId: $articleId) {
+			${ARTICLE_LINKEDIN_FIELDS}
+		}
+	}
+`;
+
+export const DISCONNECT_LINKEDIN = gql`
+	mutation DisconnectLinkedInByAdmin {
+		disconnectLinkedInByAdmin {
 			message
 		}
 	}

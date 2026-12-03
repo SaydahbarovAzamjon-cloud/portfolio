@@ -7,6 +7,7 @@ import { ContactModule } from './contact/contact.module';
 import { EducationModule } from './education/education.module';
 import { ExperienceModule } from './experience/experience.module';
 import { HealthModule } from './health/health.module';
+import { LinkedInModule } from './linkedin/linkedin.module';
 import { ProfileModule } from './profile/profile.module';
 import { ProjectModule } from './project/project.module';
 import { SkillModule } from './skill/skill.module';
@@ -31,6 +32,7 @@ import { VisitorModule } from './visitor/visitor.module';
     VisitorModule,
     AnalyticsModule,
     UploadModule,
+    LinkedInModule,
   ],
 })
 export class ComponentsModule {}

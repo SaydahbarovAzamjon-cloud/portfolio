@@ -11,6 +11,7 @@ import { isValidObjectId, Model, PipelineStage, Types } from 'mongoose';
 import { isDuplicateKeyError, toSlug } from '../../libs/config';
 import {
   Article,
+  ArticleMeta,
   ArticleLikeResult,
   ArticleResult,
   Articles,
@@ -117,6 +118,17 @@ export class ArticleService {
         count: counts.get(category) ?? 0,
       })),
     };
+  }
+
+  /** Link preview data for the article page head (server rendered); counts no view. */
+  public async getArticleMeta(slug: string): Promise<ArticleMeta> {
+    const result = await this.articleModel
+      .findOne({ slug: slug.toLowerCase(), status: ArticleStatus.PUBLISHED })
+      .select('slug title excerpt cover tags publishedAt updatedAt')
+      .lean<ArticleMeta>()
+      .exec();
+    if (!result) throw new NotFoundException(Message.NO_DATA_FOUND);
+    return result;
   }
 
   /** One published article by slug. A view counts once per visitor per 24h. */

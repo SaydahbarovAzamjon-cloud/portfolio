@@ -78,6 +78,32 @@ type ArticleLikeResult {
   message: String!
 }
 
+type ArticleLinkedIn {
+  articleId: String!
+  articleUrl: String!
+  attempts: Int!
+  caption: String
+  format: LinkedInPostFormat!
+  hashtags: [String!]!
+  lastAttemptAt: DateTime
+  lastError: String
+  postId: String
+  postUrl: String
+  preview: String!
+  publishedAt: DateTime
+  status: PublishStatus!
+}
+
+type ArticleMeta {
+  cover: Media
+  excerpt: LocalizedText!
+  publishedAt: DateTime
+  slug: String!
+  tags: [String!]!
+  title: LocalizedText!
+  updatedAt: DateTime!
+}
+
 type ArticleResult {
   data: Article!
   message: String!
@@ -566,6 +592,34 @@ input JourneyInput {
   future: JourneyFutureInput
 }
 
+type LinkedInConnection {
+  configured: Boolean!
+  connected: Boolean!
+  connectedAt: DateTime
+  email: String
+  expired: Boolean!
+  expiresAt: DateTime
+  expiresSoon: Boolean!
+  name: String
+  picture: String
+}
+
+type LinkedInDisconnectResult {
+  message: String!
+}
+
+enum LinkedInPostFormat {
+  CUSTOM
+  LINK
+}
+
+input LinkedInPostInput {
+  articleId: String!
+  caption: String
+  format: LinkedInPostFormat!
+  hashtags: [String!]!
+}
+
 enum Locale {
   EN
   KO
@@ -629,6 +683,7 @@ input MomentInput {
 }
 
 type Mutation {
+  cancelLinkedInByAdmin(articleId: String!): ArticleLinkedIn!
   changePasswordByAdmin(input: ChangePasswordInput!): MessageResult!
   createArticleByAdmin(input: ArticleInput!): ArticleResult!
   createComment(input: CommentInput!): CommentResult!
@@ -637,9 +692,11 @@ type Mutation {
   createProjectByAdmin(input: ProjectInput!): ProjectResult!
   createSkillByAdmin(input: SkillInput!): SkillResult!
   createSkillCategoryByAdmin(input: SkillCategoryInput!): SkillCategoryResult!
+  disconnectLinkedInByAdmin: LinkedInDisconnectResult!
   likeArticle(articleId: String!): ArticleLikeResult!
   login(input: LoginInput!): AuthPayload!
   logout: Boolean!
+  publishArticleByAdmin(input: PublishInput!): PublishResult!
   refreshToken: AuthPayload!
   removeArticleByAdmin(articleId: String!): ArticleResult!
   removeCommentByAdmin(commentId: String!): CommentResult!
@@ -660,6 +717,7 @@ type Mutation {
   updateContactMessageStatusByAdmin(input: ContactStatusUpdate!): ContactMessageResult!
   updateEducationByAdmin(input: EducationUpdate!): EducationResult!
   updateExperienceByAdmin(input: ExperienceUpdate!): ExperienceResult!
+  updateLinkedInPostByAdmin(input: LinkedInPostInput!): ArticleLinkedIn!
   updateProfileByAdmin(input: ProfileUpdate!): ProfileResult!
   updateProjectByAdmin(input: ProjectUpdate!): ProjectResult!
   updateSkillByAdmin(input: SkillUpdate!): SkillResult!
@@ -677,6 +735,13 @@ enum PageType {
   PROJECT
   PROJECTS
   SKILLS
+}
+
+type PlatformResult {
+  error: String
+  platform: PublishPlatform!
+  postUrl: String
+  status: PublishStatus!
 }
 
 type Profile {
@@ -896,11 +961,54 @@ input ProjectsInquiry {
   showOnHome: Boolean
 }
 
+enum PublishDestination {
+  BOTH
+  LINKEDIN
+  PORTFOLIO
+}
+
+input PublishInput {
+  articleId: String!
+  destination: PublishDestination!
+}
+
+type PublishLog {
+  _id: String!
+  articleId: String!
+  articleTitle: String
+  createdAt: DateTime!
+  error: String
+  platform: PublishPlatform!
+  postId: String
+  postUrl: String
+  status: PublishStatus!
+}
+
+enum PublishPlatform {
+  LINKEDIN
+  PORTFOLIO
+}
+
+type PublishResult {
+  linkedin: ArticleLinkedIn!
+  results: [PlatformResult!]!
+}
+
+enum PublishStatus {
+  CANCELLED
+  DRAFT
+  FAILED
+  PENDING
+  PUBLISHED
+}
+
 type Query {
   getAllArticlesByAdmin(input: AllArticlesInquiry): Articles!
   getAllProjectsByAdmin: [Project!]!
   getArticle(slug: String!): Article!
   getArticleByAdmin(articleId: String!): Article!
+  getArticleLinkedInByAdmin(articleId: String!): ArticleLinkedIn!
+  getArticleMeta(slug: String!): ArticleMeta!
   getArticles(input: ArticlesInquiry): Articles!
   getComments(articleId: String!): [Comment!]!
   getCommentsByAdmin(input: CommentsInquiry): Comments!
@@ -910,9 +1018,11 @@ type Query {
   getEducations: [Education!]!
   getExperiences: [Experience!]!
   getJournalStats: JournalStats!
+  getLinkedInConnection: LinkedInConnection!
   getProfile: Profile!
   getProject(slug: String!): Project!
   getProjects(input: ProjectsInquiry): [Project!]!
+  getPublishingHistory(articleId: String, limit: Int): [PublishLog!]!
   getSkills: [SkillCategory!]!
   getUploadsByAdmin(input: UploadsInquiry): Uploads!
 

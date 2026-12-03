@@ -1,5 +1,6 @@
 import { Schema } from 'mongoose';
 import { ArticleCategory, ArticleStatus } from '../libs/enums/article.enum';
+import { LinkedInPostFormat, PublishStatus } from '../libs/enums/linkedin.enum';
 import { readingMinutes } from '../libs/config';
 import { LocalizedTextSchema, MediaSchema } from './common';
 
@@ -100,6 +101,36 @@ const ArticleSchema = new Schema(
     authorId: {
       type: Schema.Types.ObjectId,
       ref: 'User',
+    },
+
+    /** The LinkedIn version of this article and where it stands (the portfolio side is `status`). */
+    linkedin: {
+      type: new Schema(
+        {
+          format: {
+            type: String,
+            enum: LinkedInPostFormat,
+            default: LinkedInPostFormat.LINK,
+          },
+          /** CUSTOM format: the admin's own text */
+          caption: { type: String, maxlength: 2800 },
+          /** without "#" */
+          hashtags: { type: [String], default: [] },
+          status: {
+            type: String,
+            enum: PublishStatus,
+            default: PublishStatus.DRAFT,
+          },
+          postId: { type: String },
+          postUrl: { type: String },
+          publishedAt: { type: Date },
+          lastError: { type: String },
+          attempts: { type: Number, default: 0, min: 0 },
+          lastAttemptAt: { type: Date },
+        },
+        { _id: false },
+      ),
+      default: () => ({}),
     },
   },
   { timestamps: true, collection: 'articles' },

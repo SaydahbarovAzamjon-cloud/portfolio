@@ -292,3 +292,63 @@ export const GET_UPLOADS_BY_ADMIN = gql`
 		}
 	}
 `;
+
+/**************************
+ *   LINKEDIN PUBLISHING   *
+ *************************/
+
+export const ARTICLE_LINKEDIN_FIELDS = `
+	articleId
+	format
+	caption
+	hashtags
+	status
+	postId
+	postUrl
+	publishedAt
+	lastError
+	attempts
+	lastAttemptAt
+	preview
+	articleUrl
+`;
+
+export const GET_LINKEDIN_CONNECTION = gql`
+	query GetLinkedInConnection {
+		getLinkedInConnection {
+			configured
+			connected
+			expired
+			expiresSoon
+			name
+			email
+			picture
+			expiresAt
+			connectedAt
+		}
+	}
+`;
+
+export const GET_ARTICLE_LINKEDIN = gql`
+	query GetArticleLinkedInByAdmin($articleId: String!) {
+		getArticleLinkedInByAdmin(articleId: $articleId) {
+			${ARTICLE_LINKEDIN_FIELDS}
+		}
+	}
+`;
+
+export const GET_PUBLISHING_HISTORY = gql`
+	query GetPublishingHistory($articleId: String, $limit: Int) {
+		getPublishingHistory(articleId: $articleId, limit: $limit) {
+			_id
+			articleId
+			articleTitle
+			platform
+			status
+			postId
+			postUrl
+			error
+			createdAt
+		}
+	}
+`;

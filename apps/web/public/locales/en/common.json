@@ -1619,6 +1619,88 @@
 			"empty": "All caught up. Nothing new.",
 			"allMessages": "All messages",
 			"allComments": "All comments"
+		},
+		"publish": {
+			"title": "Publishing",
+			"where": "Where should it go?",
+			"dest": {
+				"PORTFOLIO": "Portfolio",
+				"LINKEDIN": "LinkedIn",
+				"BOTH": "Both"
+			},
+			"account": "LinkedIn",
+			"history": "Publishing history",
+			"noHistory": "Nothing published yet.",
+			"status": {
+				"DRAFT": "Draft",
+				"PENDING": "Sending…",
+				"PUBLISHED": "Published",
+				"FAILED": "Failed",
+				"CANCELLED": "Cancelled"
+			},
+			"notConfigured": "LinkedIn is not set up",
+			"notConfiguredText": "Add the LinkedIn keys to the API .env and restart it.",
+			"notConnected": "Not connected",
+			"notConnectedText": "Connect your LinkedIn account to post articles there.",
+			"connectedUntil": "Connected until {{date}}",
+			"expiresSoon": "Expires on {{date}}",
+			"expired": "The connection has expired.",
+			"reconnectHint": "LinkedIn tokens last 60 days. Reconnect to keep posting.",
+			"connect": "Connect LinkedIn",
+			"reconnect": "Reconnect",
+			"disconnect": "Disconnect",
+			"disconnectYes": "Yes, disconnect",
+			"cancel": "Cancel",
+			"format": "Post format",
+			"formats": {
+				"LINK": "Link post",
+				"CUSTOM": "Custom text"
+			},
+			"formatHint": {
+				"LINK": "Title, short summary and a link back to the article.",
+				"CUSTOM": "Your own text; the article link is added at the end."
+			},
+			"caption": "Post text",
+			"captionPlaceholder": "What do you want to say about this article?",
+			"captionNeeded": "Write the post text first.",
+			"hashtags": "Hashtags",
+			"addHashtag": "Add a hashtag and press Enter",
+			"preview": "LinkedIn preview",
+			"now": "Now",
+			"tooLong": "{{count}} / {{limit}} characters: too long for LinkedIn.",
+			"linkNeedsPortfolio": "A link post needs the article to be published on the portfolio too.",
+			"connectFirst": "Connect LinkedIn first.",
+			"nothingToDo": "Nothing to publish here.",
+			"alreadyPosted": "Already posted on LinkedIn.",
+			"linkedinFailed": "The last LinkedIn post failed:",
+			"retry": "Retry",
+			"cancelLinkedIn": "Don't post",
+			"confirm": {
+				"PORTFOLIO": "Publish this article on the portfolio?",
+				"LINKEDIN": "Post this on LinkedIn now? It will be public.",
+				"BOTH": "Publish on the portfolio and post on LinkedIn now? It will be public."
+			},
+			"confirmYes": "Yes, publish",
+			"publish": "Publish",
+			"failed": "Publishing failed.",
+			"open": "Open the post",
+			"saveFirst": "Save the draft first; then you can publish it to the portfolio and LinkedIn.",
+			"callback": {
+				"connected": "LinkedIn connected.",
+				"denied": "You cancelled on LinkedIn.",
+				"invalid-state": "The LinkedIn sign-in expired or was tampered with. Try again.",
+				"failed": "Could not connect LinkedIn. Try again.",
+				"no-permission": "LinkedIn did not give the posting permission.",
+				"not-configured": "LinkedIn keys are missing on the server."
+			},
+			"ask": {
+				"question": "Post it on LinkedIn too?",
+				"text": "Yes: the portfolio and LinkedIn (public at once). No: the portfolio only.",
+				"yes": "Yes, LinkedIn too",
+				"no": "No, portfolio only",
+				"done": "Published on the portfolio and posted on LinkedIn.",
+				"linkedinFailed": "Published on the portfolio, but the LinkedIn post failed: {{error}}"
+			}
 		}
 	},
 	"intro": {

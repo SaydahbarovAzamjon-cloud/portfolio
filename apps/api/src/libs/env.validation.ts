@@ -52,4 +52,19 @@ export const envValidationSchema = Joi.object({
   RESEND_API_KEY: requiredInProduction(Joi.string().pattern(/^re_/)),
   MAIL_FROM: requiredInProduction(Joi.string()),
   MAIL_TO: requiredInProduction(Joi.string().email()),
+
+  // LinkedIn publishing (optional: without these the LinkedIn options say "not set up")
+  /** Developer App, Auth tab */
+  LINKEDIN_CLIENT_ID: Joi.string().allow(''),
+  LINKEDIN_CLIENT_SECRET: Joi.string().allow(''),
+  /** Must match a redirect URL in the app exactly. Default: APP_URL/linkedin/callback */
+  LINKEDIN_REDIRECT_URI: Joi.string().uri().allow(''),
+  /** Encrypts the stored LinkedIn token. Long random string: openssl rand -base64 48 */
+  LINKEDIN_TOKEN_KEY: Joi.string().min(32).allow(''),
+  /** Posts API version (YYYYMM); LinkedIn supports each version for about a year */
+  LINKEDIN_API_VERSION: Joi.string()
+    .pattern(/^\d{6}$/)
+    .allow(''),
+  /** Public site address used in shared links (default FRONTEND_URL), e.g. https://azamjon.io */
+  SITE_URL: Joi.string().uri().allow(''),
 });

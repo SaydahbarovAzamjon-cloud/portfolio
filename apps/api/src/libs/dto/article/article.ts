@@ -77,6 +77,31 @@ export class Article {
   meLiked?: boolean;
 }
 
+/** Link preview data (Open Graph) for one published article: no body, no view counted. */
+@ObjectType()
+export class ArticleMeta {
+  @Field(() => String)
+  slug: string;
+
+  @Field(() => LocalizedText)
+  title: LocalizedText;
+
+  @Field(() => LocalizedText)
+  excerpt: LocalizedText;
+
+  @Field(() => Media, { nullable: true })
+  cover?: Media;
+
+  @Field(() => [String])
+  tags: string[];
+
+  @Field(() => Date, { nullable: true })
+  publishedAt?: Date;
+
+  @Field(() => Date)
+  updatedAt: Date;
+}
+
 /** Paginated list: list + metaCounter[0].total */
 @ObjectType()
 export class Articles {

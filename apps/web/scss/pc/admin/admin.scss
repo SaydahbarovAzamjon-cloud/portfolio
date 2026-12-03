@@ -2960,7 +2960,6 @@
 	color: #1f6e3c;
 }
 
-
 // image cropper: fit a picked image to its place before it uploads
 .cropper-backdrop {
 	position: fixed;
@@ -3623,6 +3622,508 @@
 				background: rgba($accent, 0.12);
 				color: $accent;
 			}
+		}
+	}
+}
+
+/** ADMIN: publishing (portfolio + LinkedIn) **/
+$linkedin: #0a66c2;
+
+.linkedin-mark {
+	width: 1em;
+	height: 1em;
+	flex: none;
+	color: $linkedin;
+}
+.admin-danger {
+	@extend .admin-secondary;
+	background: rgba(#c81e00, 0.1);
+	color: #a3240c;
+}
+.admin-primary.linkedin-button {
+	background: $linkedin;
+	box-shadow: 0 12px 26px rgba($linkedin, 0.25);
+
+	.linkedin-mark {
+		color: $white;
+	}
+}
+
+.publish-badge {
+	display: inline-flex;
+	padding: 3px 10px;
+	border-radius: $pill;
+	font-size: 12px;
+	font-weight: 700;
+	white-space: nowrap;
+	background: rgba($black, 0.06);
+	color: rgba($black, 0.65);
+
+	&.pending {
+		background: rgba(#e8a400, 0.15);
+		color: #8a6100;
+	}
+	&.published {
+		background: rgba(#2e9b57, 0.14);
+		color: #1f6e3c;
+	}
+	&.failed {
+		background: rgba(#c81e00, 0.1);
+		color: #a3240c;
+	}
+	&.cancelled {
+		text-decoration: line-through;
+	}
+}
+
+.linkedin-connection {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 14px;
+
+	.who {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		min-width: 0;
+		flex: 1 1 220px;
+
+		img,
+		> .linkedin-mark {
+			width: 44px;
+			height: 44px;
+			border-radius: 50%;
+			object-fit: cover;
+		}
+		> span {
+			display: grid;
+			gap: 2px;
+		}
+		small {
+			color: rgba($black, 0.6);
+		}
+	}
+	.warn {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		flex-basis: 100%;
+		color: #8a6100;
+		font-size: 14px;
+	}
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+	&.state-expired .who small {
+		color: #a3240c;
+	}
+	&.compact {
+		padding: 12px 14px;
+		border-radius: 16px;
+		background: rgba($white, 0.7);
+
+		.who img,
+		.who > .linkedin-mark {
+			width: 34px;
+			height: 34px;
+		}
+		.admin-primary {
+			padding: 9px 16px;
+			font-size: 14px;
+		}
+	}
+	.spin {
+		animation: admin-spin 1s linear infinite;
+	}
+}
+
+.publish-history-empty {
+	color: rgba($black, 0.55);
+}
+.publish-history {
+	display: grid;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	li {
+		display: flex;
+		align-items: flex-start;
+		gap: 12px;
+		padding: 12px 14px;
+		border-radius: 14px;
+		background: rgba($white, 0.7);
+	}
+	.platform {
+		display: grid;
+		place-items: center;
+		width: 30px;
+		height: 30px;
+		flex: none;
+		border-radius: 50%;
+		background: rgba($accent, 0.1);
+		color: $accent;
+
+		&.linkedin {
+			background: rgba($linkedin, 0.1);
+		}
+	}
+	.what {
+		display: grid;
+		gap: 4px;
+		min-width: 0;
+		flex: 1;
+	}
+	.title {
+		font-weight: 700;
+		color: $black;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.line {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		font-size: 13px;
+		color: rgba($black, 0.55);
+	}
+	.error {
+		color: #a3240c;
+		overflow-wrap: anywhere;
+	}
+	a:not(.title) {
+		color: $linkedin;
+	}
+}
+
+.settings-linkedin {
+	display: grid;
+	gap: 16px;
+	margin-top: 18px;
+
+	h2,
+	h3 {
+		margin: 0;
+	}
+	.admin-notice {
+		margin: 0;
+	}
+}
+
+.publishing-later {
+	margin-top: 18px;
+	color: rgba($black, 0.6);
+}
+
+.publishing-panel {
+	display: grid;
+	gap: 18px;
+	margin-top: 18px;
+
+	h2 {
+		margin: 0;
+	}
+	.panel-head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 12px;
+	}
+	.states {
+		display: flex;
+		gap: 14px;
+
+		> span {
+			display: flex;
+			align-items: center;
+			gap: 6px;
+		}
+		a {
+			display: flex;
+			color: $linkedin;
+		}
+	}
+	.destinations {
+		display: inline-flex;
+		flex-wrap: wrap;
+		gap: 6px;
+		padding: 5px;
+		justify-self: start;
+		border-radius: $pill;
+		background: rgba($black, 0.05);
+
+		button {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			padding: 9px 18px;
+			border: 0;
+			border-radius: $pill;
+			background: transparent;
+			font: inherit;
+			font-weight: 700;
+			color: rgba($black, 0.65);
+			cursor: pointer;
+			transition: background 0.2s ease;
+
+			&.active {
+				background: $white;
+				color: $black;
+				box-shadow: 0 6px 16px rgba($black, 0.08);
+			}
+		}
+	}
+	.linkedin-failed {
+		flex-wrap: wrap;
+		margin: 0;
+
+		> span {
+			display: grid;
+			flex: 1 1 240px;
+			gap: 2px;
+		}
+		small {
+			font-weight: 500;
+			overflow-wrap: anywhere;
+		}
+		.admin-secondary {
+			padding: 8px 14px;
+			font-size: 14px;
+		}
+	}
+	.linkedin-side {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+		gap: 22px;
+		align-items: start;
+
+		@media (max-width: 1000px) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+	.linkedin-form {
+		display: grid;
+		gap: 16px;
+
+		.admin-field {
+			margin: 0;
+		}
+		.hint {
+			color: rgba($black, 0.55);
+		}
+	}
+	.format-tabs {
+		justify-self: start;
+	}
+	.linkedin-preview {
+		display: grid;
+		gap: 8px;
+		position: sticky;
+		top: 20px;
+
+		.preview-label {
+			font-weight: 700;
+			color: rgba($black, 0.55);
+		}
+		.count {
+			justify-self: end;
+			color: rgba($black, 0.5);
+
+			&.over {
+				color: #a3240c;
+				font-weight: 700;
+			}
+		}
+	}
+	.li-post {
+		display: grid;
+		gap: 12px;
+		padding: 16px 0 0;
+		border-radius: 10px;
+		border: 1px solid rgba($black, 0.1);
+		background: $white;
+		font-family: -apple-system, 'Segoe UI', Roboto, sans-serif;
+		color: rgba($black, 0.9);
+		overflow: hidden;
+	}
+	.li-author {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		padding: 0 16px;
+
+		img,
+		.li-avatar {
+			width: 44px;
+			height: 44px;
+			border-radius: 50%;
+			object-fit: cover;
+			background: rgba($linkedin, 0.2);
+		}
+		> span {
+			display: grid;
+		}
+		small {
+			font-size: 12px;
+			color: rgba($black, 0.55);
+		}
+	}
+	.li-text {
+		margin: 0;
+		padding: 0 16px;
+		font-size: 14px;
+		line-height: 1.45;
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+		max-height: 320px;
+		overflow: auto;
+
+		b {
+			color: $linkedin;
+			font-weight: 600;
+		}
+	}
+	.li-card {
+		display: grid;
+		background: #eef3f8;
+	}
+	.li-card-image {
+		position: relative;
+		aspect-ratio: 1.91;
+
+		img {
+			object-fit: cover;
+		}
+	}
+	.li-card-text {
+		display: grid;
+		gap: 2px;
+		padding: 10px 16px;
+
+		strong {
+			font-size: 14px;
+		}
+		small {
+			font-size: 12px;
+			color: rgba($black, 0.55);
+		}
+	}
+	.publish-results {
+		display: grid;
+		gap: 8px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+
+		li {
+			display: flex;
+			align-items: center;
+			flex-wrap: wrap;
+			gap: 10px;
+			padding: 12px 16px;
+			border-radius: 14px;
+
+			&.ok {
+				background: rgba(#2e9b57, 0.1);
+				color: #1f6e3c;
+			}
+			&.error {
+				background: rgba(#c81e00, 0.08);
+				color: #a3240c;
+			}
+		}
+		small {
+			flex-basis: 100%;
+			overflow-wrap: anywhere;
+		}
+		a {
+			display: inline-flex;
+			align-items: center;
+			gap: 4px;
+			margin-left: auto;
+			color: $linkedin;
+			font-weight: 700;
+		}
+	}
+	.publish-actions {
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		flex-wrap: wrap;
+		gap: 12px;
+
+		.blocker {
+			margin-right: auto;
+			color: #8a6100;
+		}
+		.confirm {
+			display: flex;
+			align-items: center;
+			flex-wrap: wrap;
+			gap: 10px;
+			font-weight: 600;
+		}
+	}
+	.publish-history-box summary {
+		cursor: pointer;
+		font-weight: 700;
+		color: rgba($black, 0.7);
+	}
+	.publish-history-box[open] summary {
+		margin-bottom: 12px;
+	}
+}
+
+/* Publish → "LinkedIn too?" */
+.linkedin-ask {
+	position: relative;
+	display: grid;
+	gap: 8px;
+	margin-top: 12px;
+	padding: 16px 40px 16px 16px;
+	border-radius: 18px;
+	background: rgba($linkedin, 0.08);
+	box-shadow: inset 0 0 0 1px rgba($linkedin, 0.2);
+
+	strong {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+	}
+	small {
+		color: rgba($black, 0.6);
+	}
+	.answers {
+		display: grid;
+		gap: 8px;
+
+		button {
+			padding: 10px 14px;
+			font-size: 14px;
+		}
+	}
+	.close {
+		position: absolute;
+		top: 10px;
+		right: 10px;
+		display: grid;
+		place-items: center;
+		width: 26px;
+		height: 26px;
+		border: 0;
+		border-radius: 50%;
+		background: transparent;
+		color: rgba($black, 0.5);
+		cursor: pointer;
+
+		&:hover {
+			background: rgba($black, 0.06);
 		}
 	}
 }
