@@ -1,69 +1,66 @@
 import React, { useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
 import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next/pages';
 import { DM_Serif_Display } from 'next/font/google';
-import {
-	AnimationPlaybackControls,
-	animate,
-	motion,
-	stagger,
-	useAnimate,
-	useMotionValue,
-	useTransform,
-} from 'motion/react';
+import { animate, motion, useAnimate, useMotionValue, useTransform } from 'motion/react';
+import { LuVolume2, LuVolumeX } from 'react-icons/lu';
 import { endIntro, INTRO_SEEN_KEY } from '../../intro';
-import character from '../../../public/img/intro/character.webp';
-import tag from '../../../public/img/intro/tag.webp';
-import linesTop from '../../../public/img/intro/lines-top.webp';
-import linesLeg from '../../../public/img/intro/lines-leg.webp';
 
 const serif = DM_Serif_Display({ weight: '400', subsets: ['latin'], display: 'swap', variable: '--font-intro' });
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const IN_OUT = [0.76, 0, 0.24, 1] as const;
-/** The intro stays at least this long, so it can be read (ms). */
-const MIN_TIME = 2600;
-/** ...and never longer than this, even on a slow connection. */
-const MAX_TIME = 7000;
 
-/** The panel's curved left edge, in its own box (116.5vw wide): leans right towards the top. */
-const PANEL_EDGE = 'M 5.63 0 C 5.22 30, 4.26 58, 0 100';
+/** The walking video (10 s): he walks in, stops, turns to the camera. */
+const VIDEO = '/video/intro-walk.mp4';
+/** Its last frame, shown only when it cannot play (or for reduced motion). */
+const POSTER = '/video/intro-walk-poster.webp';
+/** The words come in letter by letter while he nears his spot (s in the video)... */
+const WORDS_FROM = 4.8;
+/** ...the last letter lands as he has turned to face the camera. */
+const FACING = 7.3;
+/** How long the words stay once they are all in, before the intro leaves (s). */
+const HOLD = 0.6;
+/** If the video stalls (slow network), go on anyway after this long (ms). */
+const STALL_LIMIT = 16000;
 
-/** Each letter in its own mask, so it can rise into view. */
+/** Each letter on its own, so they can come in one after another. */
 const letters = (text: string) =>
 	text.split('').map((letter, index) => (
-		<span key={`${letter}-${index}`} className={'intro-mask'}>
-			<span className={'intro-letter'}>{letter === ' ' ? ' ' : letter}</span>
+		<span key={`${letter}-${index}`} className={'intro-letter'}>
+			{letter === ' ' ? ' ' : letter}
 		</span>
 	));
 
 /**
- * The opening screen, once per visit: "Hello, I'm Azamjon" rises in while the illustrated
- * developer pushes a dark panel open as the page loads. At 100% he gives it one last shove,
- * the words leave, and the screen lifts away to the page underneath.
+ * The opening screen, once per visit. The walking video plays: he walks in from the left, stops
+ * and turns to the camera. As he nears his spot "Hello, I'm Azamjon" comes in letter by letter beside
+ * him, done as he faces the camera, and when the video ends the screen lifts away to the page.
+ * The video starts muted (browsers allow no sound before a click); the sound button turns its own audio on.
  *
- * Layers: background arcs, typography, and the character (body, "</>" tag, effort lines)
- * that moves together with the panel. Skip button (or Escape) ends it at once.
- * Reduced motion: no movement, a short fade. Not shown in the admin.
+ * The video's light background is multiplied into the peach, so he stands on the site's colour.
+ * Skip button (or Escape) ends it at once. Reduced motion: no video, his last frame and the
+ * words, then a short fade. If the video cannot play, the same happens. Not shown in the admin.
  */
 const Intro = () => {
 	const router = useRouter();
 	const { t } = useTranslation('common');
 	const admin = router.pathname.startsWith('/admin');
 	const [scope, run] = useAnimate<HTMLDivElement>();
+	const videoRef = useRef<HTMLVideoElement>(null);
 	const [gone, setGone] = useState<boolean>(false);
+	const [sound, setSound] = useState<boolean>(false);
 	const skipRef = useRef<() => void>(() => {});
 
-	/** 0 → 100 while loading; past 100 is the final shove that pushes the panel out */
+	/** follows the video: 0 → 100 */
 	const progress = useMotionValue<number>(0);
-	const percent = useTransform(progress, (value) => `${Math.round(Math.min(value, 100))}%`);
+	const percent = useTransform(progress, (value) => `${Math.round(value)}%`);
 	const bar = useTransform(progress, [0, 100], [0, 1]);
-	const stageX = useTransform(progress, [0, 100, 160], ['0vw', '4vw', '75vw']);
 
 	/** LIFECYCLES **/
 	useEffect(() => {
-		if (admin) return;
+		const video = videoRef.current;
+		if (admin || !video) return;
 		try {
 			if (sessionStorage.getItem(INTRO_SEEN_KEY)) return;
 		} catch {
@@ -76,72 +73,14 @@ const Intro = () => {
 
 		let cancelled = false;
 		let finished = false;
+		const letterEls = Array.from(scope.current.querySelectorAll<HTMLElement>('.intro-letter'));
+		let revealed = 0;
+		let wordsDone: Promise<void> = Promise.resolve();
 		let frame = 0;
-		const loops: AnimationPlaybackControls[] = [];
 		const timers: number[] = [];
 
-		/** 1. ENTRANCE: arcs draw, letters rise, the panel slides in and he steps up to it **/
-		if (reduce) {
-			void run('.intro-letter', { y: '0%' }, { duration: 0 });
-			void run('.intro-panel', { x: '0vw' }, { duration: 0 });
-			void run('.intro-character', { x: '0vw', opacity: 1 }, { duration: 0 });
-			void run('.intro-chrome', { opacity: 1 }, { duration: 0 });
-			void run(scope.current, { opacity: [0, 1] }, { duration: 0.4 });
-		} else {
-			void run('.intro-arcs path', { pathLength: [0, 1] }, { duration: 1.8, ease: EASE });
-			void run(
-				'.intro-letter',
-				{ y: ['110%', '0%'] },
-				{ duration: 0.95, ease: EASE, delay: stagger(0.045, { startDelay: 0.15 }) },
-			);
-			void run('.intro-panel', { x: ['30vw', '0vw'] }, { duration: 1.1, ease: EASE, delay: 0.1 });
-			void run('.intro-character', { x: ['-14vw', '0vw'], opacity: [0, 1] }, { duration: 1.2, ease: EASE, delay: 0.3 });
-			void run('.intro-chrome', { opacity: [0, 1] }, { duration: 0.6, delay: 0.4 });
-
-			// 2. PUSHING: he leans into the panel again and again; the tag bobs, the effort lines flicker
-			timers.push(
-				window.setTimeout(() => {
-					loops.push(
-						animate(
-							scope.current.querySelector('.intro-body') as Element,
-							{ rotate: [0, -1.4, 0], x: [0, 6, 0] },
-							{ duration: 1.1, ease: 'easeInOut', repeat: Infinity },
-						),
-						animate(
-							scope.current.querySelector('.intro-tag') as Element,
-							{ y: [0, -8, 0], rotate: [0, -8, 0] },
-							{ duration: 1.4, ease: 'easeInOut', repeat: Infinity },
-						),
-						animate(
-							scope.current.querySelectorAll('.intro-lines'),
-							{ opacity: [0.25, 1, 0.25], x: [5, -3, 5] },
-							{ duration: 0.55, ease: 'easeInOut', repeat: Infinity },
-						),
-					);
-				}, 1300),
-			);
-		}
-
-		/** 3. LOADING: real page load, but never under MIN_TIME or over MAX_TIME **/
-		let loaded = document.readyState === 'complete';
-		const onLoad = () => {
-			loaded = true;
-		};
-		window.addEventListener('load', onLoad);
-		const start = performance.now();
-		const tick = (now: number) => {
-			const elapsed = now - start;
-			const ready = loaded || elapsed > MAX_TIME;
-			const target = Math.min(ready ? 100 : 92, (elapsed / (reduce ? 1000 : MIN_TIME)) * 100);
-			const value = progress.get() + (target - progress.get()) * 0.08;
-			progress.set(value > 99.6 ? 100 : value);
-			if (progress.get() >= 100) {
-				void leave();
-				return;
-			}
-			frame = requestAnimationFrame(tick);
-		};
-		frame = requestAnimationFrame(tick);
+		void run('.intro-chrome', { opacity: [0, 1] }, { duration: 0.6, delay: 0.2 });
+		if (!reduce) void run('.intro-arcs path', { pathLength: [0, 1] }, { duration: 1.8, ease: EASE });
 
 		const finish = () => {
 			try {
@@ -153,27 +92,51 @@ const Intro = () => {
 			if (!cancelled) setGone(true);
 		};
 
-		/** 4. EXIT: one last shove, the words go up, the screen lifts off the page **/
+		/** 2. THE WORDS: letters up to `count` come in, each rising a little as it appears **/
+		const revealUpTo = (count: number, gap = 0) => {
+			if (finished) return;
+			const from = revealed;
+			for (let index = from; index < Math.min(count, letterEls.length); index++) {
+				const animation = reduce
+					? animate(letterEls[index], { opacity: 1, y: 0 }, { duration: 0.4 })
+					: animate(
+							letterEls[index],
+							{ opacity: [0, 1], y: ['0.35em', '0em'] },
+							{ duration: 0.8, ease: EASE, delay: (index - from) * gap },
+						);
+				wordsDone = new Promise((resolve) => void animation.then(resolve));
+			}
+			revealed = Math.max(revealed, count);
+		};
+		const showWords = () => revealUpTo(letterEls.length, 0.05);
+
+		/** 3. EXIT: the words go up, then the screen lifts off the page **/
+		let leaving = false;
 		const leave = async () => {
+			if (finished || leaving) return;
+			leaving = true;
+			showWords();
+			await wordsDone;
+			await new Promise((resolve) => window.setTimeout(resolve, HOLD * 1000));
 			if (finished) return;
 			finished = true;
-			loops.forEach((loop) => loop.stop());
+			cancelAnimationFrame(frame);
 			if (reduce) {
 				endIntro();
 				await run(scope.current, { opacity: 0 }, { duration: 0.5 });
 				finish();
 				return;
 			}
-			void run('.intro-body', { rotate: -3, x: 14 }, { duration: 0.35, ease: EASE });
-			void run('.intro-lines', { opacity: 1 }, { duration: 0.2 });
+			// the sound fades out with the picture
+			if (!video.muted) animate(video.volume, 0, { duration: 0.9, onUpdate: (volume) => (video.volume = volume) });
 			await Promise.all([
-				animate(progress, 160, { duration: 1, ease: [0.6, 0, 0.3, 1], delay: 0.15 }),
 				run(
-					'.intro-letter',
-					{ y: '-110%' },
-					{ duration: 0.7, ease: IN_OUT, delay: stagger(0.03, { startDelay: 0.3 }) },
+					letterEls,
+					{ opacity: 0, y: '-0.3em' },
+					{ duration: 0.6, ease: IN_OUT, delay: (index: number) => index * 0.025 },
 				),
-				run('.intro-chrome', { opacity: 0 }, { duration: 0.4, delay: 0.2 }),
+				run('.intro-chrome', { opacity: 0 }, { duration: 0.4 }),
+				run(video, { opacity: 0 }, { duration: 0.7, ease: IN_OUT, delay: 0.2 }),
 			]);
 			endIntro();
 			await run(
@@ -184,12 +147,69 @@ const Intro = () => {
 			finish();
 		};
 
+		/** 1. THE VIDEO: the bar follows it; the words wait for the turn; the end of the video ends the intro **/
+		const still = () => {
+			// no video: his last frame (the poster) with the words
+			video.poster = POSTER;
+			progress.set(100);
+			showWords();
+			timers.push(window.setTimeout(() => void leave(), 1200));
+		};
+		const onEnded = () => void leave();
+		const stopUnlock = () => {
+			window.removeEventListener('pointerdown', unlock);
+			window.removeEventListener('keydown', unlock);
+		};
+		const unlock = (event: Event) => {
+			// the sound button handles its own click
+			if (event.target instanceof Element && event.target.closest('.intro-actions')) return;
+			stopUnlock();
+			if (finished) return;
+			video.muted = false;
+			video.volume = 1;
+			setSound(true);
+		};
+		window.addEventListener('intro-sound-set', stopUnlock);
+		if (reduce) {
+			still();
+		} else {
+			const tick = () => {
+				if (video.duration) progress.set(Math.min(100, (video.currentTime / video.duration) * 100));
+				// one more letter with every step he takes towards his spot
+				const share = (video.currentTime - WORDS_FROM) / (FACING - WORDS_FROM);
+				if (share > 0) revealUpTo(Math.ceil(share * letterEls.length));
+				frame = requestAnimationFrame(tick);
+			};
+			frame = requestAnimationFrame(tick);
+			video.addEventListener('ended', onEnded);
+			video.addEventListener('error', still);
+			// with its sound from the start; most browsers refuse that before the visitor has clicked,
+			// then it plays muted and the first click or key press anywhere turns the sound on
+			video.muted = false;
+			video
+				.play()
+				.then(() => {
+					if (!cancelled) setSound(true);
+				})
+				.catch(() => {
+					if (cancelled) return;
+					video.muted = true;
+					video.play().catch(() => {
+						if (!cancelled) still();
+					});
+					window.addEventListener('pointerdown', unlock);
+					window.addEventListener('keydown', unlock);
+				});
+			// a stalled download must not keep the visitor waiting
+			timers.push(window.setTimeout(() => void leave(), STALL_LIMIT));
+		}
+
 		/** SKIP: fade straight to the page **/
 		skipRef.current = async () => {
 			if (finished) return;
 			finished = true;
 			cancelAnimationFrame(frame);
-			loops.forEach((loop) => loop.stop());
+			video.pause();
 			endIntro();
 			await run(scope.current, { opacity: 0 }, { duration: 0.45 });
 			finish();
@@ -203,12 +223,27 @@ const Intro = () => {
 			cancelled = true;
 			cancelAnimationFrame(frame);
 			timers.forEach((timer) => window.clearTimeout(timer));
-			loops.forEach((loop) => loop.stop());
-			window.removeEventListener('load', onLoad);
+			video.removeEventListener('ended', onEnded);
+			video.removeEventListener('error', still);
+			video.pause();
 			window.removeEventListener('keydown', onKey);
+			stopUnlock();
+			window.removeEventListener('intro-sound-set', stopUnlock);
 			root.classList.remove('intro-lock');
 		};
 	}, [admin, progress, run, scope]);
+
+	/** HANDLERS **/
+	const toggleSound = () => {
+		const video = videoRef.current;
+		if (!video) return;
+		const on = !sound;
+		video.muted = !on;
+		video.volume = 1;
+		setSound(on);
+		// a click on the button settles it: no more turning the sound on by clicking elsewhere
+		window.dispatchEvent(new Event('intro-sound-set'));
+	};
 
 	if (admin || gone) return null;
 
@@ -225,6 +260,17 @@ const Intro = () => {
 				<path d={'M -80 470 C 160 760, 420 900, 760 941'} />
 			</svg>
 
+			{/* the original walking video; it loads only when the intro actually plays */}
+			<video
+				ref={videoRef}
+				className={'intro-video'}
+				src={VIDEO}
+				muted
+				playsInline
+				preload={'none'}
+				aria-hidden={'true'}
+			/>
+
 			<div className={'intro-logo intro-chrome'}>
 				<svg viewBox={'0 0 34 32'} aria-hidden={'true'}>
 					<path d={'M1 31 L13 1 L20 1 L9 31 Z'} />
@@ -236,10 +282,9 @@ const Intro = () => {
 				</span>
 			</div>
 
-			{/* typography */}
 			<p className={'intro-title'} aria-label={`${t('intro.hello')}, ${t('intro.im')} ${t('intro.name')}`}>
 				<span className={'intro-line'} aria-hidden={'true'}>
-					{letters(t('intro.hello'))}
+					{letters(`${t('intro.hello')},`)}
 				</span>
 				<span className={'intro-line'} aria-hidden={'true'}>
 					{letters(`${t('intro.im')} `)}
@@ -247,36 +292,21 @@ const Intro = () => {
 				</span>
 			</p>
 
-			{/* the panel and the character move together: he pushes it */}
-			<motion.div className={'intro-stage'} style={{ x: stageX }}>
-				<div className={'intro-panel'} aria-hidden={'true'}>
-					<svg className={'panel-edge'} viewBox={'0 0 100 100'} preserveAspectRatio={'none'}>
-						<path d={PANEL_EDGE + ' L 100 100 L 100 0 Z'} />
-					</svg>
-					<svg className={'panel-glow'} viewBox={'0 0 100 100'} preserveAspectRatio={'none'}>
-						<path d={PANEL_EDGE} vectorEffect={'non-scaling-stroke'} />
-					</svg>
-				</div>
-				<div className={'intro-character'}>
-					<div className={'intro-body'}>
-						<Image src={character} alt={''} priority sizes={'(max-width: 768px) 75vw, 45vw'} />
-						<Image src={tag} alt={''} className={'intro-tag'} sizes={'6vw'} />
-						<Image src={linesTop} alt={''} className={'intro-lines lines-top'} sizes={'5vw'} />
-						<Image src={linesLeg} alt={''} className={'intro-lines lines-leg'} sizes={'7vw'} />
-					</div>
-				</div>
-			</motion.div>
-
-			<div className={'intro-loading intro-chrome'} aria-hidden={'true'}>
-				<span>{t('intro.loading')} ...</span>
-				<span className={'bar'}>
-					<motion.span style={{ scaleX: bar }} />
-				</span>
+			<div className={'intro-actions intro-chrome'}>
+				<button
+					type={'button'}
+					className={`intro-button intro-sound ${sound ? 'on' : ''}`}
+					onClick={toggleSound}
+					aria-pressed={sound}
+					aria-label={t(sound ? 'intro.soundOff' : 'intro.soundOn')}
+				>
+					{sound ? <LuVolume2 /> : <LuVolumeX />}
+					<span>{t(sound ? 'intro.soundOff' : 'intro.soundOn')}</span>
+				</button>
+				<button type={'button'} className={'intro-button'} onClick={() => skipRef.current()}>
+					{t('intro.skip')}
+				</button>
 			</div>
-
-			<button type={'button'} className={'intro-skip intro-chrome'} onClick={() => skipRef.current()}>
-				{t('intro.skip')}
-			</button>
 
 			<div className={'intro-progress intro-chrome'} role={'progressbar'} aria-label={t('intro.opening')}>
 				<span>{t('intro.opening')} ...</span>

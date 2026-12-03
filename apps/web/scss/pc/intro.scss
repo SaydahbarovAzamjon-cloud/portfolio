@@ -15,11 +15,6 @@ html.intro-seen .site-intro {
 }
 
 .site-intro {
-	// where the panel's edge (and his hands) sit
-	--edge: 80vw;
-	// the character's height; his width is 1.131 × this
-	--char-h: min(71vh, 39.8vw);
-
 	position: fixed;
 	inset: 0;
 	z-index: 10000;
@@ -43,6 +38,24 @@ html.intro-seen .site-intro {
 			opacity: 0.45;
 			vector-effect: non-scaling-stroke;
 		}
+	}
+
+	// the walking video: sized by the screen height (16:9) and centred, so he is never cut off.
+	// Its near-white background is lifted to pure white and multiplied away, so he stands on the peach.
+	.intro-video {
+		position: absolute;
+		top: 0;
+		left: 50%;
+		z-index: 1;
+		width: calc(100vh * 16 / 9);
+		// the reset caps media at the screen width; this one is meant to be wider
+		max-width: none;
+		height: 100vh;
+		transform: translateX(-50%);
+		object-fit: cover;
+		filter: brightness(1.03);
+		mix-blend-mode: multiply;
+		pointer-events: none;
 	}
 
 	.intro-chrome {
@@ -86,17 +99,18 @@ html.intro-seen .site-intro {
 		}
 	}
 
+	// beside him, on the left: it always ends before where he stands (58% of the video)
 	.intro-title {
 		position: absolute;
-		top: 28vh;
+		top: 30vh;
 		left: 7.4vw;
 		z-index: 2;
 		margin: 0;
 		font-family: var(--font-intro), 'DM Serif Display', Georgia, serif;
-		// HELLO big, "I'M AZAMJON" smaller under it (both sized by the screen, capped by its height)
-		font-size: min(12.6vw, 24vh);
+		// HELLO big, "I'M AZAMJON" smaller under it (sized by the screen, capped by its height)
+		font-size: min(11.5vw, 22vh);
 		font-weight: 400;
-		line-height: 0.9;
+		line-height: 0.92;
 		letter-spacing: -0.01em;
 		text-transform: uppercase;
 
@@ -105,7 +119,7 @@ html.intro-seen .site-intro {
 			white-space: nowrap;
 
 			& + .intro-line {
-				margin-top: 0.12em;
+				margin-top: 0.14em;
 				font-size: 0.64em;
 			}
 		}
@@ -113,146 +127,32 @@ html.intro-seen .site-intro {
 			display: inline-flex;
 			color: $accent-2;
 		}
-		.intro-mask {
-			display: inline-block;
-			overflow: hidden;
-			// room for the serifs and the apostrophe
-			padding: 0.04em 0 0.06em;
-			margin: -0.04em 0 -0.06em;
-			vertical-align: top;
-		}
-		.intro-mask,
 		.intro-letter {
-			// set here, a global rule gives spans a taller line
+			display: inline-block;
 			line-height: 0.92;
-		}
-		.intro-letter {
-			display: inline-block;
-			transform: translateY(110%);
+			opacity: 0;
+			transform: translateY(0.35em);
 		}
 	}
 
-	// the panel and the character move as one
-	.intro-stage {
+	// sound and skip, top right
+	.intro-actions {
 		position: absolute;
-		inset: 0;
-		z-index: 1;
-	}
-
-	.intro-panel {
-		position: absolute;
-		top: 0;
-		bottom: 0;
-		left: calc(var(--edge) - 6.5vw);
-		right: -90vw;
-		transform: translateX(30vw);
-
-		// one drawing for the whole panel, so there is no seam
-		.panel-edge,
-		.panel-glow {
-			position: absolute;
-			inset: 0;
-			width: 100%;
-			height: 100%;
-			overflow: visible;
-		}
-		.panel-edge path {
-			fill: $charcoal;
-		}
-		.panel-glow path {
-			fill: none;
-			stroke: $accent-2;
-			stroke-width: 3;
-		}
-		.panel-glow {
-			filter: drop-shadow(0 0 6px rgba(255, 106, 26, 0.9)) drop-shadow(0 0 22px rgba(255, 61, 0, 0.55));
-		}
-	}
-
-	.intro-character {
-		position: absolute;
-		bottom: 10.5vh;
-		// his palms touch the panel's edge
-		right: calc(100% - var(--edge) - var(--char-h) * 0.045);
-		width: calc(var(--char-h) * 1.131);
-		height: var(--char-h);
-		opacity: 0;
-	}
-	.intro-body {
-		position: relative;
-		width: 100%;
-		height: 100%;
-		// he leans from the back foot
-		transform-origin: 20% 100%;
-
-		img {
-			display: block;
-			width: 100%;
-			height: auto;
-		}
-		.intro-tag,
-		.intro-lines {
-			position: absolute;
-			height: auto;
-		}
-		.intro-tag {
-			left: 57.4%;
-			top: 1.8%;
-			width: 11.2%;
-		}
-		.lines-top {
-			left: 51.1%;
-			top: 14.3%;
-			width: 8.4%;
-		}
-		.lines-leg {
-			left: 21.1%;
-			top: 60.5%;
-			width: 14.5%;
-		}
-	}
-
-	.intro-loading {
-		position: absolute;
-		top: clamp(28px, 5vh, 52px);
+		top: clamp(24px, 4.5vh, 48px);
 		right: 4vw;
 		z-index: 3;
 		display: flex;
-		flex-direction: column;
-		gap: 12px;
-		color: #fff;
-		font-size: clamp(11px, 0.9vw, 16px);
-		font-weight: 600;
-		letter-spacing: 0.22em;
-		text-transform: uppercase;
-
-		.bar {
-			display: block;
-			width: clamp(110px, 8.6vw, 170px);
-			height: 6px;
-			border: 1px solid rgba(255, 255, 255, 0.7);
-			border-radius: $pill;
-			overflow: hidden;
-
-			span {
-				display: block;
-				height: 100%;
-				background: linear-gradient(90deg, #fff, #ffd9b8);
-				transform-origin: left;
-			}
-		}
+		gap: 10px;
 	}
-
-	.intro-skip {
-		position: absolute;
-		top: calc(clamp(28px, 5vh, 52px) + 52px);
-		right: 4vw;
-		z-index: 3;
+	.intro-button {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
 		padding: 8px 16px;
-		border: 1px solid rgba(255, 255, 255, 0.35);
+		border: 1px solid rgba(27, 22, 25, 0.25);
 		border-radius: $pill;
-		background: rgba(255, 255, 255, 0.06);
-		color: rgba(255, 255, 255, 0.85);
+		background: rgba(255, 255, 255, 0.35);
+		color: $charcoal;
 		font: inherit;
 		font-size: clamp(11px, 0.8vw, 14px);
 		font-weight: 600;
@@ -261,10 +161,15 @@ html.intro-seen .site-intro {
 		cursor: pointer;
 		transition:
 			background 0.25s $ease,
+			border-color 0.25s $ease,
 			color 0.25s $ease;
 
+		svg {
+			font-size: 1.35em;
+		}
 		&:hover,
-		&:focus-visible {
+		&:focus-visible,
+		&.on {
 			background: $accent-2;
 			border-color: $accent-2;
 			color: #fff;
@@ -288,14 +193,13 @@ html.intro-seen .site-intro {
 		text-transform: uppercase;
 
 		.percent {
-			color: #fff;
 			letter-spacing: 0.1em;
 			font-variant-numeric: tabular-nums;
 		}
 		.line {
 			flex-basis: 100%;
 			height: 2px;
-			background: rgba(140, 140, 140, 0.45);
+			background: rgba(140, 140, 140, 0.35);
 
 			span {
 				display: block;
@@ -307,36 +211,36 @@ html.intro-seen .site-intro {
 	}
 }
 
-/** TABLET & MOBILE: words on top, the character below, a narrower panel **/
+/** TABLET & MOBILE: the words on top, the video in the lower part with him ending near the middle **/
 @media (max-width: $mobile), (max-aspect-ratio: 4/5) {
 	.site-intro {
-		--edge: 90vw;
-		--char-h: min(46vh, 74vw);
-
+		.intro-video {
+			top: auto;
+			bottom: 9vh;
+			// he ends at 66% of the video's width: put that at 55% of the screen
+			left: calc(55vw - 60vh * 16 / 9 * 0.66);
+			width: calc(60vh * 16 / 9);
+			height: 60vh;
+			transform: none;
+		}
 		.intro-title {
-			top: 15vh;
+			top: 14vh;
 			left: 6vw;
-			font-size: min(19vw, 15vh);
+			font-size: min(19vw, 13vh);
 		}
-		.intro-character {
-			bottom: 12vh;
+		.intro-actions {
+			top: clamp(22px, 4vh, 40px);
+			right: 5vw;
+			gap: 8px;
 		}
-		.intro-loading {
+		// the sound button shows only its icon
+		.intro-sound span {
 			display: none;
 		}
-		.intro-skip {
-			top: clamp(22px, 4vh, 40px);
-			right: 14vw;
-			border-color: rgba(27, 22, 25, 0.25);
-			color: $charcoal;
+		.intro-button {
+			padding: 8px 12px;
 		}
 		.intro-progress {
-			left: 6vw;
-			right: 16vw;
-
-			.percent {
-				color: $charcoal;
-			}
 			bottom: 4vh;
 			font-size: 10px;
 			letter-spacing: 0.16em;

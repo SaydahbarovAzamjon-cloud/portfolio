@@ -1626,8 +1626,9 @@
 		"im": "I'm",
 		"name": "Azamjon",
 		"portfolio": "Portfolio",
-		"loading": "Loading",
 		"opening": "Opening my portfolio",
-		"skip": "Skip intro"
+		"skip": "Skip intro",
+		"soundOn": "Sound on",
+		"soundOff": "Sound off"
 	}
 }

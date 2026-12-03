@@ -1615,8 +1615,9 @@
 		"im": "I'm",
 		"name": "Azamjon",
 		"portfolio": "Portfolio",
-		"loading": "로딩 중",
 		"opening": "포트폴리오를 여는 중",
-		"skip": "인트로 건너뛰기"
+		"skip": "인트로 건너뛰기",
+		"soundOn": "소리 켜기",
+		"soundOff": "소리 끄기"
 	}
 }
