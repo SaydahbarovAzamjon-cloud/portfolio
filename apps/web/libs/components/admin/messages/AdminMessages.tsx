@@ -31,11 +31,16 @@ const when = (date: string, locale: string | undefined): string =>
 /** The contact-form inbox: a list on the left, the open message on the right. */
 const AdminMessages = () => {
 	const { t } = useTranslation('common');
-	const { locale } = useRouter();
+	const router = useRouter();
+	const { locale } = router;
 	const reduceMotion = useReducedMotion();
 	const client = useApolloClient();
 	const [tab, setTab] = useState<string>('all');
-	const [openId, setOpenId] = useState<string>('');
+	// a message chosen here, or the one the bell linked to (?open=<id>)
+	const [chosen, setChosen] = useState<string | null>(null);
+	const linked = typeof router.query.open === 'string' ? router.query.open : '';
+	const openId = chosen ?? linked;
+	const setOpenId = (id: string) => setChosen(id);
 
 	/** APOLLO REQUESTS **/
 	const status = TABS.find((item) => item.key === tab)?.status;

@@ -1613,6 +1613,12 @@
 			"strength2": "Fair",
 			"strength3": "Good",
 			"strength4": "Strong"
+		},
+		"bell": {
+			"title": "Needs your attention",
+			"empty": "All caught up. Nothing new.",
+			"allMessages": "All messages",
+			"allComments": "All comments"
 		}
 	}
 }

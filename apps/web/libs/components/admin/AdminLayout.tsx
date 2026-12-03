@@ -9,7 +9,6 @@ import { useApolloClient, useMutation, useQuery } from '@apollo/client';
 import { motion, useReducedMotion } from 'motion/react';
 import { IconType } from 'react-icons';
 import {
-	LuBell,
 	LuBookOpen,
 	LuBriefcaseBusiness,
 	LuExternalLink,
@@ -28,6 +27,7 @@ import { LOGOUT } from '../../../apollo/admin/mutation';
 import { GET_DASHBOARD } from '../../../apollo/admin/query';
 import { adminVar } from '../../../apollo/store';
 import useAdmin from '../../hooks/useAdmin';
+import AdminBell from './AdminBell';
 import { Dashboard } from '../../types/admin/dashboard';
 import portrait from '../../../public/img/home/about-portrait.webp';
 import peaks from '../../../public/img/experience-hero-bg.webp';
@@ -176,10 +176,7 @@ const AdminLayout = ({ page, children }: AdminLayoutProps) => {
 									{t('admin.viewSite')}
 									<LuExternalLink />
 								</a>
-								<span className={'topbar-bell'} title={t('admin.todo', { count: todo })}>
-									<LuBell />
-									{todo > 0 && <b>{todo > 99 ? '99+' : todo}</b>}
-								</span>
+								<AdminBell count={todo} />
 								<span className={'topbar-lang'}>
 									{['en', 'ko'].map((locale) => (
 										<button

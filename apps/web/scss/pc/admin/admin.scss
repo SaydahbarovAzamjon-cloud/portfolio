@@ -499,6 +499,9 @@
 	justify-content: space-between;
 	gap: 14px;
 	margin-bottom: 22px;
+	// above the page cards, so the bell panel opens over them
+	position: relative;
+	z-index: 40;
 	padding: 12px 16px;
 	border-radius: 20px;
 	border: 1px solid rgba($white, 0.85);
@@ -3480,5 +3483,146 @@
 	.settings-grid,
 	.settings-fields {
 		grid-template-columns: 1fr;
+	}
+}
+
+// the bell: a button with a panel of what needs attention
+.topbar-bell-box {
+	position: relative;
+
+	.topbar-bell {
+		border: 0;
+		color: $black;
+		cursor: pointer;
+		transition:
+			background 0.2s ease,
+			box-shadow 0.2s ease;
+
+		&:hover,
+		&.open {
+			background: $white;
+			box-shadow: 0 8px 20px rgba(#b54a12, 0.15);
+		}
+	}
+}
+.bell-panel {
+	position: absolute;
+	top: calc(100% + 12px);
+	right: -60px;
+	z-index: 60;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	width: 360px;
+	padding: 14px;
+	border-radius: 20px;
+	background: #fffaf6;
+	box-shadow: 0 24px 60px rgba(#5a2a10, 0.22);
+	transform-origin: top right;
+
+	.bell-title {
+		padding: 2px 6px 4px;
+		font-size: 14px;
+		font-weight: 800;
+		color: $black;
+	}
+	ul {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	li a {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		padding: 9px 8px;
+		border-radius: 12px;
+		text-decoration: none;
+		transition: background 0.2s ease;
+
+		&:hover {
+			background: rgba($accent, 0.08);
+		}
+	}
+	.bell-icon {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 34px;
+		height: 34px;
+		border-radius: 10px;
+		background: rgba($accent, 0.12);
+		color: $accent;
+
+		&.comment {
+			background: rgba(#3b6fd8, 0.12);
+			color: #3b6fd8;
+		}
+	}
+	.bell-text {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+
+		strong,
+		small {
+			overflow: hidden;
+			white-space: nowrap;
+			text-overflow: ellipsis;
+		}
+		strong {
+			font-size: 13px;
+			font-weight: 800;
+			color: $black;
+		}
+		small {
+			font-size: 12px;
+			color: $muted;
+		}
+	}
+	time {
+		flex: none;
+		font-size: 11px;
+		color: $muted;
+	}
+	.bell-empty {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		padding: 14px 8px;
+		font-size: 13px;
+		color: $muted;
+
+		svg {
+			font-size: 18px;
+			color: #1f6e3c;
+		}
+	}
+	.bell-links {
+		display: flex;
+		gap: 8px;
+		padding-top: 8px;
+		border-top: 1px solid rgba($black, 0.06);
+
+		a {
+			flex: 1;
+			padding: 8px;
+			border-radius: 10px;
+			background: rgba($black, 0.04);
+			font-size: 12px;
+			font-weight: 700;
+			text-align: center;
+			text-decoration: none;
+			color: $black;
+
+			&:hover {
+				background: rgba($accent, 0.12);
+				color: $accent;
+			}
+		}
 	}
 }

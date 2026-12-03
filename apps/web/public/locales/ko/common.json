@@ -1602,6 +1602,12 @@
 			"strength2": "보통",
 			"strength3": "좋음",
 			"strength4": "강함"
+		},
+		"bell": {
+			"title": "확인이 필요한 항목",
+			"empty": "모두 확인했습니다. 새 항목이 없습니다.",
+			"allMessages": "모든 메시지",
+			"allComments": "모든 댓글"
 		}
 	}
 }
