@@ -862,3 +862,14 @@
 	}
 }
 
+
+// scroll bend: pictures curve with the scroll speed (ScrollBend), only while the page moves
+.scroll-bend-defs {
+	position: absolute;
+	width: 0;
+	height: 0;
+	overflow: hidden;
+}
+html.bending img.bend-target {
+	filter: url(#scroll-bend);
+}

@@ -2262,3 +2262,100 @@
 		transform: rotate(360deg);
 	}
 }
+
+// the liquid hover on the hero name: the canvas takes over once the letters have landed
+.hero-name {
+	position: relative;
+
+	&.liquid-on .letter {
+		color: transparent;
+	}
+	.liquid-canvas {
+		position: absolute;
+		pointer-events: none;
+		opacity: 0;
+
+		&.on {
+			opacity: 1;
+		}
+	}
+}
+
+/** HOME: a pinned tunnel of light between the work and the skills **/
+.warp-tunnel {
+	position: relative;
+	height: 500vh;
+	background: #120705;
+
+	.warp-stage {
+		position: sticky;
+		top: 0;
+		height: 100vh;
+		overflow: hidden;
+		display: grid;
+		place-items: center;
+
+		// soft edges into the page above and below, and a dark ring at the corners
+		&::after {
+			content: '';
+			position: absolute;
+			inset: 0;
+			background: radial-gradient(ellipse at center, transparent 45%, rgba(#120705, 0.85) 100%);
+			pointer-events: none;
+		}
+	}
+	.warp-canvas {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+	}
+	.warp-core {
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		z-index: 2;
+		width: 10px;
+		height: 10px;
+		border-radius: 50%;
+		background: $accent;
+		box-shadow: 0 0 24px 6px rgba($accent, 0.6);
+		transform: translate(-50%, -50%);
+	}
+	.warp-statement {
+		position: absolute;
+		z-index: 3;
+		max-width: 14ch;
+		margin: 0;
+		font-family: $font-display;
+		font-weight: 400;
+		font-size: clamp(56px, 9vw, 160px);
+		line-height: 0.95;
+		text-align: center;
+		text-transform: uppercase;
+		color: #fff4ea;
+		text-shadow: 0 0 40px rgba(#ff6a1a, 0.35);
+		will-change: transform, opacity, filter;
+
+		&.small {
+			max-width: 18ch;
+			font-size: clamp(34px, 4.6vw, 80px);
+			line-height: 1.05;
+		}
+	}
+	.warp-float {
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		z-index: 3;
+		padding: 8px 16px;
+		border-radius: 999px;
+		background: rgba(#fff4ea, 0.08);
+		box-shadow: inset 0 0 0 1px rgba(#ffd9b8, 0.25);
+		backdrop-filter: blur(6px);
+		font-size: clamp(14px, 1.2vw, 20px);
+		font-weight: 600;
+		white-space: nowrap;
+		color: #ffe7d4;
+	}
+}

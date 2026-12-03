@@ -7,6 +7,7 @@ import { useQuery } from '@apollo/client';
 import { Stack, Box } from '@mui/material';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { HiArrowUpRight, HiArrowDown } from 'react-icons/hi2';
+import LiquidText from '../common/LiquidText';
 import { GET_PROFILE } from '../../../apollo/user/query';
 import { localize } from '../../utils';
 import { Profile } from '../../types/profile/profile';
@@ -32,6 +33,7 @@ const HeroSection = () => {
 	});
 	const profile = getProfileData?.getProfile;
 
+	const nameRef = useRef<HTMLHeadingElement>(null);
 	const name = (profile?.name ?? 'Azamjon').toUpperCase();
 	const headline = localize(profile?.headline, router.locale);
 	const eyebrow = headline ? headline.split(/\s*[•|]\s*/) : [t('home.hero.eyebrow1'), t('home.hero.eyebrow2')];
@@ -140,11 +142,12 @@ const HeroSection = () => {
 						))}
 					</motion.div>
 
-					<motion.h1 className={'hero-name'} style={{ y: nameY }} aria-label={name}>
+					<motion.h1 ref={nameRef} className={'hero-name'} style={{ y: nameY }} aria-label={name}>
 						{name.split('').map((letter, index) => (
 							<span key={`${letter}-${index}`} className={'letter-mask'} aria-hidden={'true'}>
 								<motion.span
 									className={'letter'}
+									data-liquid-letter
 									initial={{ y: reduceMotion ? '0%' : '105%' }}
 									animate={{ y: '0%' }}
 									transition={{ duration: 1.1, ease: EASE, delay: 0.2 + index * 0.06 }}
@@ -153,6 +156,8 @@ const HeroSection = () => {
 								</motion.span>
 							</span>
 						))}
+						{/* the cursor drags the letters like a liquid, once they have landed */}
+						<LiquidText targetRef={nameRef} delay={1000 + name.length * 60 + 400} />
 					</motion.h1>
 
 					<motion.p className={'tagline'} {...rise(0.7)}>

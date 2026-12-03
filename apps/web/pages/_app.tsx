@@ -10,6 +10,7 @@ import { useApollo } from '../apollo/client';
 import SmoothScroll from '../libs/components/common/SmoothScroll';
 import CursorDot from '../libs/components/common/CursorDot';
 import ScrollBlur from '../libs/components/common/ScrollBlur';
+import ScrollBend from '../libs/components/common/ScrollBend';
 
 import '../scss/app.scss';
 import '../scss/pc/main.scss';
@@ -37,6 +38,7 @@ const MainApp = appWithTranslation(({ Component, pageProps }: AppProps) => {
 						<Component {...pageProps} />
 						<CursorDot />
 						<ScrollBlur />
+						<ScrollBend />
 					</div>
 				</SmoothScroll>
 			</ThemeProvider>

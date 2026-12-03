@@ -5,6 +5,7 @@ import withLayoutHome from '../libs/components/layout/LayoutHome';
 import HeroSection from '../libs/components/homepage/HeroSection';
 import AboutPreview from '../libs/components/homepage/AboutPreview';
 import SelectedWork from '../libs/components/homepage/SelectedWork';
+import WarpTunnel from '../libs/components/homepage/WarpTunnel';
 import SkillsPreview from '../libs/components/homepage/SkillsPreview';
 import ContactSection from '../libs/components/homepage/ContactSection';
 
@@ -21,6 +22,7 @@ const Home: NextPage = () => {
 			<Stack id={'next'}>
 				<AboutPreview />
 				<SelectedWork />
+				<WarpTunnel />
 				<SkillsPreview />
 				<ContactSection />
 			</Stack>
