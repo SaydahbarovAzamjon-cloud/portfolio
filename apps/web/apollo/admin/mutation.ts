@@ -283,3 +283,35 @@ export const UPDATE_PROFILE = gql`
 		}
 	}
 `;
+
+/**************************
+ *          MEDIA         *
+ *************************/
+
+export const REMOVE_UPLOAD = gql`
+	mutation RemoveUploadByAdmin($uploadId: String!) {
+		removeUploadByAdmin(uploadId: $uploadId) {
+			message
+		}
+	}
+`;
+
+/**************************
+ *        SETTINGS        *
+ *************************/
+
+export const REQUEST_PASSWORD_CODE = gql`
+	mutation RequestPasswordCodeByAdmin {
+		requestPasswordCodeByAdmin {
+			message
+		}
+	}
+`;
+
+export const CHANGE_PASSWORD = gql`
+	mutation ChangePasswordByAdmin($input: ChangePasswordInput!) {
+		changePasswordByAdmin(input: $input) {
+			message
+		}
+	}
+`;

@@ -45,8 +45,8 @@ const MENU: { key: string; href: string; icon: IconType; ready: boolean }[] = [
 	{ key: 'experience', href: '/admin/experience', icon: LuBriefcaseBusiness, ready: true },
 	{ key: 'education', href: '/admin/education', icon: LuGraduationCap, ready: true },
 	{ key: 'profile', href: '/admin/profile', icon: LuUser, ready: true },
-	{ key: 'media', href: '/admin/media', icon: LuImage, ready: false },
-	{ key: 'settings', href: '/admin/settings', icon: LuSettings, ready: false },
+	{ key: 'media', href: '/admin/media', icon: LuImage, ready: true },
+	{ key: 'settings', href: '/admin/settings', icon: LuSettings, ready: true },
 ];
 
 interface AdminLayoutProps {
