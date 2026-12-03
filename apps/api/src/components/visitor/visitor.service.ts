@@ -12,6 +12,7 @@ import type { AuthRequest } from '../../libs/types/auth';
 import { DeviceInfo, isBot, readDevice } from '../../libs/user-agent';
 import { ensureVisitorId } from '../../libs/visitor';
 import { AuthService } from '../auth/auth.service';
+import { locate } from '../../libs/geo';
 import { NotificationService } from '../notification/notification.service';
 
 /** A visit ends after 30 minutes without opening a page. */
@@ -79,11 +80,13 @@ export class VisitorService {
     // 3. save the visitor and the page view
     const locale = input.locale ?? Locale.EN;
     const device = readDevice(userAgent);
+    const geo = locate(req);
     const visitor = await this.saveVisitor(
       visitorId,
       isNewVisit,
       input,
       device,
+      geo.country,
     );
     await this.pageViewModel.create({
       visitorId,
@@ -105,6 +108,7 @@ export class VisitorService {
         [
           title,
           `Page: ${input.path}`,
+          `Location: ${geo.label}`,
           `From: ${this.describeReferrer(input.referrer)}`,
           `Device: ${device.type.toLowerCase()} · ${device.os} · ${device.browser}`,
           `Language: ${locale}`,
@@ -123,13 +127,15 @@ export class VisitorService {
     isNewVisit: boolean,
     input: TrackVisitInput,
     device: DeviceInfo,
+    country?: string,
   ): Promise<VisitorDoc> {
     const now = new Date();
     const result = await this.visitorModel
       .findOneAndUpdate(
         { visitorId },
         {
-          $set: { lastSeenAt: now },
+          // country: where they are now (a visitor may travel)
+          $set: { lastSeenAt: now, ...(country ? { country } : {}) },
           $inc: { visitCount: isNewVisit ? 1 : 0 },
           $setOnInsert: {
             firstSeenAt: now,

@@ -22,6 +22,7 @@ import { Message } from '../../libs/enums/common.enum';
 import { ContactMessageStatus } from '../../libs/enums/contact.enum';
 import type { AuthRequest } from '../../libs/types/auth';
 import { ensureVisitorId } from '../../libs/visitor';
+import { locate } from '../../libs/geo';
 import { NotificationService } from '../notification/notification.service';
 
 /** Stored message: public fields + private ones (never exposed). */
@@ -60,7 +61,7 @@ export class ContactService {
     });
 
     // 3. notify the owner in the background (the visitor does not wait)
-    void this.deliver(saved.toObject());
+    void this.deliver(saved.toObject(), locate(req).label);
 
     return { message: Message.CONTACT_SENT };
   }
@@ -154,10 +155,11 @@ export class ContactService {
   /*** HELPERS ***/
 
   /** Telegram + email to the owner; records what was delivered. */
-  private async deliver(msg: ContactMessage): Promise<void> {
+  private async deliver(msg: ContactMessage, location: string): Promise<void> {
     const text = [
       `✉️ New message: ${msg.subject}`,
       `From: ${msg.name} <${msg.email}>`,
+      `Location: ${location}`,
       `Language: ${msg.locale}`,
       '',
       msg.message,

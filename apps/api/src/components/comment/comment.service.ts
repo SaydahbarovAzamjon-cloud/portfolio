@@ -24,6 +24,7 @@ import { CommentStatus } from '../../libs/enums/comment.enum';
 import { Message } from '../../libs/enums/common.enum';
 import type { AuthRequest } from '../../libs/types/auth';
 import { ensureVisitorId } from '../../libs/visitor';
+import { locate } from '../../libs/geo';
 import { NotificationService } from '../notification/notification.service';
 
 /** Stored comment: public fields + private ones (never exposed). */
@@ -100,6 +101,7 @@ export class CommentService {
         '💬 New comment (published)',
         `Article: ${article.title.en}`,
         `From: ${input.authorName}${input.authorEmail ? ` <${input.authorEmail}>` : ''}`,
+        `Location: ${locate(req).label}`,
         '',
         input.content,
       ].join('\n'),

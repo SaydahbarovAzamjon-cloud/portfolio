@@ -32,6 +32,7 @@ import {
 import { Message } from '../../libs/enums/common.enum';
 import type { AuthRequest } from '../../libs/types/auth';
 import { ensureVisitorId } from '../../libs/visitor';
+import { locate } from '../../libs/geo';
 import { NotificationService } from '../notification/notification.service';
 
 /** Like and ArticleView rows: one per visitor per article. */
@@ -229,7 +230,11 @@ export class ArticleService {
     // 4. tell the owner about a new like (does not wait)
     if (liked && article) {
       void this.notificationService.sendTelegram(
-        `❤️ New like: ${article.title.en}\nTotal likes: ${article.likeCount}`,
+        [
+          `❤️ New like: ${article.title.en}`,
+          `Location: ${locate(req).label}`,
+          `Total likes: ${article.likeCount}`,
+        ].join('\n'),
       );
     }
 
