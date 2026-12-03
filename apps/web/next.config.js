@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
 	reactStrictMode: true,
+	// no Next.js badge in the corner while developing
+	devIndicators: false,
 	// bundle MUI + Emotion on the server too, so both use one Emotion instance (same class names on server and client)
 	transpilePackages: ['@mui/material', '@mui/system', '@mui/material-nextjs', '@emotion/react', '@emotion/styled', '@emotion/cache'],
 	env: {
