@@ -3,6 +3,7 @@ import { mkdir, unlink, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve, sep } from 'node:path';
 import {
   BadRequestException,
+  ConflictException,
   Injectable,
   Logger,
   NotFoundException,
@@ -40,6 +41,12 @@ export class UploadService {
 
   constructor(
     @InjectModel('Upload') private readonly uploadModel: Model<UploadDoc>,
+    @InjectModel('Profile') private readonly profileModel: Model<object>,
+    @InjectModel('Project') private readonly projectModel: Model<object>,
+    @InjectModel('Article') private readonly articleModel: Model<object>,
+    @InjectModel('Experience') private readonly experienceModel: Model<object>,
+    @InjectModel('Education') private readonly educationModel: Model<object>,
+    @InjectModel('Skill') private readonly skillModel: Model<object>,
     config: ConfigService,
   ) {
     this.uploadDir = resolve(config.getOrThrow<string>('UPLOAD_DIR'));
@@ -113,13 +120,28 @@ export class UploadService {
       ])
       .exec();
 
-    return result ?? { list: [], metaCounter: [] };
+    if (!result) return { list: [], metaCounter: [] };
+
+    // where each file is used
+    const owners = await this.findOwners();
+    result.list = result.list.map((item) => ({
+      ...item,
+      usedIn: this.usedIn(item.path, owners),
+    }));
+    return result;
   }
 
   /** Deletes the file from disk and its info. */
   public async removeUploadByAdmin(uploadId: string): Promise<UploadResult> {
     if (!isValidObjectId(uploadId)) {
       throw new BadRequestException(Message.BAD_REQUEST);
+    }
+
+    // a file the site still shows is kept (the page would lose its picture)
+    const target = await this.uploadModel.findById(uploadId).lean().exec();
+    if (!target) throw new NotFoundException(Message.NO_DATA_FOUND);
+    if (this.usedIn(target.path, await this.findOwners()).length) {
+      throw new ConflictException(Message.FILE_IN_USE);
     }
 
     const result = await this.uploadModel
@@ -141,6 +163,56 @@ export class UploadService {
   }
 
   /*** HELPERS ***/
+
+  /**
+   * Every document that can hold a file link, as text with a readable label.
+   * A portfolio has tens of them, so reading them all is cheap and also catches
+   * pictures inside article text.
+   */
+  private async findOwners(): Promise<{ label: string; text: string }[]> {
+    const en = (value: unknown) =>
+      (value as { en?: string } | undefined)?.en ?? '';
+    // a plain name, or the English side of a localized one
+    const text = (value: unknown) =>
+      typeof value === 'string' ? value : en(value);
+    const read = async (
+      model: Model<object>,
+      kind: string,
+      name: (doc: Record<string, unknown>) => string,
+    ) =>
+      (await model.find().lean().exec()).map((doc) => {
+        const record = doc as Record<string, unknown>;
+        const title = name(record);
+        return {
+          label: title ? `${kind} · ${title}` : kind,
+          text: JSON.stringify(record),
+        };
+      });
+
+    const groups = await Promise.all([
+      read(this.profileModel, 'Profile', () => ''),
+      read(this.projectModel, 'Project', (doc) => text(doc.title)),
+      read(this.articleModel, 'Article', (doc) => en(doc.title)),
+      read(this.experienceModel, 'Experience', (doc) => text(doc.company)),
+      read(this.educationModel, 'Education', (doc) => en(doc.institution)),
+      read(this.skillModel, 'Skill', (doc) => text(doc.name)),
+    ]);
+    return groups.flat();
+  }
+
+  /** The places whose data mentions this file. */
+  private usedIn(
+    path: string,
+    owners: { label: string; text: string }[],
+  ): string[] {
+    return [
+      ...new Set(
+        owners
+          .filter((owner) => owner.text.includes(path))
+          .map((owner) => owner.label),
+      ),
+    ];
+  }
 
   private async process(buffer: Buffer): Promise<ProcessedFile> {
     // PDF (resume): kept as it is

@@ -41,6 +41,10 @@ export class Upload {
 
   @Field(() => Date)
   createdAt: Date;
+
+  /** where the site uses it ("Profile", "Project · Fixora" ...); empty = safe to delete */
+  @Field(() => [String], { nullable: true })
+  usedIn?: string[];
 }
 
 @ObjectType()

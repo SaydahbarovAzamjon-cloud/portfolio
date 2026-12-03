@@ -1090,6 +1090,7 @@ type Upload {
   path: String!
   size: Int!
   url: String!
+  usedIn: [String!]
   width: Int
 }
 

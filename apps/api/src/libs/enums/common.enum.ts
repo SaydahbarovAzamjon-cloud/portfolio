@@ -16,6 +16,7 @@ export enum Message {
   CREATE_SUCCESS = 'Created successfully!',
   UPDATE_SUCCESS = 'Updated successfully!',
   REMOVE_SUCCESS = 'Removed successfully!',
+  FILE_IN_USE = 'This file is used on the site. Replace it there first!',
   PROFILE_REQUIRED_FIELDS = 'Profile does not exist yet: name, fullName, headline, location and contactEmail are required.',
   ALREADY_EXISTS = 'This item already exists!',
   CATEGORY_NOT_EMPTY = 'This category still has skills. Move or remove them first!',
