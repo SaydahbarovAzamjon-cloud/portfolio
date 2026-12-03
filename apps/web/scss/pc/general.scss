@@ -748,6 +748,10 @@
 	height: 24vh;
 	pointer-events: none;
 
+	@media (prefers-reduced-motion: reduce) {
+		display: none;
+	}
+
 	i {
 		position: absolute;
 		inset: 0;

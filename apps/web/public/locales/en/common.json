@@ -1620,5 +1620,14 @@
 			"allMessages": "All messages",
 			"allComments": "All comments"
 		}
+	},
+	"intro": {
+		"hello": "Hello",
+		"im": "I'm",
+		"name": "Azamjon",
+		"portfolio": "Portfolio",
+		"loading": "Loading",
+		"opening": "Opening my portfolio",
+		"skip": "Skip intro"
 	}
 }

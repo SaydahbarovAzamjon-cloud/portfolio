@@ -6,7 +6,8 @@ import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next/pages';
 import { Box, Stack } from '@mui/material';
 import { useApolloClient, useMutation, useQuery } from '@apollo/client';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { IconType } from 'react-icons';
 import {
 	LuBookOpen,

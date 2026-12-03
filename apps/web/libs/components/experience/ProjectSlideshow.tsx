@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 import fixoraHome from '../../../public/img/projects/fixora-home.webp';
 import carviaHome from '../../../public/img/projects/carvia-home.webp';
 import gadgetStoreHome from '../../../public/img/projects/gadget-store-home.webp';

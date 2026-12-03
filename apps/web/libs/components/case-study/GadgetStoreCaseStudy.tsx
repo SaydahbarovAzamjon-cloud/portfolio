@@ -2,7 +2,8 @@ import React from 'react';
 import Image, { StaticImageData } from 'next/image';
 import { useTranslation } from 'next-i18next/pages';
 import { Stack, Box } from '@mui/material';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { IconType } from 'react-icons';
 import {
 	LuArrowLeftRight,

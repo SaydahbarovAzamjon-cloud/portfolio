@@ -4,7 +4,8 @@ import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next/pages';
 import { Box } from '@mui/material';
 import { useMutation, useQuery } from '@apollo/client';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
+import { useReducedMotion } from '../../../hooks/useReducedMotion';
 import Markdown from 'react-markdown';
 import { IconType } from 'react-icons';
 import {

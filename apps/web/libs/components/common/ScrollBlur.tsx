@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
-import { useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform, useVelocity } from 'motion/react';
+import { useMotionValueEvent, useScroll, useSpring, useTransform, useVelocity } from 'motion/react';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 /** Blur (px) at the fastest scroll; slow scrolling gives proportionally less. */
 const MAX_BLUR = 6;
@@ -33,7 +34,7 @@ const ScrollBlur = () => {
 		[],
 	);
 
-	if (reduceMotion) return null;
+	// always rendered, so the server and the browser agree; "reduce motion" hides it in CSS (general.scss)
 	// three layers, each blurring harder and covering less, so the blur grows smoothly towards the edge
 	return (
 		<div className={'scroll-edge'} aria-hidden={'true'}>

@@ -1,7 +1,8 @@
 import React, { useRef } from 'react';
 import { useTranslation } from 'next-i18next/pages';
 import { Stack, Box } from '@mui/material';
-import { motion, MotionValue, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { motion, MotionValue, useScroll, useTransform } from 'motion/react';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { LuChartNoAxesColumnIncreasing, LuCodeXml, LuLayers, LuTarget } from 'react-icons/lu';
 import { RiDoubleQuotesL } from 'react-icons/ri';
 import { IconType } from 'react-icons';

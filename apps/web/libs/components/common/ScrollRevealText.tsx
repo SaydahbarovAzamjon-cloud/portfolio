@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
-import { motion, MotionValue, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { motion, MotionValue, useScroll, useTransform } from 'motion/react';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 interface ScrollRevealTextProps {
 	/** Plain text. "\n" starts a new line; *words in stars* are emphasised (<em>); _words_ are underlined. */
@@ -75,8 +76,9 @@ const ScrollRevealText = (props: ScrollRevealTextProps) => {
 	const total = Math.max(1, plain.length);
 
 	if (reduceMotion) {
+		// keeps the ref, so useScroll still has its target
 		return (
-			<p className={props.className}>
+			<p ref={ref} className={props.className}>
 				{words.map((word, index) => {
 					const Tag = word.em ? 'em' : 'span';
 					return (

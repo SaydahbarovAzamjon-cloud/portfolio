@@ -1609,5 +1609,14 @@
 			"allMessages": "모든 메시지",
 			"allComments": "모든 댓글"
 		}
+	},
+	"intro": {
+		"hello": "Hello",
+		"im": "I'm",
+		"name": "Azamjon",
+		"portfolio": "Portfolio",
+		"loading": "로딩 중",
+		"opening": "포트폴리오를 여는 중",
+		"skip": "인트로 건너뛰기"
 	}
 }

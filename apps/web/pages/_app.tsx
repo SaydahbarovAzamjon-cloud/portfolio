@@ -2,6 +2,7 @@ import type { AppProps } from 'next/app';
 import React, { useEffect } from 'react';
 import { Anton, Mrs_Saint_Delafield, Plus_Jakarta_Sans } from 'next/font/google';
 import { ApolloProvider } from '@apollo/client';
+import { MotionConfig } from 'motion/react';
 import { ThemeProvider } from '@mui/material/styles';
 import { AppCacheProvider } from '@mui/material-nextjs/v16-pagesRouter';
 import { appWithTranslation } from 'next-i18next/pages';
@@ -11,6 +12,7 @@ import SmoothScroll from '../libs/components/common/SmoothScroll';
 import CursorDot from '../libs/components/common/CursorDot';
 import ScrollBlur from '../libs/components/common/ScrollBlur';
 import ScrollBend from '../libs/components/common/ScrollBend';
+import Intro from '../libs/components/common/Intro';
 
 import '../scss/app.scss';
 import '../scss/pc/main.scss';
@@ -33,14 +35,18 @@ const MainApp = appWithTranslation(({ Component, pageProps }: AppProps) => {
 	return (
 		<ApolloProvider client={client}>
 			<ThemeProvider theme={light}>
-				<SmoothScroll>
-					<div className={fontVariables}>
-						<Component {...pageProps} />
-						<CursorDot />
-						<ScrollBlur />
-						<ScrollBend />
-					</div>
-				</SmoothScroll>
+				{/* "reduce motion": entry animations that started before the setting was read still land at once */}
+				<MotionConfig reducedMotion={'user'}>
+					<SmoothScroll>
+						<div className={fontVariables}>
+							<Component {...pageProps} />
+							<CursorDot />
+							<ScrollBlur />
+							<ScrollBend />
+							<Intro />
+						</div>
+					</SmoothScroll>
+				</MotionConfig>
 			</ThemeProvider>
 		</ApolloProvider>
 	);

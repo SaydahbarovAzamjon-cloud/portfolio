@@ -5,7 +5,8 @@ import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next/pages';
 import { useQuery } from '@apollo/client';
 import { Stack, Box } from '@mui/material';
-import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { motion, useScroll, useTransform } from 'motion/react';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 import {
 	// LuArrowRight, // moments strip (hidden for now)
 	LuArrowUpRight,

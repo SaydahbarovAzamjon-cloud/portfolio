@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { animate, useInView, useReducedMotion } from 'motion/react';
+import { animate, useInView } from 'motion/react';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'next-i18next/pages';
-import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react';
+import { AnimatePresence, motion, useMotionValue, useSpring } from 'motion/react';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 /** What the cursor is over: the page, the navigation (lens), or an element with its own label (data-cursor="view"). */
 type CursorState = { kind: 'idle' | 'lens' | 'label'; label: string };

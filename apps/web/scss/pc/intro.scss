@@ -1,0 +1,345 @@
+@use '../variables' as *;
+
+/** INTRO: the opening screen (libs/components/common/Intro.tsx) **/
+
+$intro-bg: #fcefe7;
+$charcoal: #1b1619;
+
+// while it plays the page underneath does not scroll
+html.intro-lock {
+	overflow: hidden;
+}
+// already seen this visit (set before the page paints, see _document)
+html.intro-seen .site-intro {
+	display: none;
+}
+
+.site-intro {
+	// where the panel's edge (and his hands) sit
+	--edge: 80vw;
+	// the character's height; his width is 1.131 × this
+	--char-h: min(71vh, 39.8vw);
+
+	position: fixed;
+	inset: 0;
+	z-index: 10000;
+	overflow: hidden;
+	background: radial-gradient(ellipse 70% 80% at 30% 45%, #fff8f3 0%, rgba(255, 248, 243, 0) 70%), $intro-bg;
+	color: $charcoal;
+	font-family: $font;
+	user-select: none;
+
+	.intro-arcs {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		pointer-events: none;
+
+		path {
+			fill: none;
+			stroke: $accent-2;
+			stroke-width: 1.2;
+			opacity: 0.45;
+			vector-effect: non-scaling-stroke;
+		}
+	}
+
+	.intro-chrome {
+		opacity: 0;
+	}
+
+	.intro-logo {
+		position: absolute;
+		top: clamp(24px, 4.5vh, 48px);
+		left: 5.6vw;
+		z-index: 3;
+		display: flex;
+		align-items: center;
+		gap: 10px;
+
+		svg {
+			width: clamp(30px, 2.9vw, 50px);
+			height: auto;
+
+			path:first-child {
+				fill: $accent-2;
+			}
+			path:last-child {
+				fill: #ff9a5a;
+			}
+		}
+		span {
+			display: flex;
+			flex-direction: column;
+			line-height: 1.05;
+		}
+		b {
+			font-size: clamp(15px, 1.3vw, 24px);
+			font-weight: 800;
+			letter-spacing: 0.01em;
+			text-transform: uppercase;
+		}
+		small {
+			font-size: clamp(13px, 1.1vw, 20px);
+			font-weight: 500;
+		}
+	}
+
+	.intro-title {
+		position: absolute;
+		top: 28vh;
+		left: 7.4vw;
+		z-index: 2;
+		margin: 0;
+		font-family: var(--font-intro), 'DM Serif Display', Georgia, serif;
+		// HELLO big, "I'M AZAMJON" smaller under it (both sized by the screen, capped by its height)
+		font-size: min(12.6vw, 24vh);
+		font-weight: 400;
+		line-height: 0.9;
+		letter-spacing: -0.01em;
+		text-transform: uppercase;
+
+		.intro-line {
+			display: flex;
+			white-space: nowrap;
+
+			& + .intro-line {
+				margin-top: 0.12em;
+				font-size: 0.64em;
+			}
+		}
+		.accent {
+			display: inline-flex;
+			color: $accent-2;
+		}
+		.intro-mask {
+			display: inline-block;
+			overflow: hidden;
+			// room for the serifs and the apostrophe
+			padding: 0.04em 0 0.06em;
+			margin: -0.04em 0 -0.06em;
+			vertical-align: top;
+		}
+		.intro-mask,
+		.intro-letter {
+			// set here, a global rule gives spans a taller line
+			line-height: 0.92;
+		}
+		.intro-letter {
+			display: inline-block;
+			transform: translateY(110%);
+		}
+	}
+
+	// the panel and the character move as one
+	.intro-stage {
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+	}
+
+	.intro-panel {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: calc(var(--edge) - 6.5vw);
+		right: -90vw;
+		transform: translateX(30vw);
+
+		// one drawing for the whole panel, so there is no seam
+		.panel-edge,
+		.panel-glow {
+			position: absolute;
+			inset: 0;
+			width: 100%;
+			height: 100%;
+			overflow: visible;
+		}
+		.panel-edge path {
+			fill: $charcoal;
+		}
+		.panel-glow path {
+			fill: none;
+			stroke: $accent-2;
+			stroke-width: 3;
+		}
+		.panel-glow {
+			filter: drop-shadow(0 0 6px rgba(255, 106, 26, 0.9)) drop-shadow(0 0 22px rgba(255, 61, 0, 0.55));
+		}
+	}
+
+	.intro-character {
+		position: absolute;
+		bottom: 10.5vh;
+		// his palms touch the panel's edge
+		right: calc(100% - var(--edge) - var(--char-h) * 0.045);
+		width: calc(var(--char-h) * 1.131);
+		height: var(--char-h);
+		opacity: 0;
+	}
+	.intro-body {
+		position: relative;
+		width: 100%;
+		height: 100%;
+		// he leans from the back foot
+		transform-origin: 20% 100%;
+
+		img {
+			display: block;
+			width: 100%;
+			height: auto;
+		}
+		.intro-tag,
+		.intro-lines {
+			position: absolute;
+			height: auto;
+		}
+		.intro-tag {
+			left: 57.4%;
+			top: 1.8%;
+			width: 11.2%;
+		}
+		.lines-top {
+			left: 51.1%;
+			top: 14.3%;
+			width: 8.4%;
+		}
+		.lines-leg {
+			left: 21.1%;
+			top: 60.5%;
+			width: 14.5%;
+		}
+	}
+
+	.intro-loading {
+		position: absolute;
+		top: clamp(28px, 5vh, 52px);
+		right: 4vw;
+		z-index: 3;
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		color: #fff;
+		font-size: clamp(11px, 0.9vw, 16px);
+		font-weight: 600;
+		letter-spacing: 0.22em;
+		text-transform: uppercase;
+
+		.bar {
+			display: block;
+			width: clamp(110px, 8.6vw, 170px);
+			height: 6px;
+			border: 1px solid rgba(255, 255, 255, 0.7);
+			border-radius: $pill;
+			overflow: hidden;
+
+			span {
+				display: block;
+				height: 100%;
+				background: linear-gradient(90deg, #fff, #ffd9b8);
+				transform-origin: left;
+			}
+		}
+	}
+
+	.intro-skip {
+		position: absolute;
+		top: calc(clamp(28px, 5vh, 52px) + 52px);
+		right: 4vw;
+		z-index: 3;
+		padding: 8px 16px;
+		border: 1px solid rgba(255, 255, 255, 0.35);
+		border-radius: $pill;
+		background: rgba(255, 255, 255, 0.06);
+		color: rgba(255, 255, 255, 0.85);
+		font: inherit;
+		font-size: clamp(11px, 0.8vw, 14px);
+		font-weight: 600;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		cursor: pointer;
+		transition:
+			background 0.25s $ease,
+			color 0.25s $ease;
+
+		&:hover,
+		&:focus-visible {
+			background: $accent-2;
+			border-color: $accent-2;
+			color: #fff;
+		}
+	}
+
+	.intro-progress {
+		position: absolute;
+		left: 6vw;
+		right: 6vw;
+		bottom: 4.5vh;
+		z-index: 3;
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-end;
+		flex-wrap: wrap;
+		gap: 14px 0;
+		font-size: clamp(11px, 0.95vw, 17px);
+		font-weight: 600;
+		letter-spacing: 0.22em;
+		text-transform: uppercase;
+
+		.percent {
+			color: #fff;
+			letter-spacing: 0.1em;
+			font-variant-numeric: tabular-nums;
+		}
+		.line {
+			flex-basis: 100%;
+			height: 2px;
+			background: rgba(140, 140, 140, 0.45);
+
+			span {
+				display: block;
+				height: 100%;
+				background: $accent-2;
+				transform-origin: left;
+			}
+		}
+	}
+}
+
+/** TABLET & MOBILE: words on top, the character below, a narrower panel **/
+@media (max-width: $mobile), (max-aspect-ratio: 4/5) {
+	.site-intro {
+		--edge: 90vw;
+		--char-h: min(46vh, 74vw);
+
+		.intro-title {
+			top: 15vh;
+			left: 6vw;
+			font-size: min(19vw, 15vh);
+		}
+		.intro-character {
+			bottom: 12vh;
+		}
+		.intro-loading {
+			display: none;
+		}
+		.intro-skip {
+			top: clamp(22px, 4vh, 40px);
+			right: 14vw;
+			border-color: rgba(27, 22, 25, 0.25);
+			color: $charcoal;
+		}
+		.intro-progress {
+			left: 6vw;
+			right: 16vw;
+
+			.percent {
+				color: $charcoal;
+			}
+			bottom: 4vh;
+			font-size: 10px;
+			letter-spacing: 0.16em;
+		}
+	}
+}

@@ -4,15 +4,8 @@ import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next/pages';
 import { Box, Stack } from '@mui/material';
 import { useMutation } from '@apollo/client';
-import {
-	AnimatePresence,
-	motion,
-	useAnimationControls,
-	useMotionValue,
-	useReducedMotion,
-	useSpring,
-	useTransform,
-} from 'motion/react';
+import { AnimatePresence, motion, useAnimationControls, useMotionValue, useSpring, useTransform } from 'motion/react';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { LuCheck, LuCircleAlert, LuEye, LuEyeOff, LuLoaderCircle, LuLock, LuLogIn, LuMail } from 'react-icons/lu';
 import { LOGIN } from '../../../apollo/admin/mutation';
 import { adminVar } from '../../../apollo/store';

@@ -1,5 +1,6 @@
 import React from 'react';
-import { motion, MotionValue, useReducedMotion, useTransform } from 'motion/react';
+import { motion, MotionValue, useTransform } from 'motion/react';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 interface RiseCardProps {
 	className?: string;

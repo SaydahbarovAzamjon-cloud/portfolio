@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next/pages';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
+import { useReducedMotion } from '../../../hooks/useReducedMotion';
 import { DailyPoint } from '../../../types/admin/dashboard';
 
 const WIDTH = 720;

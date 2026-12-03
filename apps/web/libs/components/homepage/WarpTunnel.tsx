@@ -1,7 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 import { useTranslation } from 'next-i18next/pages';
 import { Box } from '@mui/material';
-import { motion, MotionValue, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { motion, MotionValue, useMotionValueEvent, useScroll, useTransform } from 'motion/react';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 /** Streak colours: the site's oranges and reds, with a little cream. */
 const COLORS = ['#ff6a1a', '#ff3d00', '#ff8a4c', '#ffb27a', '#ffd9b8', '#e8341c'];

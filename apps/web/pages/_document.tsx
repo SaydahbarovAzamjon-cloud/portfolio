@@ -9,6 +9,16 @@ export default function Document(props: DocumentProps & DocumentHeadTagsProps) {
 				<meta name={'robots'} content={'index,follow'} />
 				<meta name={'theme-color'} content={'#ff3d00'} />
 				<link rel={'icon'} type={'image/svg+xml'} href={'/favicon.svg'} />
+				{/* the opening intro plays once per visit: hide it before the first paint when already seen */}
+				<script
+					dangerouslySetInnerHTML={{
+						__html:
+							"try{if(sessionStorage.getItem('intro-seen'))document.documentElement.classList.add('intro-seen')}catch(e){}",
+					}}
+				/>
+				<noscript>
+					<style>{'.site-intro{display:none}'}</style>
+				</noscript>
 			</Head>
 			<body>
 				<Main />
