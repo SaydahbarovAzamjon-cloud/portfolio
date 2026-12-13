@@ -1083,6 +1083,12 @@
 		#footer .footer-container {
 			padding-top: 72px;
 
+			// the orange arcs go behind the light panel: they no longer cross the text
+			.footer-arcs,
+			.footer-arc-dot {
+				z-index: -2;
+			}
+
 			.main {
 				grid-template-columns: 1fr;
 				row-gap: 40px;
@@ -1093,6 +1099,16 @@
 				.column {
 					padding-left: 0;
 					border-left: none;
+				}
+				// links in two columns, not one long list
+				.nav-column {
+					display: grid;
+					grid-template-columns: 1fr 1fr;
+					column-gap: 24px;
+
+					strong {
+						grid-column: 1 / -1;
+					}
 				}
 			}
 
