@@ -879,13 +879,120 @@
 			padding-left: 0;
 			border-left: none;
 		}
-		// phone: the photo stays as a backdrop; the company cards would cover the text
-		.experience-hero .exp-hero-scene {
-			.trail-card {
-				display: none;
+		// phone: text, then the mountain with its trail and company cards as a picture, then the buttons
+		.experience-hero {
+			min-height: 0;
+			padding: $nav-height 24px 40px;
+			background: linear-gradient(180deg, #fde9da 0%, #fbdcc4 100%);
+
+			.exp-hero-main,
+			.exp-hero-content {
+				display: contents;
 			}
+			.exp-hero-content {
+				.eyebrow {
+					margin-top: 0;
+				}
+				// the two facts side by side, an orange rule between them
+				.hero-stats {
+					flex-wrap: nowrap;
+					gap: 16px;
+				}
+				.hero-stat + .hero-stat {
+					padding-left: 16px;
+					border-left: 2px solid rgba($accent, 0.5);
+				}
+				.hero-stat {
+					gap: 10px;
+					white-space: nowrap;
+
+					.icon {
+						flex-shrink: 0;
+						width: 46px;
+						height: 46px;
+					}
+					strong {
+						font-size: 18px;
+					}
+					small {
+						font-size: 12px;
+					}
+				}
+				.buttons {
+					order: 2;
+					flex-direction: column;
+					align-items: stretch;
+					gap: 12px;
+					margin-top: 16px;
+
+					.button,
+					.download-menu {
+						width: 100%;
+						justify-content: center;
+					}
+				}
+			}
+		}
+		.experience-hero .exp-hero-scene {
+			order: 1;
+			position: relative;
+			inset: auto;
+			height: 280px;
+			margin: 8px -24px 0;
+
+			// the scene melts into the page at its top and bottom edges
 			&::after {
-				background: linear-gradient(180deg, rgba(#fff3ea, 0.9) 0%, rgba(#fff3ea, 0.6) 55%, rgba(#fff3ea, 0) 85%);
+				background: linear-gradient(180deg, #fbe2cf 0%, rgba(#fbe2cf, 0) 45%, rgba(#fbdcc4, 0) 82%, #fbdcc4 100%);
+			}
+			.trail-card {
+				gap: 10px;
+				padding: 8px 12px;
+				border-radius: 14px;
+				translate: -50% calc(-100% - 34px);
+				// a gentle bob (transform, so it never fights the 'translate' that pins the card to its stem)
+				animation: trail-card-bob 4.5s ease-in-out infinite;
+
+				&::after {
+					height: 30px;
+					animation: trail-stem-bob 4.5s ease-in-out infinite;
+					animation-delay: inherit;
+				}
+				.icon {
+					width: 34px;
+					height: 34px;
+					border-radius: 10px;
+					font-size: 18px;
+				}
+				strong {
+					font-size: 14px;
+				}
+				small {
+					font-size: 11px;
+				}
+			}
+			// the first and last cards lean inwards so they stay on screen
+			// (the stem moves with them, so it still lands on the pin)
+			// the lowest card on a short stem, so it clears the middle one
+			.trail-card:first-of-type {
+				translate: -18% calc(-100% - 14px);
+
+				&::after {
+					left: 18%;
+					height: 12px;
+					animation-name: trail-stem-bob-short;
+				}
+			}
+			// each card on its own beat
+			.trail-card:nth-of-type(2) {
+				animation-delay: -1.5s;
+			}
+			.trail-card:last-of-type {
+				animation-delay: -3s;
+				translate: -82% calc(-100% - 34px);
+
+				&::after {
+					left: 82%;
+				}
 			}
 		}
 		.career-journey .journey-stats {
@@ -1744,5 +1851,52 @@
 				}
 			}
 		}
+	}
+}
+
+/** PHONES: every page's eyebrow sits just under the navbar (it used to float far below it) **/
+@media (max-width: $mobile) {
+	#pc-wrap {
+		.about-hero .hero-content .eyebrow {
+			margin-top: -28px;
+		}
+		.skills-hero .eyebrow {
+			margin-top: -46px;
+			margin-bottom: 14px;
+		}
+		.projects-hero .eyebrow,
+		.journal-hero .eyebrow,
+		.contact-hero .eyebrow {
+			margin-top: -12px;
+		}
+	}
+}
+
+// experience cards on phones: a small bob, the stem stretching so it still reaches the pin
+@keyframes trail-card-bob {
+	0%,
+	100% {
+		transform: translateY(0);
+	}
+	50% {
+		transform: translateY(-8px);
+	}
+}
+@keyframes trail-stem-bob {
+	0%,
+	100% {
+		height: 30px;
+	}
+	50% {
+		height: 38px;
+	}
+}
+@keyframes trail-stem-bob-short {
+	0%,
+	100% {
+		height: 12px;
+	}
+	50% {
+		height: 20px;
 	}
 }
