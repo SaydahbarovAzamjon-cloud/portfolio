@@ -74,7 +74,7 @@ export const FALLBACK_PROJECTS: Project[] = [
 		category: ProjectCategory.AI_ML,
 		status: ProjectStatus.COMPLETED,
 		showOnHome: true,
-		links: { live: 'https://carvia.ai', github: 'https://github.com/SaydahbarovAzamjon-cloud/carvia' },
+		links: { live: 'https://carvia.fixoranext.com', github: 'https://github.com/SaydahbarovAzamjon-cloud/carvia' },
 		skills: ['Python', 'PyTorch', 'torchvision', 'OpenCV', 'ConvNeXt-Tiny', 'FastAPI', 'Next.js'].map(skill),
 	},
 	{
@@ -133,7 +133,7 @@ export const FALLBACK_PROJECTS: Project[] = [
 		category: ProjectCategory.AI_ML,
 		status: ProjectStatus.COMPLETED,
 		showOnHome: false,
-		links: { github: 'https://github.com/SaydahbarovAzamjon-cloud/food-type-ai' },
+		links: { live: 'https://food.fixoranext.com', github: 'https://github.com/SaydahbarovAzamjon-cloud/food-type-ai' },
 		skills: ['Python', 'PyTorch', 'torchvision', 'MobileNetV2', 'FastAPI'].map(skill),
 	},
 ];

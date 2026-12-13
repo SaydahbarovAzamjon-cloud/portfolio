@@ -8,9 +8,9 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 /** The live products from the CV (text in live.<key>). */
 const LIVE_PROJECTS = [
 	{ key: 'fixora', name: 'Fixora', url: 'https://fixoranext.com' },
-	{ key: 'carvia', name: 'CarVia', url: 'https://carvia.ai' },
+	{ key: 'carvia', name: 'CarVia', url: 'https://carvia.fixoranext.com' },
 	{ key: 'gadgetstore', name: 'GadgetStore', url: 'https://gadjetstore.uz' },
-	// FoodAI comes back here (text in live.foodai) once it is deployed
+	{ key: 'foodai', name: 'FoodAI', url: 'https://food.fixoranext.com' },
 ];
 
 /** "See It Live" button that opens a small menu of every live project. */
