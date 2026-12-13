@@ -509,6 +509,12 @@
 			align-items: center;
 		}
 
+		// phone-only pieces (cut-out photo, facts row); the arch photo is used on wider screens
+		.who-cutout,
+		.who-stats {
+			display: none;
+		}
+
 
 		/* left: photo */
 		.who-visual {

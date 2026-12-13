@@ -158,7 +158,12 @@
 			"nextTitle": "What's next",
 			"nextText": "To keep growing as an engineer, and to build and take part in projects that make a real difference for people.",
 			"chip": "Engineer · Builder",
-			"photoAlt": "Azamjon smiling in a warmly lit café"
+			"photoAlt": "Azamjon smiling in a warmly lit café",
+			"chipEngineer": "Engineer",
+			"chipBuilder": "Builder",
+			"statYears": "Years Experience",
+			"statProjects": "Projects Built",
+			"statAi": "Focused"
 		},
 		"journey": {
 			"eyebrow": "My journey",

@@ -158,7 +158,12 @@
 			"nextTitle": "다음 목표",
 			"nextText": "엔지니어로서 계속 성장하고, 사람들에게 실질적인 변화를 주는 프로젝트를 만들고 함께하는 것.",
 			"chip": "엔지니어 · 빌더",
-			"photoAlt": "따뜻한 조명의 카페에서 미소 짓는 아잠전"
+			"photoAlt": "따뜻한 조명의 카페에서 미소 짓는 아잠전",
+			"chipEngineer": "엔지니어",
+			"chipBuilder": "빌더",
+			"statYears": "년 실무 경력",
+			"statProjects": "개 프로젝트",
+			"statAi": "중심"
 		},
 		"journey": {
 			"eyebrow": "나의 여정",
