@@ -75,7 +75,7 @@ const PHOTOS: { key: PhotoKey; cutout: boolean; fallback: { url: string; width: 
 	{
 		key: 'aboutPortrait',
 		cutout: false,
-		fallback: { url: '/img/home/about-portrait.webp', width: 1200, height: 1081 },
+		fallback: { url: '/img/home/about-portrait.webp', width: 1086, height: 979 },
 	},
 	{
 		key: 'contactPortrait',

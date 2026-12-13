@@ -30,7 +30,7 @@ import { adminVar } from '../../../apollo/store';
 import useAdmin from '../../hooks/useAdmin';
 import AdminBell from './AdminBell';
 import { Dashboard } from '../../types/admin/dashboard';
-import portrait from '../../../public/img/home/about-portrait.webp';
+import portrait from '../../../public/img/home/avatar.webp';
 import peaks from '../../../public/img/experience-hero-bg.webp';
 
 const EASE = [0.22, 1, 0.36, 1] as const;

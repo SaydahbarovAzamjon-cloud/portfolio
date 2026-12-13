@@ -22,7 +22,7 @@ import { GET_COMMENTS_BY_ADMIN } from '../../../../apollo/admin/query';
 import { REMOVE_COMMENT, REPLY_COMMENT, UPDATE_COMMENT_STATUS } from '../../../../apollo/admin/mutation';
 import { AdminComment, AdminComments as AdminCommentsData, CommentStatus } from '../../../types/admin/dashboard';
 import { formatDay, localize } from '../../../utils';
-import portrait from '../../../../public/img/home/about-portrait.webp';
+import portrait from '../../../../public/img/home/avatar.webp';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const PAGE = 15;

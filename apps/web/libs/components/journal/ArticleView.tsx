@@ -36,7 +36,7 @@ import { Profile } from '../../types/profile/profile';
 import { compactNumber, formatDay, localize } from '../../utils';
 import { ArticleCover } from './shared';
 import LikeBurst from '../common/LikeBurst';
-import portrait from '../../../public/img/home/about-portrait.webp';
+import portrait from '../../../public/img/home/avatar.webp';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const SOCIAL_ICONS: Partial<Record<SocialPlatform, IconType>> = {
