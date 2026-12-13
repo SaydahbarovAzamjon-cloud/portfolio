@@ -754,6 +754,50 @@
 			.stack-panel {
 				min-height: 0;
 			}
+			// ‹ and › on the card's left and right edges, halfway down (half outside, off the tool icons)
+			.panel-arrows {
+				position: absolute;
+				top: 50%;
+				left: -18px;
+				right: -18px;
+				translate: 0 -50%;
+				z-index: 2;
+				display: flex;
+				justify-content: space-between;
+				pointer-events: none;
+
+				button {
+					display: grid;
+					place-items: center;
+					width: 38px;
+					height: 38px;
+					border-radius: 50%;
+					border: 1px solid rgba(#ff8a3d, 0.45);
+					background: #2c1a11;
+					box-shadow: 0 8px 20px rgba(#5a1d05, 0.35);
+					color: $white;
+					font-size: 20px;
+					cursor: pointer;
+					pointer-events: auto;
+
+					&:active {
+						background: $accent;
+						border-color: $accent;
+					}
+				}
+			}
+			.stack-panel {
+				// the number above the title, both centred between the arrows
+				.panel-head {
+					flex-direction: column;
+					align-items: center;
+					gap: 2px;
+					text-align: center;
+				}
+				.panel-counts {
+					justify-content: center;
+				}
+			}
 			.tool-list li {
 				grid-template-columns: auto 1fr;
 

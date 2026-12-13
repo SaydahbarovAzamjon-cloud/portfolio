@@ -5,7 +5,7 @@ import { useTranslation } from 'next-i18next/pages';
 import { Stack, Box } from '@mui/material';
 import { AnimatePresence, motion, useScroll } from 'motion/react';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
-import { LuArrowUpRight, LuMousePointerClick } from 'react-icons/lu';
+import { LuArrowUpRight, LuChevronLeft, LuChevronRight, LuMousePointerClick } from 'react-icons/lu';
 import ScrollRise from '../common/ScrollRise';
 import ScrollRevealText from '../common/ScrollRevealText';
 import RichText from '../common/RichText';
@@ -123,6 +123,8 @@ const SkillsExpertise = () => {
 		return { ...item, tools };
 	});
 	const area = areas[active];
+	// phones: step to the previous / next area, wrapping around
+	const step = (by: number) => setActive((current) => (current + by + areas.length) % areas.length);
 	const projectCount = new Set(area.tools.flatMap((tool) => tool.usedIn.filter((place) => PROJECTS.includes(place))))
 		.size;
 
@@ -162,6 +164,15 @@ const SkillsExpertise = () => {
 			<Box className={'stack-panel-col'}>
 				<ScrollRise className={'stack-panel-wrap'} order={1}>
 					<Box className={'stack-panel'}>
+						{/* phones only: arrows to flip between the areas */}
+						<span className={'panel-arrows'}>
+							<button type={'button'} aria-label={t('skills.expertise.prevArea')} onClick={() => step(-1)}>
+								<LuChevronLeft />
+							</button>
+							<button type={'button'} aria-label={t('skills.expertise.nextArea')} onClick={() => step(1)}>
+								<LuChevronRight />
+							</button>
+						</span>
 						<AnimatePresence mode={'wait'} initial={false}>
 							<motion.div
 								key={area.key}

@@ -439,6 +439,8 @@
 			"projects": "projects",
 			"legendProject": "Project",
 			"legendCompany": "Company",
+			"prevArea": "Previous area",
+			"nextArea": "Next area",
 			"hint": "Hover or tap an area to see its full stack"
 		},
 		"workflow": {

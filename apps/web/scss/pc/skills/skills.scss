@@ -647,6 +647,10 @@
 		flex-direction: column;
 		gap: 12px;
 	}
+	// phone-only arrows between the areas
+	.panel-arrows {
+		display: none;
+	}
 	.stack-panel {
 		position: relative;
 		min-height: clamp(520px, 38vw, 680px);

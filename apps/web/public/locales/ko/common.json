@@ -439,6 +439,8 @@
 			"projects": "개 프로젝트",
 			"legendProject": "프로젝트",
 			"legendCompany": "회사",
+			"prevArea": "이전 분야",
+			"nextArea": "다음 분야",
 			"hint": "분야를 선택하면 전체 기술 스택을 볼 수 있습니다"
 		},
 		"workflow": {
