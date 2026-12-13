@@ -645,7 +645,7 @@
 		/* bottom: moments strip */
 		.moments {
 			display: grid;
-			grid-template-columns: clamp(120px, 9.5vw, 180px) 1fr auto;
+			grid-template-columns: clamp(120px, 9.5vw, 180px) minmax(0, 1fr);
 			align-items: center;
 			gap: clamp(16px, 2vw, 36px);
 			padding: clamp(20px, 2.6vh, 32px) $side clamp(24px, 3.4vh, 40px);
@@ -679,36 +679,44 @@
 			}
 
 			.moments-strip {
-				display: flex;
-				gap: clamp(10px, 1vw, 18px);
-				overflow-x: auto;
-				scroll-snap-type: x mandatory;
-				scrollbar-width: none;
-				-webkit-mask-image: linear-gradient(90deg, #000 88%, transparent 100%);
-				mask-image: linear-gradient(90deg, #000 88%, transparent 100%);
+				overflow: hidden;
+				// fade in and out at both ends
+				-webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 92%, transparent 100%);
+				mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 92%, transparent 100%);
 
-				&::-webkit-scrollbar {
-					display: none;
+				.moments-track {
+					display: flex;
+					width: max-content;
+					// two identical sets: sliding by half = one set, so the loop has no seam
+					animation: moments-loop 28s linear infinite;
+				}
+				&:hover .moments-track {
+					animation-play-state: paused;
+				}
+				// reduced motion: one set, scroll it by hand
+				&.still {
+					overflow-x: auto;
+					scrollbar-width: none;
+
+					.moments-track {
+						animation: none;
+					}
 				}
 
 				.moment {
 					position: relative;
-					flex: 0 0 clamp(130px, 9.3vw, 168px);
-					aspect-ratio: 166 / 100;
+					flex: 0 0 clamp(104px, 7.4vw, 140px);
+					aspect-ratio: 5 / 3;
+					// spacing as a margin (not gap) so both sets are exactly the same width
+					margin-right: clamp(10px, 0.9vw, 16px);
 					border-radius: 10px;
 					overflow: hidden;
-					scroll-snap-align: start;
-					border: 2px solid transparent;
-					transition:
-						transform 0.45s $ease,
-						border-color 0.3s $ease;
+					box-shadow: 0 8px 20px rgba(#b54a12, 0.12);
+					transition: transform 0.45s $ease;
 
 					img {
 						object-fit: cover;
 						transition: transform 0.6s $ease;
-					}
-					&.active {
-						border-color: $accent;
 					}
 					&:hover {
 						transform: translateY(-4px);
@@ -716,41 +724,6 @@
 							transform: scale(1.07);
 						}
 					}
-
-					&.empty {
-						display: flex;
-						align-items: center;
-						justify-content: center;
-						background: linear-gradient(150deg, rgba($white, 0.5) 0%, rgba($white, 0.18) 100%);
-						border: 1.5px dashed rgba($white, 0.9);
-
-						.empty-label {
-							font-size: 12px;
-							letter-spacing: 0.08em;
-							text-transform: uppercase;
-							color: rgba($black, 0.45);
-						}
-					}
-				}
-			}
-
-			.moments-next {
-				width: clamp(46px, 3.4vw, 62px);
-				height: clamp(46px, 3.4vw, 62px);
-				display: flex;
-				align-items: center;
-				justify-content: center;
-				border-radius: 50%;
-				background: rgba(#fff6ee, 0.75);
-				box-shadow: 0 10px 24px rgba(#b54a12, 0.15);
-				font-size: clamp(18px, 1.3vw, 24px);
-				color: $black;
-				transition: all 0.35s $ease;
-
-				&:hover {
-					background: $black;
-					color: $white;
-					transform: translateX(3px);
 				}
 			}
 		}
@@ -2357,5 +2330,14 @@
 		font-weight: 600;
 		white-space: nowrap;
 		color: #ffe7d4;
+	}
+}
+
+@keyframes moments-loop {
+	from {
+		transform: translateX(0);
+	}
+	to {
+		transform: translateX(-50%);
 	}
 }

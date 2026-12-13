@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+import Image, { StaticImageData } from 'next/image';
 import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next/pages';
 import { useQuery } from '@apollo/client';
@@ -8,7 +8,6 @@ import { Stack, Box } from '@mui/material';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import {
-	// LuArrowRight, // moments strip (hidden for now)
 	LuArrowUpRight,
 	LuBrain,
 	LuChartNoAxesColumnIncreasing,
@@ -24,12 +23,30 @@ import { GET_PROFILE } from '../../../apollo/user/query';
 import { localize } from '../../utils';
 import { Profile } from '../../types/profile/profile';
 import defaultPortrait from '../../../public/img/home/about-portrait.webp';
+import momentCoding from '../../../public/img/moments/coding.webp';
+import momentAutumn from '../../../public/img/moments/autumn.webp';
+import momentStudio from '../../../public/img/moments/studio.webp';
+import momentEvening from '../../../public/img/moments/evening.webp';
+import momentSunset from '../../../public/img/moments/sunset.webp';
+import momentInjeSmile from '../../../public/img/moments/inje-smile.webp';
+import momentInjeLook from '../../../public/img/moments/inje-look.webp';
+import momentInjePark from '../../../public/img/moments/inje-park.webp';
 import { sectionCount } from '../../config';
 import ScrollRise from '../common/ScrollRise';
 import ScrollRevealText from '../common/ScrollRevealText';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-// const MOMENT_SLOTS = 8; // moments strip (hidden for now)
+/** Photos shipped with the site, shown until the admin adds "moments" to the profile. */
+const DEFAULT_MOMENTS: StaticImageData[] = [
+	momentCoding,
+	momentInjeSmile,
+	momentAutumn,
+	momentStudio,
+	momentInjeLook,
+	momentSunset,
+	momentEvening,
+	momentInjePark,
+];
 
 /** Icon names an admin can choose for a focus area. */
 const ICONS: Record<string, IconType> = {
@@ -46,7 +63,6 @@ const AboutPreview = () => {
 	const { t } = useTranslation('common');
 	const reduceMotion = useReducedMotion();
 	const sectionRef = useRef<HTMLElement>(null);
-	// const stripRef = useRef<HTMLDivElement>(null); // moments strip (hidden for now)
 
 	/** APOLLO REQUESTS **/
 	const { data: getProfileData } = useQuery<{ getProfile: Profile }>(GET_PROFILE, {
@@ -69,7 +85,13 @@ const AboutPreview = () => {
 				{ icon: 'rocket', label: t('home.about.feature4') },
 			];
 	const portrait = profile?.images?.aboutPortrait;
-	// const moments = profile?.moments ?? []; // moments strip (hidden for now)
+	const name = profile?.name ?? 'Azamjon';
+	const moments: { src: string | StaticImageData; alt: string }[] = profile?.moments?.length
+		? profile.moments.map((moment) => ({
+				src: moment.image.url,
+				alt: localize(moment.caption, router.locale) || name,
+			}))
+		: DEFAULT_MOMENTS.map((src) => ({ src, alt: name }));
 
 	/** SCROLL MOTION: the photo and the floating cards move at different speeds (depth) **/
 	const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start end', 'end start'] });
@@ -80,11 +102,6 @@ const AboutPreview = () => {
 	const ballY = useTransform(scrollYProgress, [0, 1], [180 * range, -160 * range]);
 
 	/** HANDLERS **/
-	// moments strip (hidden for now)
-	// const scrollMoments = () => {
-	// 	stripRef.current?.scrollBy({ left: stripRef.current.clientWidth * 0.6, behavior: 'smooth' });
-	// };
-
 	const reveal = (delay: number, y: number = 36) => ({
 		initial: { opacity: 0, y: reduceMotion ? 0 : y },
 		whileInView: { opacity: 1, y: 0 },
@@ -215,7 +232,7 @@ const AboutPreview = () => {
 				</Stack>
 			</Stack>
 
-			{/* MOMENTS / Beyond Coding strip: hidden for now, turn back on when the photos are ready
+			{/* MOMENTS / Beyond Coding: my photos, moving round by themselves */}
 			<Stack className={'moments'}>
 				<motion.div className={'moments-title'} {...reveal(0, 20)}>
 					<span className={'eyebrow'}>{t('home.about.momentsEyebrow')}</span>
@@ -223,35 +240,30 @@ const AboutPreview = () => {
 					<span className={'underline'} />
 				</motion.div>
 
-				<Box className={'moments-strip'} ref={stripRef}>
-					{(moments.length ? moments : Array.from({ length: MOMENT_SLOTS }, () => null)).map((moment, index) => (
-						<motion.div
-							key={moment?.image.url ?? `slot-${index}`}
-							className={`moment ${index === 0 ? 'active' : ''} ${moment ? '' : 'empty'}`}
-							initial={{ opacity: 0, x: reduceMotion ? 0 : 40 }}
-							whileInView={{ opacity: 1, x: 0 }}
-							viewport={{ once: true, amount: 0.2 }}
-							transition={{ duration: 0.7, ease: EASE, delay: index * 0.06 }}
-						>
-							{moment ? (
-								<Image
-									src={moment.image.url}
-									alt={localize(moment.caption, router.locale)}
-									fill
-									sizes={'180px'}
-								/>
-							) : (
-								<span className={'empty-label'}>{t('home.about.photo')}</span>
-							)}
-						</motion.div>
-					))}
+				{/* an endless loop: the photos twice in a row, the row slides by exactly one set */}
+				<Box className={`moments-strip ${reduceMotion ? 'still' : ''}`}>
+					<span className={'moments-track'}>
+						{(reduceMotion ? [moments] : [moments, moments]).map((set, copy) =>
+							set.map((moment, index) => (
+								<span
+									key={`${copy}-${index}`}
+									className={'moment'}
+									// the second set is only there for the loop
+									aria-hidden={copy === 1 ? 'true' : undefined}
+								>
+									<Image
+										src={moment.src}
+										alt={copy === 1 ? '' : moment.alt}
+										fill
+										sizes={'150px'}
+										placeholder={typeof moment.src === 'string' ? 'empty' : 'blur'}
+									/>
+								</span>
+							)),
+						)}
+					</span>
 				</Box>
-
-				<button type={'button'} className={'moments-next'} aria-label={t('home.about.next')} onClick={scrollMoments}>
-					<LuArrowRight />
-				</button>
 			</Stack>
-			*/}
 		</Stack>
 	);
 };
