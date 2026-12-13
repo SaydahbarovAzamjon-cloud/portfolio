@@ -8,7 +8,10 @@ export default function Document(props: DocumentProps & DocumentHeadTagsProps) {
 				<DocumentHeadTags {...props} />
 				<meta name={'robots'} content={'index,follow'} />
 				<meta name={'theme-color'} content={'#ff3d00'} />
-				<link rel={'icon'} type={'image/svg+xml'} href={'/favicon.svg'} />
+				{/* my photo in the browser tab (round), and on phone home screens */}
+				<link rel={'icon'} href={'/favicon.ico'} sizes={'any'} />
+				<link rel={'icon'} type={'image/png'} sizes={'192x192'} href={'/icon-192.png'} />
+				<link rel={'apple-touch-icon'} href={'/apple-touch-icon.png'} />
 				{/* the opening intro plays once per visit: hide it before the first paint when already seen */}
 				<script
 					dangerouslySetInnerHTML={{
