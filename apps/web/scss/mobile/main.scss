@@ -1081,7 +1081,12 @@
 		}
 
 		#footer .footer-container {
-			padding-top: 72px;
+			// the text ends above the dunes (they were 16% of a very tall footer here)
+			padding: 72px 0 150px;
+
+			.footer-dunes {
+				height: 130px;
+			}
 
 			// the orange arcs go behind the light panel: they no longer cross the text
 			.footer-arcs,
@@ -1113,6 +1118,19 @@
 			}
 
 			.bottom {
+				gap: 16px;
+
+				// one sentence: "Built with ♥ using Next.js, ..."
+				.built {
+					display: block;
+					line-height: 1.5;
+
+					.heart {
+						display: inline;
+						vertical-align: -2px;
+						margin: 0 2px;
+					}
+				}
 				.right {
 					width: 100%;
 					justify-content: space-between;
