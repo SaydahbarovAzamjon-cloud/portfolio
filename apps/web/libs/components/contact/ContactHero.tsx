@@ -144,6 +144,8 @@ const ContactHero = () => {
 							</circle>
 						)}
 					</svg>
+					{/* a few strokes by the head (phones only) */}
+					<span className={'visual-strokes'} />
 					<motion.span
 						className={'visual-person'}
 						initial={{ opacity: 0, y: reduceMotion ? 0 : 40 }}
