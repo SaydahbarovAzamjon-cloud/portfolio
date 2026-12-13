@@ -1239,6 +1239,11 @@
 			}
 		}
 
+		// skills cards: two rows of tools on phones
+		.skills-preview .stack-card .tiles .tile:nth-child(n + 4) {
+			display: flex;
+		}
+
 		// about: one column that never grows past the screen; moments under their title
 		.about-preview {
 			.about-main {

@@ -1368,6 +1368,11 @@
 				gap: clamp(8px, 0.8vw, 16px);
 				margin-top: clamp(12px, 1vw, 18px);
 
+				// one row on desktop (phones show up to two)
+				.tile:nth-child(n + 4) {
+					display: none;
+				}
+
 				.tile {
 					display: flex;
 					flex-direction: column;

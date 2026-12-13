@@ -32,7 +32,8 @@ import ScrollRevealText from '../common/ScrollRevealText';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const CARD_LIMIT = 4;
-const TILE_LIMIT = 3;
+/** tiles per card: 3 on desktop, up to 6 on phones (CSS hides the rest on desktop) */
+const TILE_LIMIT = 6;
 
 /** Icon names an admin can choose for a skill category. */
 const CATEGORY_ICONS: Record<string, IconType> = {
@@ -273,10 +274,17 @@ const SkillsPreview = () => {
 				{/* middle: one card per stack */}
 				<Box className={'skills-grid'}>
 					{categories.slice(0, CARD_LIMIT).map((category, index) => {
-						const Icon = CATEGORY_ICONS[category.icon] ?? LuSparkles;
+						// the CV text and icon for this category when the database leaves them empty
+						const known = FALLBACK_CATEGORIES.find((item) => item.key === category.key);
+						const Icon = CATEGORY_ICONS[category.icon] ?? CATEGORY_ICONS[known?.icon ?? ''] ?? LuSparkles;
+						const description =
+							localize(category.description, router.locale) || localize(known?.description, router.locale);
 						const skills = [...(category.skills ?? [])].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
-						const featured = skills.filter((skill) => skill.featured);
-						const tiles = (featured.length ? featured : skills).slice(0, TILE_LIMIT);
+						// featured first, then the rest: a card never shows a single lonely tile
+						const tiles = [
+							...skills.filter((skill) => skill.featured),
+							...skills.filter((skill) => !skill.featured),
+						].slice(0, TILE_LIMIT);
 						return (
 							<motion.article
 								key={category._id}
@@ -301,7 +309,7 @@ const SkillsPreview = () => {
 										<LuArrowRight />
 									</span>
 								</Stack>
-								<p className={'description'}>{localize(category.description, router.locale)}</p>
+								{description && <p className={'description'}>{description}</p>}
 								<Box className={'tiles'}>
 									{tiles.map((skill, tileIndex) => {
 										const brand = getSkillBrand(skill.icon, skill.slug || skill.name);
