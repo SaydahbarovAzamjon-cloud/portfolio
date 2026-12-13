@@ -1407,10 +1407,16 @@
 
 		.hero-section {
 			height: auto;
-			// a magazine cover: the photo on top, the name across its chest, the rest on a clean background
+			// a centred poster: photo on an orange sun, the name across its waist, then motto, line and buttons
 			min-height: 0;
 			max-height: none;
-			padding: 0 0 36px;
+			padding: 0 0 40px;
+
+			.hero-bg {
+				background:
+					radial-gradient(70% 40% at 50% 20%, rgba(#ffd2b0, 0.8) 0%, rgba(#ffd2b0, 0) 70%),
+					linear-gradient(180deg, #fde9da 0%, #fbdcc4 60%, #f9cfae 100%);
+			}
 
 			.hero-arc,
 			.hero-arc-dot,
@@ -1420,89 +1426,227 @@
 				display: none;
 			}
 
+			// the sun sits behind the photo, the orbit and labels in front of it
+			.hero-sun,
+			.hero-deco {
+				display: block;
+				position: absolute;
+				top: 64px;
+				left: 0;
+				right: 0;
+				height: 380px;
+				pointer-events: none;
+			}
+			.hero-sun {
+				z-index: -1;
+				translate: 0 0;
+
+				.deco-blob {
+					position: absolute;
+					left: 50%;
+					top: 44px;
+					width: min(78vw, 340px);
+					aspect-ratio: 1;
+					translate: -42% 0;
+					border-radius: 50%;
+					background: radial-gradient(circle at 40% 35%, #ffb27a 0%, #ff8a3d 55%, #ff7424 100%);
+					-webkit-mask-image: linear-gradient(180deg, #000 60%, transparent 100%);
+					mask-image: linear-gradient(180deg, #000 60%, transparent 100%);
+				}
+				.deco-strokes {
+					position: absolute;
+					left: 7%;
+					top: 64px;
+					width: 40px;
+					height: 40px;
+					scale: -1 1;
+					background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cg stroke='%23ff5a1f' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 4 L8 14'/%3E%3Cpath d='M20 6 L14 15'/%3E%3Cpath d='M30 18 L20 21'/%3E%3C/g%3E%3C/svg%3E")
+						no-repeat center / contain;
+				}
+			}
+			.hero-deco {
+				z-index: 1;
+
+				.deco-orbit {
+					position: absolute;
+					left: 4%;
+					top: 140px;
+					width: 92%;
+					height: 200px;
+					overflow: visible;
+
+					path {
+						fill: none;
+						stroke: $accent;
+						stroke-width: 1.5;
+						vector-effect: non-scaling-stroke;
+					}
+				}
+				.deco-dot {
+					position: absolute;
+					right: 18%;
+					top: 270px;
+					width: 18px;
+					height: 18px;
+					border-radius: 50%;
+					background: $accent;
+					box-shadow: 0 0 0 5px rgba($accent, 0.18);
+				}
+				.deco-chip {
+					position: absolute;
+					display: inline-flex;
+					align-items: center;
+					gap: 10px;
+					padding: 10px 16px;
+					border-radius: 999px;
+					background: rgba(#fff8f2, 0.85);
+					backdrop-filter: blur(8px);
+					box-shadow: 0 10px 24px rgba(#5a1d05, 0.12);
+					font-size: 14px;
+					font-weight: 600;
+					color: $black;
+
+					svg {
+						color: $accent;
+						font-size: 18px;
+					}
+				}
+				.chip-fullstack {
+					right: 6%;
+					top: 120px;
+				}
+				.chip-ai {
+					left: 6%;
+					top: 210px;
+				}
+			}
+
 			.hero-content {
 				position: relative;
 				inset: auto;
 				order: 1;
 
 				.container {
-					// the name lands on the lower part of the photo
-					padding-top: calc(min(56svh, 500px) - 50vw);
+					// the name lands on the photo's waist
+					padding-top: 360px;
+					align-items: center;
+					text-align: center;
 				}
 				.hero-name {
-					// AZAMJON across the screen, no wider
-					font-size: clamp(64px, 21vw, 150px);
-					margin: 0 0 0.04em;
+					// AZAMJON, heavy and slanted, with a brush stroke under its end
+					position: relative;
+					justify-content: center;
+					font-size: clamp(60px, 19vw, 140px);
+					margin: 0 0 0.12em;
+
+					// motion owns the heading's transform (scroll drift), so slant each letter instead
+					.letter-mask {
+						transform: skewX(-10deg);
+					}
+
+					&::after {
+						content: '';
+						position: absolute;
+						right: 2%;
+						bottom: -0.12em;
+						width: 48%;
+						height: 0.16em;
+						background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' preserveAspectRatio='none'%3E%3Cpath d='M4 12 C 60 4, 130 2, 196 6' fill='none' stroke='%23ff5a1f' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E")
+							no-repeat center / 100% 100%;
+					}
 				}
-				// the role reads under the name, not over the photo
+				// the roles between two thin lines
 				.eyebrow {
 					order: 1;
-					flex-wrap: wrap;
+					justify-content: center;
 					gap: 8px;
-					margin: 4px 0 10px;
+					margin: 6px 0 14px;
 					font-size: 12px;
+					letter-spacing: 0.14em;
+
+					&::before,
+					&::after {
+						content: '';
+						width: 32px;
+						height: 1px;
+						background: currentColor;
+						opacity: 0.6;
+						margin: 0 6px;
+					}
 				}
-				// name, role, line, where I am, then the buttons
+				.hero-motto {
+					order: 2;
+					display: flex;
+					flex-direction: column;
+					margin: 0 0 14px;
+					font-size: clamp(26px, 7.6vw, 40px);
+					font-weight: 800;
+					font-style: italic;
+					line-height: 1.12;
+					letter-spacing: -0.01em;
+					color: $black;
+
+					.accent {
+						color: $accent;
+					}
+				}
 				.tagline,
 				.based-in {
-					order: 2;
-				}
-				.buttons {
 					order: 3;
 				}
+				.buttons {
+					order: 4;
+				}
 				.tagline {
-					font-size: 17px;
+					max-width: 320px;
+					font-size: 16px;
 					line-height: 1.45;
 				}
+				// two buttons side by side
 				.buttons {
-					flex-direction: column;
-					align-self: stretch;
-					gap: 12px;
-					margin-top: 24px;
+					flex-direction: row;
+					justify-content: center;
+					gap: 10px;
+					margin-top: 22px;
 
 					.button {
+						flex: 1 1 0;
 						justify-content: center;
-						height: 54px;
-						padding: 0 24px;
-						font-size: 16px;
+						gap: 8px;
+						height: 52px;
+						padding: 0 12px;
+						font-size: 14px;
+						white-space: nowrap;
+
+						svg {
+							flex-shrink: 0;
+							width: 16px;
+							height: 16px;
+						}
 					}
 				}
 				// the About card says where I am; no need twice on a small screen
 				.based-in {
 					display: none;
 				}
-				// (kept for when it comes back) one line: "Based in Busan, South Korea"
-				.based-in {
-					align-items: center;
-					margin: 16px 0 0;
-					font-size: 14px;
-
-					br {
-						display: none;
-					}
-					.pin {
-						height: 22px;
-						margin-top: 6px;
-					}
-				}
 			}
 
-			// the photo behind, under the navbar; its lower part melts into the background
+			// the photo over the sun, cut at the waist and melting into the background
 			.hero-portrait {
 				top: 64px;
 				left: 0;
 				bottom: auto;
 				width: 100%;
-				height: min(56svh, 500px);
-				-webkit-mask-image: linear-gradient(180deg, #000 40%, transparent 80%);
-				mask-image: linear-gradient(180deg, #000 40%, transparent 80%);
+				height: 420px;
+				-webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 92%);
+				mask-image: linear-gradient(180deg, #000 62%, transparent 92%);
 
 				.portrait-inner {
 					align-items: flex-start;
 
 					img {
-						height: 100%;
-						max-width: 100%;
+						height: 640px;
+						max-width: none;
 						object-position: top center;
 					}
 				}

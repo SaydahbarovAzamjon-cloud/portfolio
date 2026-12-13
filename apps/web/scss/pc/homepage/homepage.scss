@@ -78,6 +78,13 @@
 			}
 		}
 
+		// phone-only decoration and motto
+		.hero-sun,
+		.hero-deco,
+		.hero-content .hero-motto {
+			display: none;
+		}
+
 		.hero-arc {
 			position: absolute;
 			inset: 0;

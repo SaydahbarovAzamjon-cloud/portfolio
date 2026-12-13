@@ -47,7 +47,9 @@
 			"eyebrow2": "AI Engineer",
 			"orbit1": "Full-Stack Web",
 			"orbit2": "AI & Computer Vision",
-			"orbit3": "DevOps & Deployment"
+			"orbit3": "DevOps & Deployment",
+			"chipFullStack": "Full-Stack",
+			"chipAi": "AI Engineer"
 		},
 		"about": {
 			"eyebrow": "About me",

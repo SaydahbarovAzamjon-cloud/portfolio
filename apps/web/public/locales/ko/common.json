@@ -47,7 +47,9 @@
 			"eyebrow2": "AI 엔지니어",
 			"orbit1": "풀스택 웹",
 			"orbit2": "AI & 컴퓨터 비전",
-			"orbit3": "DevOps & 배포"
+			"orbit3": "DevOps & 배포",
+			"chipFullStack": "풀스택",
+			"chipAi": "AI 엔지니어"
 		},
 		"about": {
 			"eyebrow": "소개",

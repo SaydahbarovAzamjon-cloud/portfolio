@@ -8,6 +8,7 @@ import { Stack, Box } from '@mui/material';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { HiArrowUpRight, HiArrowDown } from 'react-icons/hi2';
+import { LuCodeXml, LuCpu } from 'react-icons/lu';
 import LiquidText from '../common/LiquidText';
 import { GET_PROFILE } from '../../../apollo/user/query';
 import { localize } from '../../utils';
@@ -73,6 +74,26 @@ const HeroSection = () => {
 	return (
 		<Stack component={'section'} ref={sectionRef} className={'hero-section'}>
 			<motion.div className={'hero-bg'} style={{ scale: bgScale }} />
+
+			{/* phones only: an orange sun behind the photo, an orbit with a dot and two labels */}
+			<motion.div className={'hero-sun'} {...rise(0.2)} aria-hidden={'true'}>
+				<span className={'deco-blob'} />
+				<span className={'deco-strokes'} />
+			</motion.div>
+			<motion.div className={'hero-deco'} {...rise(0.3)} aria-hidden={'true'}>
+				<svg className={'deco-orbit'} viewBox={'0 0 400 200'} preserveAspectRatio={'none'}>
+					<path d={'M 20 190 C -20 120, 120 40, 260 30 C 380 20, 420 90, 330 150'} />
+				</svg>
+				<span className={'deco-dot'} />
+				<span className={'deco-chip chip-fullstack'}>
+					<LuCodeXml />
+					{t('home.hero.chipFullStack')}
+				</span>
+				<span className={'deco-chip chip-ai'}>
+					<LuCpu />
+					{t('home.hero.chipAi')}
+				</span>
+			</motion.div>
 
 			<motion.div className={'hero-portrait'} style={{ y: portraitY }}>
 				<motion.div
@@ -166,6 +187,12 @@ const HeroSection = () => {
 						{/* the cursor drags the letters like a liquid, once they have landed */}
 						<LiquidText targetRef={nameRef} delay={1000 + name.length * 60 + 400} />
 					</motion.h1>
+
+					{/* phones only: the motto from the About page */}
+					<motion.p className={'hero-motto'} {...rise(0.6)}>
+						<span>{t('about.who.title1')}</span>
+						<span className={'accent'}>{t('about.who.title2')}</span>
+					</motion.p>
 
 					<motion.p className={'tagline'} {...rise(0.7)}>
 						{tagline}
