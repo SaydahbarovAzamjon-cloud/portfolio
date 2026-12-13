@@ -1109,3 +1109,177 @@
 		}
 	}
 }
+
+/** HOME HERO + NAVBAR on phones: text first, the photo under it (no overlap), no side labels **/
+@media (max-width: $mobile) {
+	#pc-wrap {
+		#top .navbar .navbar-main {
+			// the clock alone: "Busan, South Korea" crowded the bar (the hero says it again)
+			.local-time {
+				.country,
+				.divider {
+					display: none;
+				}
+			}
+			.menu-button {
+				width: 44px;
+				height: 44px;
+				align-items: center;
+				justify-content: center;
+				border-radius: 50%;
+
+				svg {
+					width: 26px;
+					height: 26px;
+				}
+			}
+		}
+
+		.hero-section {
+			height: auto;
+			// a magazine cover: the photo on top, the name across its chest, the rest on a clean background
+			min-height: 0;
+			max-height: none;
+			padding: 0 0 36px;
+
+			.hero-arc,
+			.hero-arc-dot,
+			.hero-orbit,
+			.scroll-hint,
+			.section-counter {
+				display: none;
+			}
+
+			.hero-content {
+				position: relative;
+				inset: auto;
+				order: 1;
+
+				.container {
+					// the name lands on the lower part of the photo
+					padding-top: calc(min(56svh, 500px) - 50vw);
+				}
+				.hero-name {
+					// AZAMJON across the screen, no wider
+					font-size: clamp(64px, 21vw, 150px);
+					margin: 0 0 0.04em;
+				}
+				// the role reads under the name, not over the photo
+				.eyebrow {
+					order: 1;
+					flex-wrap: wrap;
+					gap: 8px;
+					margin: 4px 0 10px;
+					font-size: 12px;
+				}
+				// name, role, line, where I am, then the buttons
+				.tagline,
+				.based-in {
+					order: 2;
+				}
+				.buttons {
+					order: 3;
+				}
+				.tagline {
+					font-size: 17px;
+					line-height: 1.45;
+				}
+				.buttons {
+					flex-direction: column;
+					align-self: stretch;
+					gap: 12px;
+					margin-top: 24px;
+
+					.button {
+						justify-content: center;
+						height: 54px;
+						padding: 0 24px;
+						font-size: 16px;
+					}
+				}
+				// the About card says where I am; no need twice on a small screen
+				.based-in {
+					display: none;
+				}
+				// (kept for when it comes back) one line: "Based in Busan, South Korea"
+				.based-in {
+					align-items: center;
+					margin: 16px 0 0;
+					font-size: 14px;
+
+					br {
+						display: none;
+					}
+					.pin {
+						height: 22px;
+						margin-top: 6px;
+					}
+				}
+			}
+
+			// the photo behind, under the navbar; its lower part melts into the background
+			.hero-portrait {
+				top: 64px;
+				left: 0;
+				bottom: auto;
+				width: 100%;
+				height: min(56svh, 500px);
+				-webkit-mask-image: linear-gradient(180deg, #000 40%, transparent 80%);
+				mask-image: linear-gradient(180deg, #000 40%, transparent 80%);
+
+				.portrait-inner {
+					align-items: flex-start;
+
+					img {
+						height: 100%;
+						max-width: 100%;
+						object-position: top center;
+					}
+				}
+			}
+		}
+
+		// about: one column that never grows past the screen; moments under their title
+		.about-preview {
+			.about-main {
+				grid-template-columns: minmax(0, 1fr);
+			}
+			.about-visual {
+				padding: 0 4% 0 6%;
+
+				// smaller, on the card's top edge: off the face
+				.based-chip {
+					top: -11%;
+					right: 0;
+					gap: 8px;
+					padding: 8px 10px 8px 12px;
+					font-size: 12px;
+					border-radius: 14px;
+
+					.mini-arrow {
+						width: 24px;
+						height: 24px;
+						margin-left: 4px;
+					}
+				}
+			}
+			.about-content .buttons {
+				flex-direction: column;
+				align-items: stretch;
+				gap: 12px;
+
+				.button {
+					justify-content: center;
+				}
+			}
+			.moments {
+				grid-template-columns: minmax(0, 1fr);
+				gap: 14px;
+
+				.moments-title strong {
+					max-width: none;
+				}
+			}
+		}
+	}
+}

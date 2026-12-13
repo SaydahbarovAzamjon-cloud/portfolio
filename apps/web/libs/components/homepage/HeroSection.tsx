@@ -92,7 +92,13 @@ const HeroSection = () => {
 							blurDataURL={portrait.blurDataUrl ?? undefined}
 						/>
 					) : (
-						<Image src={defaultPortrait} alt={name} priority placeholder={'blur'} sizes={'40vw'} />
+						<Image
+							src={defaultPortrait}
+							alt={name}
+							priority
+							placeholder={'blur'}
+							sizes={'(max-width: 768px) 80vw, 40vw'}
+						/>
 					)}
 				</motion.div>
 			</motion.div>
@@ -180,8 +186,8 @@ const HeroSection = () => {
 						<span className={'pin'} />
 						<span>
 							{t('home.hero.basedIn')}
-							<br />
-							{place}
+							{/* two lines on desktop, one on phones (the break is hidden there) */}
+							<br /> {place}
 						</span>
 					</motion.div>
 				</Stack>
