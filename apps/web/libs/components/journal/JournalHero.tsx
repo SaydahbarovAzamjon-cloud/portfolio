@@ -3,7 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next/pages';
-import { Stack, Box } from '@mui/material';
+import { Stack, Box, useMediaQuery } from '@mui/material';
 import { useQuery } from '@apollo/client';
 import { motion } from 'motion/react';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
@@ -16,6 +16,7 @@ import {
 	LuFlame,
 	LuHeart,
 	LuMessageSquare,
+	LuPointer,
 } from 'react-icons/lu';
 import { GET_ARTICLES } from '../../../apollo/user/query';
 import { pageCount } from '../../config';
@@ -34,6 +35,13 @@ const FAN = [
 	{ rotate: 5, x: 290, y: 40 },
 	{ rotate: 12, x: 420, y: 90 },
 ];
+/** Phones: the front card in the middle, one card peeking out on each side (the fourth is hidden). */
+const FAN_PHONE = [
+	{ rotate: 0, x: 0, y: 0 },
+	{ rotate: -8, x: -62, y: 22 },
+	{ rotate: 8, x: 62, y: 22 },
+	{ rotate: 0, x: 0, y: 30 },
+];
 
 interface JournalHeroProps {
 	stats?: JournalStats;
@@ -45,6 +53,8 @@ const JournalHero = ({ stats, onCategory }: JournalHeroProps) => {
 	const { t } = useTranslation('common');
 	const { locale } = useRouter();
 	const reduceMotion = useReducedMotion();
+	const isPhone = useMediaQuery('(max-width: 768px)');
+	const fan = isPhone ? FAN_PHONE : FAN;
 	// real numbers only: the row stays hidden until something is published
 	const numbers = stats?.totalArticles
 		? [
@@ -139,7 +149,7 @@ const JournalHero = ({ stats, onCategory }: JournalHeroProps) => {
 						.reverse()
 						.map(({ key, index }) => {
 							const Icon = CATEGORIES.find((item) => item.key === key)?.icon ?? LuFeather;
-							const place = FAN[index];
+							const place = fan[index];
 							const isFront = index === 0;
 							return (
 								<motion.div
@@ -217,6 +227,11 @@ const JournalHero = ({ stats, onCategory }: JournalHeroProps) => {
 								</motion.div>
 							);
 						})}
+					{/* phones: says the cards behind can be tapped */}
+					<span className={'fan-hint'}>
+						<LuPointer />
+						{t('journal.fanHint')}
+					</span>
 				</Box>
 			</Box>
 		</Stack>

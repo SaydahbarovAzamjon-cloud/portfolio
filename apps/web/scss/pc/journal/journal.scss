@@ -89,6 +89,10 @@
 	}
 
 	// four tilted cards fanned out to the right
+	// phone-only hint under the fanned cards
+	.fan-hint {
+		display: none;
+	}
 	.journal-fan {
 		position: relative;
 		height: clamp(380px, 27vw, 500px);

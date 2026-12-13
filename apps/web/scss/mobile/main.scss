@@ -593,20 +593,53 @@
 			.topic-card {
 				min-height: 380px;
 			}
-			// on a phone only the front card and two behind it, closer together
+			// on a phone: the front card centred, one card peeking out on each side (positions in FAN_PHONE)
 			.journal-fan {
-				height: 380px;
+				height: 360px;
+				margin-top: 12px;
 			}
 			.fan-card {
+				top: 0;
+				left: 50%;
 				width: 250px;
+				translate: -50% 0;
 			}
 			.fan-card:nth-child(1) {
 				display: none;
 			}
+			// shorter than the front card, so only their sides peek out
 			.fan-card:not(.front) {
-				width: 200px;
-				height: 290px;
-				translate: -35% 0;
+				top: 20px;
+				width: 220px;
+				height: 250px;
+				// a slow nudge that says "tap me"
+				animation: fan-nudge 2.6s ease-in-out infinite;
+
+				// dimmer and softer than the front card
+				.fan-cover {
+					filter: blur(1.5px) brightness(0.8) saturate(0.85);
+				}
+			}
+			.fan-card:not(.front):nth-child(3) {
+				animation-delay: -1.3s;
+			}
+			.fan-hint {
+				position: absolute;
+				left: 0;
+				right: 0;
+				bottom: 0;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				gap: 8px;
+				font-size: 13px;
+				color: #6b5547;
+
+				svg {
+					color: $accent;
+					font-size: 16px;
+					animation: fan-tap 1.6s ease-in-out infinite;
+				}
 			}
 			.journal-featured .featured-body > * {
 				max-width: none;
@@ -1898,5 +1931,25 @@
 	}
 	50% {
 		height: 20px;
+	}
+}
+
+// journal fan on phones: the cards behind sway a little, the hint's finger taps
+@keyframes fan-nudge {
+	0%,
+	100% {
+		margin-top: 0;
+	}
+	50% {
+		margin-top: -6px;
+	}
+}
+@keyframes fan-tap {
+	0%,
+	100% {
+		transform: translateY(0) scale(1);
+	}
+	50% {
+		transform: translateY(2px) scale(0.88);
 	}
 }
