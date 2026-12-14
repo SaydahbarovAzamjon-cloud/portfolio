@@ -290,8 +290,8 @@ export const UPDATE_PROFILE = gql`
  *************************/
 
 export const REMOVE_UPLOAD = gql`
-	mutation RemoveUploadByAdmin($uploadId: String!) {
-		removeUploadByAdmin(uploadId: $uploadId) {
+	mutation RemoveUploadByAdmin($uploadId: String!, $detach: Boolean) {
+		removeUploadByAdmin(uploadId: $uploadId, detach: $detach) {
 			message
 		}
 	}

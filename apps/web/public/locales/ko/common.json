@@ -1566,6 +1566,8 @@
 			"copy": "링크 복사",
 			"remove": "삭제",
 			"sure": "삭제할까요?",
+			"sureProfile": "프로필에서도 삭제할까요?",
+			"removeFromProfile": "프로필에서 사용 중입니다. 삭제하면 프로필에서도 빠집니다.",
 			"removed": "파일을 삭제했습니다.",
 			"removeFailed": "파일을 삭제하지 못했습니다.",
 			"empty": "아직 파일이 없습니다.",

@@ -1577,6 +1577,8 @@
 			"copy": "Copy link",
 			"remove": "Delete",
 			"sure": "Sure?",
+			"sureProfile": "Delete here and from Profile?",
+			"removeFromProfile": "Used in Profile. Deleting also removes it from there.",
 			"removed": "File deleted.",
 			"removeFailed": "The file could not be deleted.",
 			"empty": "No files here yet.",

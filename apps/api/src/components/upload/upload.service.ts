@@ -131,8 +131,15 @@ export class UploadService {
     return result;
   }
 
-  /** Deletes the file from disk and its info. */
-  public async removeUploadByAdmin(uploadId: string): Promise<UploadResult> {
+  /**
+   * Deletes the file from disk and its info.
+   * detach = true: a file used only by the Profile is first taken off the Profile (CV/portfolio
+   * download, portrait, moment), then deleted. Files used anywhere else are still kept.
+   */
+  public async removeUploadByAdmin(
+    uploadId: string,
+    detach = false,
+  ): Promise<UploadResult> {
     if (!isValidObjectId(uploadId)) {
       throw new BadRequestException(Message.BAD_REQUEST);
     }
@@ -140,9 +147,12 @@ export class UploadService {
     // a file the site still shows is kept (the page would lose its picture)
     const target = await this.uploadModel.findById(uploadId).lean().exec();
     if (!target) throw new NotFoundException(Message.NO_DATA_FOUND);
-    if (this.usedIn(target.path, await this.findOwners()).length) {
+    const used = this.usedIn(target.path, await this.findOwners());
+    const onlyProfile = used.every((place) => place === 'Profile');
+    if (used.length && !(detach && onlyProfile)) {
       throw new ConflictException(Message.FILE_IN_USE);
     }
+    if (used.length) await this.detachFromProfile(target.path);
 
     const result = await this.uploadModel
       .findByIdAndDelete(uploadId)
@@ -163,6 +173,38 @@ export class UploadService {
   }
 
   /*** HELPERS ***/
+
+  /** Takes a file off every Profile slot that points at it. */
+  private async detachFromProfile(path: string): Promise<void> {
+    const profile = await this.profileModel.findOne().lean().exec();
+    if (!profile) return;
+    const record = profile as Record<string, unknown>;
+    const points = (value: unknown) =>
+      typeof (value as { url?: string } | undefined)?.url === 'string' &&
+      (value as { url: string }).url.includes(path);
+
+    const unset: Record<string, ''> = {};
+    for (const group of ['resume', 'portfolio', 'images']) {
+      const slots = (record[group] ?? {}) as Record<string, unknown>;
+      for (const [key, value] of Object.entries(slots)) {
+        if (points(value)) unset[`${group}.${key}`] = '';
+      }
+    }
+    const moments = (record.moments ?? []) as { image?: unknown }[];
+    const keptMoments = moments.filter((moment) => !points(moment.image));
+
+    await this.profileModel
+      .updateOne(
+        { _id: (profile as { _id: unknown })._id },
+        {
+          ...(Object.keys(unset).length ? { $unset: unset } : {}),
+          ...(keptMoments.length !== moments.length
+            ? { $set: { moments: keptMoments } }
+            : {}),
+        },
+      )
+      .exec();
+  }
 
   /**
    * Every document that can hold a file link, as text with a readable label.

@@ -82,12 +82,19 @@ const AdminMedia = () => {
 		other: useCount('OTHER'),
 	};
 	const [removeUpload, { loading: removing }] = useMutation(REMOVE_UPLOAD, {
-		refetchQueries: [GET_UPLOADS_BY_ADMIN],
+		// the profile may lose a file too (CV, portfolio, portrait), so read it again
+		refetchQueries: [GET_UPLOADS_BY_ADMIN, 'GetProfile'],
 	});
 
 	const files = data?.getUploadsByAdmin.list ?? [];
 	const total = data?.getUploadsByAdmin.metaCounter?.[0]?.total ?? 0;
 	const pages = Math.max(1, Math.ceil(total / PAGE));
+
+	// used by the Profile alone: it can be deleted from both places at once
+	const onlyProfile = (file: MediaFile) => {
+		const used = file.usedIn ?? [];
+		return used.length > 0 && used.every((place) => place === 'Profile');
+	};
 
 	/** HANDLERS **/
 	const copyLink = async (file: MediaFile) => {
@@ -104,7 +111,9 @@ const AdminMedia = () => {
 		}
 		setConfirming('');
 		try {
-			await removeUpload({ variables: { uploadId: file._id } });
+			// a file used only by the Profile is taken off it too, then deleted
+			const detach = onlyProfile(file);
+			await removeUpload({ variables: { uploadId: file._id, detach } });
 			setNotice({ kind: 'ok', text: t('admin.media.removed') });
 		} catch (err) {
 			setNotice({ kind: 'error', text: err instanceof Error ? err.message : t('admin.media.removeFailed') });
@@ -202,12 +211,16 @@ const AdminMedia = () => {
 						className={`danger ${confirming === file._id ? 'confirm' : ''}`}
 						onClick={() => remove(file)}
 						onBlur={() => setConfirming('')}
-						disabled={!!used.length || removing}
-						title={used.length ? t('admin.media.inUse') : undefined}
+						disabled={(!!used.length && !onlyProfile(file)) || removing}
+						title={
+							onlyProfile(file) ? t('admin.media.removeFromProfile') : used.length ? t('admin.media.inUse') : undefined
+						}
 						aria-label={t('admin.media.remove')}
 					>
 						<LuTrash2 />
-						{confirming === file._id && <em>{t('admin.media.sure')}</em>}
+						{confirming === file._id && (
+							<em>{onlyProfile(file) ? t('admin.media.sureProfile') : t('admin.media.sure')}</em>
+						)}
 					</button>
 				</span>
 			</motion.li>

@@ -706,7 +706,7 @@ type Mutation {
   removeProjectByAdmin(projectId: String!): ProjectResult!
   removeSkillByAdmin(skillId: String!): SkillResult!
   removeSkillCategoryByAdmin(categoryId: String!): SkillCategoryResult!
-  removeUploadByAdmin(uploadId: String!): UploadResult!
+  removeUploadByAdmin(detach: Boolean, uploadId: String!): UploadResult!
   replyCommentByAdmin(input: CommentReplyInput!): CommentResult!
   requestPasswordCodeByAdmin: MessageResult!
   sendContactMessage(input: ContactInput!): ContactSendResult!

@@ -28,7 +28,9 @@ export class UploadResolver {
   @Mutation(() => UploadResult)
   public async removeUploadByAdmin(
     @Args('uploadId') uploadId: string,
+    /** true: a file used only by the Profile is taken off it first, then deleted */
+    @Args('detach', { nullable: true }) detach?: boolean,
   ): Promise<UploadResult> {
-    return await this.uploadService.removeUploadByAdmin(uploadId);
+    return await this.uploadService.removeUploadByAdmin(uploadId, detach);
   }
 }
