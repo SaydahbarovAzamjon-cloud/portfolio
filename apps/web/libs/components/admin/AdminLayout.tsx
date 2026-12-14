@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -63,6 +63,17 @@ const AdminLayout = ({ page, children }: AdminLayoutProps) => {
 	const client = useApolloClient();
 	const reduceMotion = useReducedMotion();
 	const { admin, checking } = useAdmin();
+	const menuRef = useRef<HTMLElement>(null);
+
+	/** LIFECYCLES **/
+	// phones: the menu is a sideways strip, so slide the open page's tab into the middle of it
+	useEffect(() => {
+		const menu = menuRef.current;
+		const tab = menu?.querySelector<HTMLElement>('.menu-item.active');
+		if (!menu || !tab || menu.scrollWidth <= menu.clientWidth) return;
+		const offset = tab.getBoundingClientRect().left - menu.getBoundingClientRect().left + menu.scrollLeft;
+		menu.scrollTo({ left: offset - (menu.clientWidth - tab.offsetWidth) / 2, behavior: 'smooth' });
+	}, [page, admin, checking]);
 
 	/** APOLLO REQUESTS **/
 	// the bell counts what needs attention (cache shared with the overview)
@@ -120,7 +131,7 @@ const AdminLayout = ({ page, children }: AdminLayoutProps) => {
 							</strong>
 							<small>{t('admin.brand')}</small>
 						</Link>
-						<nav className={'sidebar-menu'}>
+						<nav className={'sidebar-menu'} ref={menuRef}>
 							{MENU.map((item) => {
 								const Icon = item.icon;
 								const active = item.key === page;
