@@ -6,6 +6,7 @@ import { CommentModule } from './comment/comment.module';
 import { ContactModule } from './contact/contact.module';
 import { EducationModule } from './education/education.module';
 import { ExperienceModule } from './experience/experience.module';
+import { GeoModule } from './geo/geo.module';
 import { HealthModule } from './health/health.module';
 import { LinkedInModule } from './linkedin/linkedin.module';
 import { ProfileModule } from './profile/profile.module';
@@ -19,6 +20,7 @@ import { VisitorModule } from './visitor/visitor.module';
 @Module({
   imports: [
     HealthModule,
+    GeoModule,
     AuthModule,
     UserModule,
     ProfileModule,

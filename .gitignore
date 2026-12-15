@@ -25,6 +25,7 @@ node_modules/
 # nestjs
 apps/api/dist
 apps/api/uploads
+apps/api/geo-data
 
 # misc
 .DS_Store

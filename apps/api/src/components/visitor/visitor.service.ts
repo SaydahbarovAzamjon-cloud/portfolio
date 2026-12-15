@@ -26,6 +26,7 @@ interface VisitorDoc {
   firstReferrer?: string;
   locale?: string;
   device?: DeviceInfo;
+  isOwner?: boolean;
 }
 
 interface PageViewDoc {
@@ -58,14 +59,24 @@ export class VisitorService {
   ): Promise<TrackVisitResult> {
     const userAgent = req.headers['user-agent'];
 
-    // 1. ignore bots and the logged-in admin (you looking at your own site)
+    // 1. ignore bots and servers (cloud / hosting networks)
     if (isBot(userAgent)) return { message: Message.VISIT_SAVED };
+    const geo = locate(req);
+    if (geo.isHosting) return { message: Message.VISIT_SAVED };
+
+    // 2. ignore the owner: logged in now, or a device the admin has logged in on before
+    const visitorId = ensureVisitorId(req, res);
     if (await this.authService.authenticate(req)) {
+      await this.visitorModel
+        .updateOne({ visitorId }, { $set: { isOwner: true } }, { upsert: true })
+        .exec();
+      return { message: Message.VISIT_SAVED };
+    }
+    if (await this.visitorModel.exists({ visitorId, isOwner: true })) {
       return { message: Message.VISIT_SAVED };
     }
 
-    // 2. who is it, and is this the start of a new visit
-    const visitorId = ensureVisitorId(req, res);
+    // 3. is this the start of a new visit
     const oldSessionId = req.cookies?.[VISIT_SESSION_COOKIE];
     const isNewVisit = !oldSessionId;
     const sessionId = oldSessionId ?? randomUUID();
@@ -77,10 +88,9 @@ export class VisitorService {
       maxAge: SESSION_MS,
     });
 
-    // 3. save the visitor and the page view
+    // 4. save the visitor and the page view
     const locale = input.locale ?? Locale.EN;
     const device = readDevice(userAgent);
-    const geo = locate(req);
     const visitor = await this.saveVisitor(
       visitorId,
       isNewVisit,
@@ -98,7 +108,7 @@ export class VisitorService {
       referrer: input.referrer || undefined,
     });
 
-    // 4. tell the owner a visit started (does not wait)
+    // 5. tell the owner a visit started (does not wait)
     if (isNewVisit && this.config.get<boolean>('TELEGRAM_NOTIFY_VISITS')) {
       const title =
         visitor.visitCount === 1

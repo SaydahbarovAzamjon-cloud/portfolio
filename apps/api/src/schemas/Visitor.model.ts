@@ -54,6 +54,11 @@ const VisitorSchema = new Schema(
       },
     },
 
+    /** The site owner's own device (marked whenever the admin is logged in on it); never reported. */
+    isOwner: {
+      type: Boolean,
+      default: false,
+    },
     /** ISO country code, optional. */
     country: {
       type: String,

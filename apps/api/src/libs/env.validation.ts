@@ -47,6 +47,8 @@ export const envValidationSchema = Joi.object({
 
   // Uploads: folder on disk (VPS: e.g. /var/www/portfolio/uploads), served at APP_URL/uploads
   UPLOAD_DIR: Joi.string().default('uploads'),
+  /** IP location databases (downloaded and refreshed monthly by the app). Keep it on a volume to skip re-downloading on restart. */
+  GEO_DIR: Joi.string().default('geo-data'),
 
   // Email (Resend)
   RESEND_API_KEY: requiredInProduction(Joi.string().pattern(/^re_/)),

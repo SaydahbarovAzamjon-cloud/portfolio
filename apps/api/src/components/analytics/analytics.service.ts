@@ -128,13 +128,17 @@ export class AnalyticsService {
     // 2. visitor and to-do counts
     const [totalVisitors, newVisitors, devices, newMessages, pendingComments] =
       await Promise.all([
-        this.visitorModel.countDocuments().exec(),
+        // the owner's own devices are not visitors
+        this.visitorModel.countDocuments({ isOwner: { $ne: true } }).exec(),
         this.visitorModel
-          .countDocuments({ firstSeenAt: { $gte: since } })
+          .countDocuments({
+            firstSeenAt: { $gte: since },
+            isOwner: { $ne: true },
+          })
           .exec(),
         this.visitorModel
           .aggregate<DeviceCount>([
-            { $match: { lastSeenAt: { $gte: since } } },
+            { $match: { lastSeenAt: { $gte: since }, isOwner: { $ne: true } } },
             { $group: { _id: '$device.type', count: { $sum: 1 } } },
             { $project: { _id: 0, type: '$_id', count: 1 } },
             { $sort: { count: -1 } },

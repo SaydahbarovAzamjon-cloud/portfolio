@@ -1,15 +1,38 @@
 import { isIP } from 'node:net';
-import geoip from 'geoip-lite';
+import { Reader, type AsnResponse, type CityResponse } from 'maxmind';
 import type { AuthRequest } from './types/auth';
 
 export interface GeoLocation {
   /** ISO country code (KR, UZ, ...) or undefined when unknown */
   country?: string;
-  /** "Seoul, South Korea 🇰🇷", "Local network", "Unknown" */
+  /** "Gimhae, Gyeongsangnam-do, South Korea 🇰🇷", "Local network", "Unknown" */
   label: string;
+  /** The IP belongs to a hosting company / cloud (a server or bot, not a person at home or work). */
+  isHosting: boolean;
 }
 
+/**
+ * Hosting / cloud networks (by the owner name of the IP block).
+ * People browse from home, mobile or office networks, not from these.
+ * Google and Microsoft are left out on purpose: their offices share the network with their clouds,
+ * and a recruiter from there must not be hidden.
+ */
+const HOSTING_PATTERN =
+  /amazon|digitalocean|linode|akamai|ovh|hetzner|vultr|contabo|hostinger|oracle|alibaba|tencent|choopa|leaseweb|scaleway|m247|datacamp|cdn77|hosting|datacenter|data center/i;
+
 const countryNames = new Intl.DisplayNames(['en'], { type: 'region' });
+
+/** IP databases (DB-IP Lite), loaded and refreshed monthly by GeoService. */
+let cityDb: Reader<CityResponse> | null = null;
+let asnDb: Reader<AsnResponse> | null = null;
+
+export const setGeoDatabases = (
+  city: Reader<CityResponse> | null,
+  asn: Reader<AsnResponse> | null,
+): void => {
+  if (city) cityDb = city;
+  if (asn) asnDb = asn;
+};
 
 /** "KR" → 🇰🇷 */
 const flag = (code: string): string =>
@@ -39,24 +62,34 @@ const isPrivate = (ip: string): boolean =>
   /^fe80:/i.test(ip);
 
 /**
- * Where a request comes from, by IP (offline GeoLite database, no outside service is called).
- * City level when the database knows it, otherwise the country. Never throws.
+ * Where a request comes from, by IP (offline database on the server, no outside service is called).
+ * City + province when known, otherwise the country. Never throws.
  */
 export const locate = (req: AuthRequest): GeoLocation => {
+  const unknown: GeoLocation = { label: 'Unknown', isHosting: false };
   try {
     const ip = clientIp(req);
-    if (!isIP(ip)) return { label: 'Unknown' };
-    if (isPrivate(ip)) return { label: 'Local network' };
+    if (!isIP(ip)) return unknown;
+    if (isPrivate(ip)) return { label: 'Local network', isHosting: false };
 
-    const found = geoip.lookup(ip);
-    if (!found?.country) return { label: 'Unknown' };
+    const owner = asnDb?.get(ip)?.autonomous_system_organization ?? '';
+    const isHosting = HOSTING_PATTERN.test(owner);
 
-    const country = found.country;
-    const place = [found.city, countryNames.of(country) ?? country]
+    const found = cityDb?.get(ip);
+    const country = found?.country?.iso_code;
+    if (!country) return { ...unknown, isHosting };
+
+    const city = found.city?.names?.en;
+    const region = found.subdivisions?.[0]?.names?.en;
+    const place = [
+      city,
+      region !== city ? region : undefined,
+      countryNames.of(country) ?? country,
+    ]
       .filter(Boolean)
       .join(', ');
-    return { country, label: `${place} ${flag(country)}` };
+    return { country, label: `${place} ${flag(country)}`, isHosting };
   } catch {
-    return { label: 'Unknown' };
+    return unknown;
   }
 };
